@@ -63,7 +63,7 @@ test('the installer builds the work version apart: its own folder and name, the 
   assert.equal(home.directories.output, 'release/installer');
   assert.equal(home.nsis.artifactName, 'AlmostCAD-Setup-${version}.${ext}');
   assert.deepEqual(home.extraMetadata, { dependencies: {} }, 'the home copy is unchanged');
-  assert.deepEqual(home.extraResources.map((r) => r.to), ['licenses/LICENSE', 'licenses/NOTICE', 'licenses/THIRD-PARTY-NOTICES.txt'], 'only the license files are carried (resources\\licenses)');
+  assert.deepEqual(home.extraResources.map((r) => r.to), ['licenses/LICENSE', 'licenses/NOTICE', 'licenses/TRADEMARKS.md', 'licenses/THIRD-PARTY-NOTICES.txt'], 'only the license files are carried (resources\\licenses)');
   assert.throws(() => installerConfig({ electronVersion: '1', edition: 'work' }), /work build needs --feed/);
   assert.throws(() => installerConfig({ electronVersion: '1', edition: 'work', feed: DEFAULT_FEED }), /work download address/);
   assert.throws(() => installerConfig({ electronVersion: '1', edition: 'shop' }), /home or work/);

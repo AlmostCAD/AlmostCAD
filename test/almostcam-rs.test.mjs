@@ -120,8 +120,8 @@ test('installer: the new engine carried as resources/almostcam-rs (its program a
   assert.equal(almostcamRsDirOf({ root }), d);
   assert.equal(almostcamRsDirOf({ root: '/nowhere', env: d }), d, 'JDCAD_ALMOSTCAM_RS_DIR names it');
   const c = installerConfig({ electronVersion: '44.5.1', almostcamRsDir: d });
-  assert.deepEqual(c.extraResources.filter((r) => r.to !== 'licenses' && !r.to.startsWith('licenses/')), [{ from: d, to: 'almostcam-rs', filter: ['almostcam.exe', 'ui/**/*'] }]);
-  assert.deepEqual(installerConfig({ electronVersion: '44.5.1' }).extraResources.map((r) => r.to), ['licenses/LICENSE', 'licenses/NOTICE', 'licenses/THIRD-PARTY-NOTICES.txt'], 'none: only the licenses are carried');
+  assert.deepEqual(c.extraResources.filter((r) => r.to !== 'licenses' && !r.to.startsWith('licenses/')), [{ from: d, to: 'almostcam-rs', filter: ['almostcam.exe', 'ui/**/*', 'licenses/**/*'] }]);
+  assert.deepEqual(installerConfig({ electronVersion: '44.5.1' }).extraResources.map((r) => r.to), ['licenses/LICENSE', 'licenses/NOTICE', 'licenses/TRADEMARKS.md', 'licenses/THIRD-PARTY-NOTICES.txt'], 'none: only the licenses are carried');
   // where it lands is where the hub looks for it
   const res = path.join(root, 'resources');
   fs.mkdirSync(path.join(res, 'almostcam-rs', 'ui'), { recursive: true });
