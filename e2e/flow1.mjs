@@ -1,0 +1,68 @@
+import { launch } from './harness.mjs';
+const h = await launch();
+const { page } = h;
+const scr = (p) => page.evaluate((p) => { const s = window.jdcad.vp.toScreen(p); const r = window.jdcad.vp.dom.getBoundingClientRect(); return { x: r.left + s.x, y: r.top + s.y }; }, p);
+const click = async (p, opts) => { const s = await scr(p); await page.mouse.move(s.x, s.y); await page.waitForTimeout(60); await page.mouse.click(s.x, s.y, opts); await page.waitForTimeout(120); };
+const run = (id) => page.evaluate((id) => window.jdcad.runCommand(id), id);
+const state = () => page.evaluate(() => ({ mode: window.jdcad.mode, feats: window.jdcad.doc.features.map(f => f.type + ':' + (window.jdcad.regen.status.get(f.id)?.status || '?')), bodies: window.jdcad.vp.bodies.size, cmd: window.jdcad.command?.id || null, tool: window.jdcad.sketch?.tool?.id || null }));
+
+await run('sketch.create');
+await page.waitForTimeout(300);
+await h.shot('02-pick-plane');
+await click([4, 3, 0]);
+await page.waitForTimeout(800);
+console.log('after plane pick', JSON.stringify(await state()));
+await h.shot('03-sketch-mode');
+// draw rectangle 0,0 -> 6,4 in sketch coords (XY plane => world xy)
+await run('sk.rect');
+await click([0, 0, 0]);
+await click([6, 4, 0]);
+await page.waitForTimeout(300);
+console.log('after rect', JSON.stringify(await state()));
+const sk = await page.evaluate(() => { const s = window.jdcad.sketch.sk; return { ents: Object.keys(s.ents).length, cons: s.cons.length, regions: window.jdcad.sketch.regions.length }; });
+console.log('sketch', JSON.stringify(sk));
+h.check(sk.regions === 1 && sk.cons === 4, 'rectangle: one region, 4 constraints');
+await h.shot('04-rect');
+// dimension the bottom line
+await page.keyboard.press('Escape');
+await run('sk.dim');
+await click([3, 0, 0]);
+await click([3, -1.2, 0]);
+await page.waitForTimeout(300);
+await h.shot('05-dim-editing');
+await page.keyboard.type('8');
+await page.keyboard.press('Enter');
+await page.waitForTimeout(400);
+const after = await page.evaluate(() => { const s = window.jdcad.sketch.sk; return Object.entries(s.ents).filter(([k,e])=>e.t==='point').map(([k,e])=>`${k}:${e.x.toFixed(3)},${e.y.toFixed(3)}`).join(' '); });
+console.log('points after dim', after);
+h.check(/8\.000,0\.000/.test(after) && /8\.000,4\.000/.test(after), 'the dimension drives the rectangle to 8 in');
+await h.shot('06-dimmed');
+await run('sketch.finish');
+await page.waitForTimeout(800);
+console.log('after finish', JSON.stringify(await state()));
+// extrude
+await run('extrude');
+await page.waitForTimeout(300);
+await click([4, 2, 0]);
+await page.waitForTimeout(700);
+await h.shot('07-extrude-preview');
+// set distance to 2
+await page.evaluate(() => { const d = document.querySelectorAll('.cmd-dialog .valbox input'); });
+const distInput = await page.$('.cmd-dialog .drow:has(label[title="Distance"]) input');
+await distInput.click({ clickCount: 3 });
+await distInput.type('2');
+await page.waitForTimeout(900);
+await h.shot('08-extrude-2');
+await page.click('.cmd-dialog .btn.primary');
+await page.waitForTimeout(1500);
+console.log('after extrude', JSON.stringify(await state()));
+await page.evaluate(() => window.jdcad.vp.fitAll());
+await page.waitForTimeout(300);
+await h.shot('09-body');
+const vol = await page.evaluate(async () => { const app = window.jdcad; const id = [...app.vp.bodies.keys()][0]; return id ? (await app.kernel.call('massProps', { index: app.doc.marker - 1, bodyId: id })).volume : null; });
+console.log('volume', vol, 'expected', 8 * 4 * 2);
+h.check(JSON.stringify((await state()).feats) === '["sketch:ok","extrude:ok"]', 'sketch and extrude are ok');
+h.near(vol, 64, 1e-4, 'extruded volume');
+console.log('logs:', h.logs.join('\n') || '(none)');
+h.check(h.logs.length === 0, 'no console errors or warnings');
+await h.close();

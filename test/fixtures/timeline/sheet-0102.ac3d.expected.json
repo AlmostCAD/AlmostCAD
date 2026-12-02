@@ -1,0 +1,74 @@
+{
+ "made": "AlmostCAD 0.102.0 (main at 3c7c014) opening this file",
+ "steps": [
+  {
+   "id": "sketch_tl0014",
+   "name": "Sketch1",
+   "type": "sketch",
+   "status": "ok"
+  },
+  {
+   "id": "smFlange_tl0015",
+   "name": "Flange1",
+   "type": "smFlange",
+   "status": "ok"
+  },
+  {
+   "id": "smFlange_tl0016",
+   "name": "Flange2",
+   "type": "smFlange",
+   "status": "ok"
+  },
+  {
+   "id": "smFlange_tl0017",
+   "name": "Flange3",
+   "type": "smFlange",
+   "status": "warn"
+  },
+  {
+   "id": "smFlange_tl0018",
+   "name": "Flange4",
+   "type": "smFlange",
+   "status": "warn"
+  },
+  {
+   "id": "smCorner_tl0019",
+   "name": "CornerClosure1",
+   "type": "smCorner",
+   "status": "ok"
+  },
+  {
+   "id": "smHem_tl0020",
+   "name": "Hem1",
+   "type": "smHem",
+   "status": "ok"
+  }
+ ],
+ "bodies": [
+  {
+   "id": "smFlange_tl0015",
+   "kind": "sheet",
+   "volume": 1.64704047261594,
+   "area": 84.32322515722092,
+   "center": [
+    3.2467338024693992,
+    2.1339127682529324,
+    0.2521936576709794
+   ],
+   "bbox": {
+    "min": [
+     -1e-7,
+     -1.0000000001387778e-7,
+     -1e-7
+    ],
+    "max": [
+     6.0000001,
+     4.0000001,
+     1.0000000000000004
+    ]
+   },
+   "faces": 35,
+   "edges": 91
+  }
+ ]
+}

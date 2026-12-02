@@ -1,0 +1,4887 @@
+{
+ "about": "Strut fittings and channel nuts, Unistrut and B-Line, at the sizes their current catalogs print. Only parts whose shape the printed numbers settle are here (see not_yet). Weights are the catalogs' printed weights (per 100 pieces / 100).",
+ "sources": [
+  {
+   "id": "u17a",
+   "title": "Unistrut General Engineering Catalog No. 17A (Allied Tube & Conduit / Atkore, 2024): fittings pp. 77-90, channel nuts pp. 71-73",
+   "url": "https://www.unistruthawaii.com/files/pdf/General%20Engineering%20Catalog%20Unistrut.pdf"
+  },
+  {
+   "id": "ss18",
+   "title": "Eaton B-Line series Strut Systems Full Line Catalog SS-18 (2025 update): fittings pp. 106-118, channel nuts pp. 78-85",
+   "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/strut-systems-&-accessories/strut-system-catalog-2018.pdf"
+  },
+  {
+   "id": "nut-size",
+   "title": "Distributor listings of Unistrut channel nuts, 3/4 x thickness x 1-23/64 (e.g. Crescent Electric P3008-EG, P4010-EG)",
+   "url": "https://www.crescentelectric.com/product/202489/unistrut-channel-nut-38-16-34x-38x-1-2364-no-spring-eg"
+  }
+ ],
+ "standards": {
+  "Unistrut": {
+   "t": 0.25,
+   "w": 1.625,
+   "hole_d": 0.5625,
+   "edge": 0.8125,
+   "pitch": 1.875,
+   "printed": "Unistrut 17A, the standard-dimensions box on every fitting page (pp. 81-90): width 1-5/8, thickness 1/4 (0.220 in HSLAS Gr 45 steel), holes 9/16, 13/16 from the end, 1-7/8 on centers"
+  },
+  "B-Line": {
+   "t": 0.21875,
+   "w": 1.625,
+   "hole_d": 0.5625,
+   "edge": 0.8125,
+   "pitch": 1.875,
+   "printed": "B-Line SS-18 p. 106: width 1-5/8, thickness 7/32, holes 9/16, 13/16 from the end, 1-7/8 on centers"
+  }
+ },
+ "strut_plate": {
+  "standard": "Unistrut 17A / B-Line SS-18 flat plate fittings",
+  "sizes": [
+   {
+    "pn": "P1065",
+    "brand": "Unistrut",
+    "family": "strut_plate",
+    "shape": "straight",
+    "holes": 2,
+    "len": 3.5,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.38,
+    "pages": [
+     81
+    ],
+    "weight_check": -0.032,
+    "size": "P1065",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "2-Hole Splice Plate",
+    "equiv": "B129",
+    "verify": false
+   },
+   {
+    "pn": "P1066",
+    "brand": "Unistrut",
+    "family": "strut_plate",
+    "shape": "straight",
+    "holes": 3,
+    "len": 5.375,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.56,
+    "pages": [
+     81
+    ],
+    "weight_check": 0.011,
+    "size": "P1066",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "3-Hole Splice Plate",
+    "equiv": "B141",
+    "verify": false
+   },
+   {
+    "pn": "P1067",
+    "brand": "Unistrut",
+    "family": "strut_plate",
+    "shape": "straight",
+    "holes": 4,
+    "len": 7.25,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.78,
+    "pages": [
+     81
+    ],
+    "weight_check": -0.019,
+    "size": "P1067",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "4-Hole Splice Plate",
+    "equiv": "B341",
+    "verify": false
+   },
+   {
+    "pn": "P1941",
+    "brand": "Unistrut",
+    "family": "strut_plate",
+    "shape": "straight",
+    "holes": 5,
+    "len": 9.125,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.94,
+    "pages": [
+     81
+    ],
+    "weight_check": 0.025,
+    "size": "P1941",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "5-Hole Splice Plate",
+    "equiv": "B342",
+    "verify": false
+   },
+   {
+    "pn": "P1924",
+    "brand": "Unistrut",
+    "family": "strut_plate",
+    "shape": "straight",
+    "holes": 2,
+    "len": 3.25,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.625,
+    "weight_lb": 0.35,
+    "pages": [
+     81
+    ],
+    "weight_check": -0.031,
+    "size": "P1924",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "2-Hole Splice Plate",
+    "equiv": "B340",
+    "verify": false
+   },
+   {
+    "pn": "P1925",
+    "brand": "Unistrut",
+    "family": "strut_plate",
+    "shape": "straight",
+    "holes": 3,
+    "len": 4.875,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.625,
+    "weight_lb": 0.5,
+    "pages": [
+     81
+    ],
+    "weight_check": 0.018,
+    "size": "P1925",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "3-Hole Splice Plate",
+    "equiv": "B557",
+    "verify": false
+   },
+   {
+    "pn": "B129",
+    "brand": "B-Line",
+    "family": "strut_plate",
+    "shape": "straight",
+    "holes": 2,
+    "len": 3.5,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.37,
+    "pages": [
+     107
+    ],
+    "weight_check": -0.13,
+    "size": "B129",
+    "materials": [
+     "steel_zinc",
+     "steel_green"
+    ],
+    "words": "2-Hole Splice Plate",
+    "equiv": "P1065",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   },
+   {
+    "pn": "B340",
+    "brand": "B-Line",
+    "family": "strut_plate",
+    "shape": "straight",
+    "holes": 2,
+    "len": 3.25,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.625,
+    "weight_lb": 0.34,
+    "pages": [
+     107
+    ],
+    "weight_check": -0.127,
+    "size": "B340",
+    "materials": [
+     "steel_zinc",
+     "steel_green"
+    ],
+    "words": "2-Hole Splice Plate",
+    "equiv": "P1924",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   },
+   {
+    "pn": "B141",
+    "brand": "B-Line",
+    "family": "strut_plate",
+    "shape": "straight",
+    "holes": 3,
+    "len": 5.375,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.55,
+    "pages": [
+     107
+    ],
+    "weight_check": -0.099,
+    "size": "B141",
+    "materials": [
+     "steel_zinc",
+     "steel_green"
+    ],
+    "words": "3-Hole Splice Plate",
+    "equiv": "P1066",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   },
+   {
+    "pn": "B557",
+    "brand": "B-Line",
+    "family": "strut_plate",
+    "shape": "straight",
+    "holes": 3,
+    "len": 4.875,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.625,
+    "weight_lb": 0.5,
+    "pages": [
+     107
+    ],
+    "weight_check": -0.11,
+    "size": "B557",
+    "materials": [
+     "steel_zinc",
+     "steel_green"
+    ],
+    "words": "3-Hole Splice Plate",
+    "equiv": "P1925",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   },
+   {
+    "pn": "B341",
+    "brand": "B-Line",
+    "family": "strut_plate",
+    "shape": "straight",
+    "holes": 4,
+    "len": 7.25,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.76,
+    "pages": [
+     107
+    ],
+    "weight_check": -0.119,
+    "size": "B341",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "4-Hole Splice Plate",
+    "equiv": "P1067",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   },
+   {
+    "pn": "B342",
+    "brand": "B-Line",
+    "family": "strut_plate",
+    "shape": "straight",
+    "holes": 5,
+    "len": 9.125,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.96,
+    "pages": [
+     107
+    ],
+    "weight_check": -0.122,
+    "size": "B342",
+    "materials": [
+     "steel_zinc",
+     "steel_green"
+    ],
+    "words": "5-Hole Splice Plate",
+    "equiv": "P1941",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   },
+   {
+    "pn": "P1036",
+    "brand": "Unistrut",
+    "family": "strut_plate",
+    "shape": "L",
+    "holes": 3,
+    "len": 3.5,
+    "wid": 3.5,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.58,
+    "pages": [
+     81
+    ],
+    "weight_check": -0.023,
+    "size": "P1036",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "3-Hole Corner Plate",
+    "equiv": "B140",
+    "verify": false
+   },
+   {
+    "pn": "P1380A",
+    "brand": "Unistrut",
+    "family": "strut_plate",
+    "shape": "L",
+    "holes": 4,
+    "len": 5.375,
+    "wid": 3.5,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.8,
+    "pages": [
+     81
+    ],
+    "weight_check": -0.044,
+    "size": "P1380A",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "4-Hole Corner Plate",
+    "equiv": "B143",
+    "verify": false
+   },
+   {
+    "pn": "B140",
+    "brand": "B-Line",
+    "family": "strut_plate",
+    "shape": "L",
+    "holes": 3,
+    "len": 3.5,
+    "wid": 3.5,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.56,
+    "pages": [
+     108
+    ],
+    "weight_check": -0.115,
+    "size": "B140",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "3-Hole Corner Plate",
+    "equiv": "P1036",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   },
+   {
+    "pn": "B143",
+    "brand": "B-Line",
+    "family": "strut_plate",
+    "shape": "L",
+    "holes": 4,
+    "len": 3.5,
+    "wid": 5.375,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.75,
+    "pages": [
+     108
+    ],
+    "weight_check": -0.108,
+    "size": "B143",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "4-Hole Corner Plate",
+    "equiv": "P1380A",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   },
+   {
+    "pn": "P1031",
+    "brand": "Unistrut",
+    "family": "strut_plate",
+    "shape": "T",
+    "holes": 4,
+    "len": 5.375,
+    "wid": 3.5,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.8,
+    "pages": [
+     82
+    ],
+    "weight_check": -0.044,
+    "size": "P1031",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "4-Hole Tee Plate",
+    "equiv": "B133",
+    "verify": false
+   },
+   {
+    "pn": "B133",
+    "brand": "B-Line",
+    "family": "strut_plate",
+    "shape": "T",
+    "holes": 4,
+    "len": 5.375,
+    "wid": 3.5,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.75,
+    "pages": [
+     108
+    ],
+    "weight_check": -0.108,
+    "size": "B133",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "4-Hole Tee Plate",
+    "equiv": "P1031",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   }
+  ]
+ },
+ "strut_washer": {
+  "standard": "Unistrut 17A / B-Line SS-18 square washers",
+  "sizes": [
+   {
+    "pn": "P1062",
+    "brand": "Unistrut",
+    "family": "strut_washer",
+    "shape": "square",
+    "holes": 1,
+    "len": 1.625,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.34375,
+    "bolt": "5/16",
+    "weight_lb": 0.18,
+    "pages": [
+     81
+    ],
+    "weight_check": 0.004,
+    "size": "P1062",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "Square Washer",
+    "equiv": "B200",
+    "verify": false
+   },
+   {
+    "pn": "P1063",
+    "brand": "Unistrut",
+    "family": "strut_washer",
+    "shape": "square",
+    "holes": 1,
+    "len": 1.625,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.4375,
+    "bolt": "3/8",
+    "weight_lb": 0.18,
+    "pages": [
+     81
+    ],
+    "weight_check": -0.019,
+    "size": "P1063",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "Square Washer",
+    "equiv": "B201",
+    "verify": false
+   },
+   {
+    "pn": "P1064",
+    "brand": "Unistrut",
+    "family": "strut_washer",
+    "shape": "square",
+    "holes": 1,
+    "len": 1.625,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "bolt": "1/2",
+    "weight_lb": 0.17,
+    "pages": [
+     81
+    ],
+    "weight_check": -0.002,
+    "size": "P1064",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "Square Washer",
+    "equiv": "B202",
+    "verify": false
+   },
+   {
+    "pn": "P1964",
+    "brand": "Unistrut",
+    "family": "strut_washer",
+    "shape": "square",
+    "holes": 1,
+    "len": 1.625,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.6875,
+    "bolt": "5/8",
+    "weight_lb": 0.16,
+    "pages": [
+     81
+    ],
+    "weight_check": 0.006,
+    "size": "P1964",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "Square Washer",
+    "equiv": "B202-1",
+    "verify": false
+   },
+   {
+    "pn": "P2471",
+    "brand": "Unistrut",
+    "family": "strut_washer",
+    "shape": "square",
+    "holes": 1,
+    "len": 1.625,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.8125,
+    "bolt": "3/4",
+    "weight_lb": 0.15,
+    "pages": [
+     81
+    ],
+    "weight_check": 0.003,
+    "size": "P2471",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "Square Washer",
+    "equiv": "B202-2",
+    "verify": false
+   },
+   {
+    "pn": "P2490",
+    "brand": "Unistrut",
+    "family": "strut_washer",
+    "shape": "square",
+    "holes": 1,
+    "len": 1.625,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.9375,
+    "bolt": "7/8",
+    "weight_lb": 0.14,
+    "pages": [
+     81
+    ],
+    "weight_check": -0.012,
+    "size": "P2490",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "Square Washer",
+    "equiv": "B202-3",
+    "verify": false
+   },
+   {
+    "pn": "B200",
+    "brand": "B-Line",
+    "family": "strut_washer",
+    "shape": "square",
+    "holes": 1,
+    "len": 1.625,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.375,
+    "bolt": "5/16",
+    "weight_lb": 0.18,
+    "pages": [
+     107
+    ],
+    "weight_check": -0.128,
+    "size": "B200",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "Square Washer",
+    "equiv": "P1062",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   },
+   {
+    "pn": "B201",
+    "brand": "B-Line",
+    "family": "strut_washer",
+    "shape": "square",
+    "holes": 1,
+    "len": 1.625,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.4375,
+    "bolt": "3/8",
+    "weight_lb": 0.18,
+    "pages": [
+     107
+    ],
+    "weight_check": -0.142,
+    "size": "B201",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "Square Washer",
+    "equiv": "P1063",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   },
+   {
+    "pn": "B202",
+    "brand": "B-Line",
+    "family": "strut_washer",
+    "shape": "square",
+    "holes": 1,
+    "len": 1.625,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "bolt": "1/2",
+    "weight_lb": 0.17,
+    "pages": [
+     107
+    ],
+    "weight_check": -0.127,
+    "size": "B202",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "Square Washer",
+    "equiv": "P1064",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   },
+   {
+    "pn": "B202-1",
+    "brand": "B-Line",
+    "family": "strut_washer",
+    "shape": "square",
+    "holes": 1,
+    "len": 1.625,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.6875,
+    "bolt": "5/8",
+    "weight_lb": 0.16,
+    "pages": [
+     107
+    ],
+    "weight_check": -0.12,
+    "size": "B202-1",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "Square Washer",
+    "equiv": "P1964",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   },
+   {
+    "pn": "B202-2",
+    "brand": "B-Line",
+    "family": "strut_washer",
+    "shape": "square",
+    "holes": 1,
+    "len": 1.625,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.8125,
+    "bolt": "3/4",
+    "weight_lb": 0.15,
+    "pages": [
+     107
+    ],
+    "weight_check": -0.122,
+    "size": "B202-2",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "Square Washer",
+    "equiv": "P2471",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   },
+   {
+    "pn": "B202-3",
+    "brand": "B-Line",
+    "family": "strut_washer",
+    "shape": "square",
+    "holes": 1,
+    "len": 1.625,
+    "wid": 1.625,
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.9375,
+    "bolt": "7/8",
+    "weight_lb": 0.14,
+    "pages": [
+     107
+    ],
+    "weight_check": -0.136,
+    "size": "B202-3",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "words": "Square Washer",
+    "equiv": "P2490",
+    "verify": false,
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate."
+   }
+  ]
+ },
+ "strut_angle": {
+  "standard": "Unistrut 17A / B-Line SS-18 90 degree fittings",
+  "sizes": [
+   {
+    "pn": "P2626",
+    "brand": "Unistrut",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 2,
+    "legs": [
+     {
+      "len": 2.125,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 2.125,
+      "holes": 1,
+      "at": [
+       1.3125
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.4,
+    "pages": [
+     82
+    ],
+    "weight_check": 0.064,
+    "verify": true,
+    "size": "P2626",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "2-Hole 90° Angle",
+    "note": "Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 6% of the printed weight."
+   },
+   {
+    "pn": "P1026",
+    "brand": "Unistrut",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 2,
+    "legs": [
+     {
+      "len": 2.0,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.38,
+    "pages": [
+     82
+    ],
+    "weight_check": 0.006,
+    "verify": false,
+    "size": "P1026",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "2-Hole 90° Angle",
+    "note": "Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 1% of the printed weight."
+   },
+   {
+    "pn": "P1723",
+    "brand": "Unistrut",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 2,
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 1.625,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.34,
+    "pages": [
+     82
+    ],
+    "weight_check": -0.002,
+    "verify": false,
+    "size": "P1723",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "2-Hole 90° Angle",
+    "note": "Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 0% of the printed weight."
+   },
+   {
+    "pn": "P1747",
+    "brand": "Unistrut",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 3,
+    "legs": [
+     {
+      "len": 3.875,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 2.625,
+      "holes": 1,
+      "at": [
+       1.8125
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.66,
+    "pages": [
+     83
+    ],
+    "weight_check": 0.011,
+    "verify": false,
+    "size": "P1747",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "3-Hole 90° Angle",
+    "note": "Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 1% of the printed weight."
+   },
+   {
+    "pn": "P1346",
+    "brand": "Unistrut",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 3,
+    "legs": [
+     {
+      "len": 3.875,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.58,
+    "pages": [
+     83
+    ],
+    "weight_check": 0.001,
+    "verify": false,
+    "size": "P1346",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "3-Hole 90° Angle",
+    "note": "Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 0% of the printed weight."
+   },
+   {
+    "pn": "P1325",
+    "brand": "Unistrut",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 4,
+    "legs": [
+     {
+      "len": 4.125,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 3.5,
+      "holes": 2,
+      "at": [
+       2.6875,
+       0.8125
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.78,
+    "pages": [
+     83
+    ],
+    "weight_check": -0.001,
+    "verify": false,
+    "size": "P1325",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "4-Hole 90° Angle",
+    "note": "Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 0% of the printed weight."
+   },
+   {
+    "pn": "P1538A",
+    "brand": "Unistrut",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 1,
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 3.875,
+      "holes": 0,
+      "at": []
+     }
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.61,
+    "pages": [
+     83
+    ],
+    "weight_check": 0.01,
+    "verify": false,
+    "size": "P1538A",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "1-Hole 90° Angle",
+    "equiv": "B420-378",
+    "note": "Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 1% of the printed weight."
+   },
+   {
+    "pn": "P1538B",
+    "brand": "Unistrut",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 1,
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 5.875,
+      "holes": 0,
+      "at": []
+     }
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.84,
+    "pages": [
+     83
+    ],
+    "weight_check": 0.008,
+    "verify": false,
+    "size": "P1538B",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "1-Hole 90° Angle",
+    "equiv": "B420-578",
+    "note": "Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 1% of the printed weight."
+   },
+   {
+    "pn": "P1538C",
+    "brand": "Unistrut",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 1,
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 7.875,
+      "holes": 0,
+      "at": []
+     }
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 1.07,
+    "pages": [
+     83
+    ],
+    "weight_check": 0.006,
+    "verify": false,
+    "size": "P1538C",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "1-Hole 90° Angle",
+    "equiv": "B420-778",
+    "note": "Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 1% of the printed weight."
+   },
+   {
+    "pn": "P1538D",
+    "brand": "Unistrut",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 1,
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 9.875,
+      "holes": 0,
+      "at": []
+     }
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 1.3,
+    "pages": [
+     83
+    ],
+    "weight_check": 0.006,
+    "verify": false,
+    "size": "P1538D",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "1-Hole 90° Angle",
+    "equiv": "B420-978",
+    "note": "Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 1% of the printed weight."
+   },
+   {
+    "pn": "B101",
+    "brand": "B-Line",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 2,
+    "legs": [
+     {
+      "len": 1.625,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 2.3125,
+      "holes": 1,
+      "at": [
+       1.5
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.37,
+    "pages": [
+     110
+    ],
+    "weight_check": -0.07,
+    "verify": false,
+    "size": "B101",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "2-Hole 90° Angle",
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate. Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 7% of the printed weight."
+   },
+   {
+    "pn": "B230",
+    "brand": "B-Line",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 2,
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 2.0625,
+      "holes": 1,
+      "at": [
+       1.25
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.37,
+    "pages": [
+     110
+    ],
+    "weight_check": -0.07,
+    "verify": false,
+    "size": "B230",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "2-Hole 90° Angle",
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate. Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 7% of the printed weight."
+   },
+   {
+    "pn": "B359",
+    "brand": "B-Line",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 2,
+    "legs": [
+     {
+      "len": 3.0,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.48,
+    "pages": [
+     110
+    ],
+    "weight_check": -0.086,
+    "verify": false,
+    "size": "B359",
+    "materials": [
+     "steel_zinc",
+     "steel_green"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "2-Hole 90° Angle",
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate. Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 9% of the printed weight."
+   },
+   {
+    "pn": "B360",
+    "brand": "B-Line",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 2,
+    "legs": [
+     {
+      "len": 3.5,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.53,
+    "pages": [
+     110
+    ],
+    "weight_check": -0.077,
+    "verify": false,
+    "size": "B360",
+    "materials": [
+     "steel_zinc",
+     "steel_green"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "2-Hole 90° Angle",
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate. Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 8% of the printed weight."
+   },
+   {
+    "pn": "B361",
+    "brand": "B-Line",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 2,
+    "legs": [
+     {
+      "len": 4.0,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.6,
+    "pages": [
+     111
+    ],
+    "weight_check": -0.101,
+    "verify": false,
+    "size": "B361",
+    "materials": [
+     "steel_zinc",
+     "steel_green"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "2-Hole 90° Angle",
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate. Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 10% of the printed weight."
+   },
+   {
+    "pn": "B102",
+    "brand": "B-Line",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 3,
+    "legs": [
+     {
+      "len": 3.5,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 2.25,
+      "holes": 1,
+      "at": [
+       1.4375
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.56,
+    "pages": [
+     111
+    ],
+    "weight_check": -0.087,
+    "verify": false,
+    "size": "B102",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "3-Hole 90° Angle",
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate. Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 9% of the printed weight."
+   },
+   {
+    "pn": "B103",
+    "brand": "B-Line",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 3,
+    "legs": [
+     {
+      "len": 4.125,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 1.625,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.56,
+    "pages": [
+     111
+    ],
+    "weight_check": -0.087,
+    "verify": false,
+    "size": "B103",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "3-Hole 90° Angle",
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate. Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 9% of the printed weight."
+   },
+   {
+    "pn": "B232",
+    "brand": "B-Line",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 3,
+    "legs": [
+     {
+      "len": 3.9375,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.56,
+    "pages": [
+     111
+    ],
+    "weight_check": -0.076,
+    "verify": false,
+    "size": "B232",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "3-Hole 90° Angle",
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate. Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 8% of the printed weight."
+   },
+   {
+    "pn": "B374",
+    "brand": "B-Line",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 3,
+    "legs": [
+     {
+      "len": 3.75,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 2.0625,
+      "holes": 1,
+      "at": [
+       1.25
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.56,
+    "pages": [
+     111
+    ],
+    "weight_check": -0.076,
+    "verify": false,
+    "size": "B374",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "3-Hole 90° Angle",
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate. Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 8% of the printed weight."
+   },
+   {
+    "pn": "B104",
+    "brand": "B-Line",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 4,
+    "legs": [
+     {
+      "len": 3.5,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 4.125,
+      "holes": 2,
+      "at": [
+       3.3125,
+       1.4375
+      ]
+     }
+    ],
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.78,
+    "pages": [
+     111
+    ],
+    "weight_check": -0.122,
+    "verify": false,
+    "size": "B104",
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "4-Hole 90° Angle",
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate. Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 12% of the printed weight."
+   },
+   {
+    "pn": "B420-378",
+    "brand": "B-Line",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 1,
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 3.875,
+      "holes": 0,
+      "at": []
+     }
+    ],
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.6,
+    "pages": [
+     110
+    ],
+    "weight_check": -0.096,
+    "verify": false,
+    "size": "B420-378",
+    "materials": [
+     "steel_zinc",
+     "steel_green"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "1-Hole 90° Angle",
+    "equiv": "P1538A",
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate. Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 10% of the printed weight."
+   },
+   {
+    "pn": "B420-578",
+    "brand": "B-Line",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 1,
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 5.875,
+      "holes": 0,
+      "at": []
+     }
+    ],
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 0.85,
+    "pages": [
+     110
+    ],
+    "weight_check": -0.125,
+    "verify": false,
+    "size": "B420-578",
+    "materials": [
+     "steel_zinc",
+     "steel_green"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "1-Hole 90° Angle",
+    "equiv": "P1538B",
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate. Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 12% of the printed weight."
+   },
+   {
+    "pn": "B420-778",
+    "brand": "B-Line",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 1,
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 7.875,
+      "holes": 0,
+      "at": []
+     }
+    ],
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 1.07,
+    "pages": [
+     110
+    ],
+    "weight_check": -0.116,
+    "verify": false,
+    "size": "B420-778",
+    "materials": [
+     "steel_zinc",
+     "steel_green"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "1-Hole 90° Angle",
+    "equiv": "P1538C",
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate. Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 12% of the printed weight."
+   },
+   {
+    "pn": "B420-978",
+    "brand": "B-Line",
+    "family": "strut_angle",
+    "shape": "angle",
+    "holes": 1,
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 9.875,
+      "holes": 0,
+      "at": []
+     }
+    ],
+    "w": 1.625,
+    "t": 0.21875,
+    "hole_d": 0.5625,
+    "edge": 0.8125,
+    "pitch": 1.875,
+    "weight_lb": 1.29,
+    "pages": [
+     110
+    ],
+    "weight_check": -0.111,
+    "verify": false,
+    "size": "B420-978",
+    "materials": [
+     "steel_zinc",
+     "steel_green"
+    ],
+    "turns": [
+     90
+    ],
+    "words": "1-Hole 90° Angle",
+    "equiv": "P1538D",
+    "note": "B-Line prints its fittings 7/32 thick (p. 106); its printed weights are those of 1/4 plate. Leg lengths are outside sizes, read off the maker's drawing; the model weighs within 11% of the printed weight."
+   }
+  ]
+ },
+ "strut_angular": {
+  "standard": "Unistrut 17A angular fittings",
+  "sizes": [
+   {
+    "size": "P2094",
+    "pn": "P2094",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 1.6875,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 3.5625,
+      "holes": 1,
+      "at": [
+       2.5
+      ]
+     }
+    ],
+    "turns": [
+     82.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.068,
+    "verify": false,
+    "angle": 82.5,
+    "angle_kind": "bend",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2095",
+    "pn": "P2095",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 1.6875,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 3.5625,
+      "holes": 1,
+      "at": [
+       2.5
+      ]
+     }
+    ],
+    "turns": [
+     75
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.068,
+    "verify": false,
+    "angle": 75,
+    "angle_kind": "bend",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2096",
+    "pn": "P2096",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 1.75,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 3.5,
+      "holes": 1,
+      "at": [
+       2.4375
+      ]
+     }
+    ],
+    "turns": [
+     67.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.068,
+    "verify": false,
+    "angle": 67.5,
+    "angle_kind": "bend",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2097",
+    "pn": "P2097",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 3.375,
+      "holes": 1,
+      "at": [
+       2.3125
+      ]
+     }
+    ],
+    "turns": [
+     60
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.068,
+    "verify": false,
+    "angle": 60,
+    "angle_kind": "bend",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2098",
+    "pn": "P2098",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 2.0625,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 3.25,
+      "holes": 1,
+      "at": [
+       2.1875
+      ]
+     }
+    ],
+    "turns": [
+     52.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.055,
+    "verify": false,
+    "angle": 52.5,
+    "angle_kind": "bend",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P1546",
+    "pn": "P1546",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 2.3125,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 3.0,
+      "holes": 1,
+      "at": [
+       1.9375
+      ]
+     }
+    ],
+    "turns": [
+     45
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.055,
+    "verify": false,
+    "angle": 45,
+    "angle_kind": "bend",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2099",
+    "pn": "P2099",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 1.8125,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 3.5,
+      "holes": 1,
+      "at": [
+       2.4375
+      ]
+     }
+    ],
+    "turns": [
+     37.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.055,
+    "verify": false,
+    "angle": 37.5,
+    "angle_kind": "bend",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2100",
+    "pn": "P2100",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 2.625,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 2.6875,
+      "holes": 1,
+      "at": [
+       1.625
+      ]
+     }
+    ],
+    "turns": [
+     37.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.055,
+    "verify": false,
+    "angle": 37.5,
+    "angle_kind": "bend",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2101",
+    "pn": "P2101",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 2.0625,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 3.25,
+      "holes": 1,
+      "at": [
+       2.1875
+      ]
+     }
+    ],
+    "turns": [
+     30
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.055,
+    "verify": false,
+    "angle": 30,
+    "angle_kind": "bend",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2102",
+    "pn": "P2102",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 2.0625,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 3.3125,
+      "holes": 1,
+      "at": [
+       2.25
+      ]
+     }
+    ],
+    "turns": [
+     22.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.043,
+    "verify": false,
+    "angle": 22.5,
+    "angle_kind": "bend",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2103",
+    "pn": "P2103",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 2.0625,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 3.3125,
+      "holes": 1,
+      "at": [
+       2.25
+      ]
+     }
+    ],
+    "turns": [
+     15
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.043,
+    "verify": false,
+    "angle": 15,
+    "angle_kind": "bend",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2104",
+    "pn": "P2104",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 2.0625,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 3.3125,
+      "holes": 1,
+      "at": [
+       2.25
+      ]
+     }
+    ],
+    "turns": [
+     7.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.043,
+    "verify": false,
+    "angle": 7.5,
+    "angle_kind": "bend",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2105",
+    "pn": "P2105",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 2.5,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 3.25,
+      "holes": 1,
+      "at": [
+       2.4375
+      ]
+     }
+    ],
+    "turns": [
+     97.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": 0.032,
+    "verify": true,
+    "angle": 82.5,
+    "angle_kind": "between",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is the angle between the legs (read from its drawing's arrowheads). Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2106",
+    "pn": "P2106",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 2.5,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 3.25,
+      "holes": 1,
+      "at": [
+       2.4375
+      ]
+     }
+    ],
+    "turns": [
+     105
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": 0.032,
+    "verify": true,
+    "angle": 75,
+    "angle_kind": "between",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is the angle between the legs (read from its drawing's arrowheads). Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2107",
+    "pn": "P2107",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 2.5,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 3.1875,
+      "holes": 1,
+      "at": [
+       2.375
+      ]
+     }
+    ],
+    "turns": [
+     112.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": 0.019,
+    "verify": true,
+    "angle": 67.5,
+    "angle_kind": "between",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is the angle between the legs (read from its drawing's arrowheads). Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2108",
+    "pn": "P2108",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 2.5,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 3.1875,
+      "holes": 1,
+      "at": [
+       2.375
+      ]
+     }
+    ],
+    "turns": [
+     120
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": 0.019,
+    "verify": true,
+    "angle": 60,
+    "angle_kind": "between",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is the angle between the legs (read from its drawing's arrowheads). Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2109",
+    "pn": "P2109",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 2.5,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 3.125,
+      "holes": 1,
+      "at": [
+       2.3125
+      ]
+     }
+    ],
+    "turns": [
+     127.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": 0.007,
+    "verify": true,
+    "angle": 52.5,
+    "angle_kind": "between",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is the angle between the legs (read from its drawing's arrowheads). Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P1186",
+    "pn": "P1186",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 2.5,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 3.125,
+      "holes": 1,
+      "at": [
+       2.3125
+      ]
+     }
+    ],
+    "turns": [
+     135
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": 0.007,
+    "verify": true,
+    "angle": 45,
+    "angle_kind": "between",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is the angle between the legs (read from its drawing's arrowheads). Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2110",
+    "pn": "P2110",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 2.5,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 3.0625,
+      "holes": 1,
+      "at": [
+       2.25
+      ]
+     }
+    ],
+    "turns": [
+     142.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.58,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.005,
+    "verify": true,
+    "angle": 37.5,
+    "angle_kind": "between",
+    "words": "2-Hole Angle",
+    "note": "The catalog's angle A is the angle between the legs (read from its drawing's arrowheads). Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2260",
+    "pn": "P2260",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 3.5,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 3.75,
+      "holes": 2,
+      "at": [
+       1.0625,
+       2.9375
+      ]
+     }
+    ],
+    "turns": [
+     7.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 4,
+    "weight_lb": 0.78,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.056,
+    "verify": true,
+    "angle": 7.5,
+    "angle_kind": "bend",
+    "words": "4-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2261",
+    "pn": "P2261",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 3.5,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 3.75,
+      "holes": 2,
+      "at": [
+       1.0625,
+       2.9375
+      ]
+     }
+    ],
+    "turns": [
+     15
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 4,
+    "weight_lb": 0.78,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.056,
+    "verify": true,
+    "angle": 15,
+    "angle_kind": "bend",
+    "words": "4-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2262",
+    "pn": "P2262",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 3.5,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 3.75,
+      "holes": 2,
+      "at": [
+       1.0625,
+       2.9375
+      ]
+     }
+    ],
+    "turns": [
+     22.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 4,
+    "weight_lb": 0.78,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.056,
+    "verify": true,
+    "angle": 22.5,
+    "angle_kind": "bend",
+    "words": "4-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2263",
+    "pn": "P2263",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 3.5,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 3.6875,
+      "holes": 2,
+      "at": [
+       1.0,
+       2.875
+      ]
+     }
+    ],
+    "turns": [
+     30
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 4,
+    "weight_lb": 0.78,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.066,
+    "verify": true,
+    "angle": 30,
+    "angle_kind": "bend",
+    "words": "4-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2264",
+    "pn": "P2264",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 3.5,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 3.6875,
+      "holes": 2,
+      "at": [
+       1.0,
+       2.875
+      ]
+     }
+    ],
+    "turns": [
+     37.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 4,
+    "weight_lb": 0.78,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.066,
+    "verify": true,
+    "angle": 37.5,
+    "angle_kind": "bend",
+    "words": "4-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2265",
+    "pn": "P2265",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 3.5,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 3.6875,
+      "holes": 2,
+      "at": [
+       1.0,
+       2.875
+      ]
+     }
+    ],
+    "turns": [
+     45
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 4,
+    "weight_lb": 0.78,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.066,
+    "verify": true,
+    "angle": 45,
+    "angle_kind": "bend",
+    "words": "4-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2266",
+    "pn": "P2266",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 3.5,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 3.6875,
+      "holes": 2,
+      "at": [
+       1.0,
+       2.875
+      ]
+     }
+    ],
+    "turns": [
+     52.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 4,
+    "weight_lb": 0.78,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.066,
+    "verify": true,
+    "angle": 52.5,
+    "angle_kind": "bend",
+    "words": "4-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2267",
+    "pn": "P2267",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 3.5,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 3.6875,
+      "holes": 2,
+      "at": [
+       1.0,
+       2.875
+      ]
+     }
+    ],
+    "turns": [
+     60
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 4,
+    "weight_lb": 0.78,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.066,
+    "verify": true,
+    "angle": 60,
+    "angle_kind": "bend",
+    "words": "4-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2268",
+    "pn": "P2268",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 3.5,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 3.625,
+      "holes": 2,
+      "at": [
+       0.9375,
+       2.8125
+      ]
+     }
+    ],
+    "turns": [
+     67.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 4,
+    "weight_lb": 0.78,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.075,
+    "verify": true,
+    "angle": 67.5,
+    "angle_kind": "bend",
+    "words": "4-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2269",
+    "pn": "P2269",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 3.5,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 3.625,
+      "holes": 2,
+      "at": [
+       0.9375,
+       2.8125
+      ]
+     }
+    ],
+    "turns": [
+     75
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 4,
+    "weight_lb": 0.78,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.075,
+    "verify": true,
+    "angle": 75,
+    "angle_kind": "bend",
+    "words": "4-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   },
+   {
+    "size": "P2270",
+    "pn": "P2270",
+    "brand": "Unistrut",
+    "family": "strut_angular",
+    "legs": [
+     {
+      "len": 3.5,
+      "holes": 2,
+      "at": [
+       0.8125,
+       2.6875
+      ]
+     },
+     {
+      "len": 3.625,
+      "holes": 2,
+      "at": [
+       0.9375,
+       2.8125
+      ]
+     }
+    ],
+    "turns": [
+     82.5
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 4,
+    "weight_lb": 0.78,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     85
+    ],
+    "weight_check": -0.075,
+    "verify": true,
+    "angle": 82.5,
+    "angle_kind": "bend",
+    "words": "4-Hole Angle",
+    "note": "The catalog's angle A is how far the second leg bends from straight. Leg lengths are outside sizes to the line through the outer corner."
+   }
+  ]
+ },
+ "strut_z": {
+  "standard": "Unistrut 17A Z shape fittings",
+  "sizes": [
+   {
+    "size": "P3345",
+    "pn": "P3345",
+    "brand": "Unistrut",
+    "family": "strut_z",
+    "legs": [
+     {
+      "len": 2.0,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 0.875,
+      "holes": 0,
+      "at": []
+     },
+     {
+      "len": 1.75,
+      "holes": 1,
+      "at": [
+       0.6875
+      ]
+     }
+    ],
+    "turns": [
+     90,
+     -90
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.47,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     86
+    ],
+    "weight_check": -0.064,
+    "verify": true,
+    "rise": 0.875,
+    "words": "2-Hole Z Fitting",
+    "note": "The catalog prints the offset and one tab; the other tab is drawn the same length about the web (as the catalog draws it)."
+   },
+   {
+    "size": "P4045",
+    "pn": "P4045",
+    "brand": "Unistrut",
+    "family": "strut_z",
+    "legs": [
+     {
+      "len": 2.0,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 0.8125,
+      "holes": 0,
+      "at": []
+     },
+     {
+      "len": 1.75,
+      "holes": 1,
+      "at": [
+       0.6875
+      ]
+     }
+    ],
+    "turns": [
+     90,
+     -90
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.47,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     86
+    ],
+    "weight_check": -0.079,
+    "verify": true,
+    "rise": 0.8125,
+    "words": "2-Hole Z Fitting",
+    "note": "The catalog prints the offset and one tab; the other tab is drawn the same length about the web (as the catalog draws it)."
+   },
+   {
+    "size": "P3045",
+    "pn": "P3045",
+    "brand": "Unistrut",
+    "family": "strut_z",
+    "legs": [
+     {
+      "len": 2.0,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 1.375,
+      "holes": 0,
+      "at": []
+     },
+     {
+      "len": 1.75,
+      "holes": 1,
+      "at": [
+       0.6875
+      ]
+     }
+    ],
+    "turns": [
+     90,
+     -90
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.53,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     86
+    ],
+    "weight_check": -0.061,
+    "verify": true,
+    "rise": 1.375,
+    "words": "2-Hole Z Fitting",
+    "note": "The catalog prints the offset and one tab; the other tab is drawn the same length about the web (as the catalog draws it)."
+   },
+   {
+    "size": "P5545",
+    "pn": "P5545",
+    "brand": "Unistrut",
+    "family": "strut_z",
+    "legs": [
+     {
+      "len": 2.0,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 2.4375,
+      "holes": 0,
+      "at": []
+     },
+     {
+      "len": 1.75,
+      "holes": 1,
+      "at": [
+       0.6875
+      ]
+     }
+    ],
+    "turns": [
+     90,
+     -90
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.67,
+    "materials": [
+     "steel_zinc",
+     "steel_green",
+     "steel_hdg"
+    ],
+    "pages": [
+     86
+    ],
+    "weight_check": -0.075,
+    "verify": true,
+    "rise": 2.4375,
+    "words": "2-Hole Z Fitting",
+    "note": "The catalog prints the offset and one tab; the other tab is drawn the same length about the web (as the catalog draws it)."
+   },
+   {
+    "size": "P2469",
+    "pn": "P2469",
+    "brand": "Unistrut",
+    "family": "strut_z",
+    "legs": [
+     {
+      "len": 2.125,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     },
+     {
+      "len": 4.875,
+      "holes": 0,
+      "at": []
+     },
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     }
+    ],
+    "turns": [
+     90,
+     -90
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.93,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     86
+    ],
+    "weight_check": -0.0,
+    "verify": true,
+    "rise": 4.875,
+    "words": "2-Hole Z Fitting",
+    "note": "The catalog prints the offset and one tab; the other tab is drawn the same length about the web (as the catalog draws it)."
+   }
+  ]
+ },
+ "strut_u": {
+  "standard": "Unistrut 17A U shape fittings",
+  "sizes": [
+   {
+    "size": "P1363A",
+    "pn": "P1363A",
+    "brand": "Unistrut",
+    "family": "strut_u",
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 4.0,
+      "holes": 0,
+      "at": []
+     },
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     }
+    ],
+    "turns": [
+     90,
+     90
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.78,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     87
+    ],
+    "weight_check": 0.026,
+    "verify": true,
+    "words": "2-Hole U Fitting",
+    "note": "The catalog prints the width between the legs and one leg; the other leg is drawn the same."
+   },
+   {
+    "size": "P1363B",
+    "pn": "P1363B",
+    "brand": "Unistrut",
+    "family": "strut_u",
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 5.0,
+      "holes": 0,
+      "at": []
+     },
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     }
+    ],
+    "turns": [
+     90,
+     90
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 0.89,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     87
+    ],
+    "weight_check": 0.028,
+    "verify": true,
+    "words": "2-Hole U Fitting",
+    "note": "The catalog prints the width between the legs and one leg; the other leg is drawn the same."
+   },
+   {
+    "size": "P1363C",
+    "pn": "P1363C",
+    "brand": "Unistrut",
+    "family": "strut_u",
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 6.0,
+      "holes": 0,
+      "at": []
+     },
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     }
+    ],
+    "turns": [
+     90,
+     90
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 1.01,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     87
+    ],
+    "weight_check": 0.02,
+    "verify": true,
+    "words": "2-Hole U Fitting",
+    "note": "The catalog prints the width between the legs and one leg; the other leg is drawn the same."
+   },
+   {
+    "size": "P1363D",
+    "pn": "P1363D",
+    "brand": "Unistrut",
+    "family": "strut_u",
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 7.0,
+      "holes": 0,
+      "at": []
+     },
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     }
+    ],
+    "turns": [
+     90,
+     90
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 1.12,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     87
+    ],
+    "weight_check": 0.023,
+    "verify": true,
+    "words": "2-Hole U Fitting",
+    "note": "The catalog prints the width between the legs and one leg; the other leg is drawn the same."
+   },
+   {
+    "size": "P1363E",
+    "pn": "P1363E",
+    "brand": "Unistrut",
+    "family": "strut_u",
+    "legs": [
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       0.8125
+      ]
+     },
+     {
+      "len": 8.0,
+      "holes": 0,
+      "at": []
+     },
+     {
+      "len": 1.875,
+      "holes": 1,
+      "at": [
+       1.0625
+      ]
+     }
+    ],
+    "turns": [
+     90,
+     90
+    ],
+    "w": 1.625,
+    "t": 0.25,
+    "hole_d": 0.5625,
+    "holes": 2,
+    "weight_lb": 1.24,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     87
+    ],
+    "weight_check": 0.017,
+    "verify": true,
+    "words": "2-Hole U Fitting",
+    "note": "The catalog prints the width between the legs and one leg; the other leg is drawn the same."
+   }
+  ]
+ },
+ "channel_nut": {
+  "standard": "Unistrut 17A / B-Line SS-18 channel nuts",
+  "sizes": [
+   {
+    "size": "P1006-1420",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "1/4-20",
+    "spring": "regular",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "P1000, P1100, P2000 and P3000 (B-Line B22, B24, B32)",
+    "weight_lb": 0.07,
+    "slip_lb": 300,
+    "pullout_lb": 600,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N224",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N224",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "1/4-20",
+    "spring": "regular",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "P1000, P1100, P2000 and P3000 (B-Line B22, B24, B32)",
+    "weight_lb": 0.067,
+    "slip_lb": 300,
+    "pullout_lb": 450,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P1006-1420",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P1007",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "5/16-18",
+    "spring": "regular",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "P1000, P1100, P2000 and P3000 (B-Line B22, B24, B32)",
+    "weight_lb": 0.06,
+    "slip_lb": 500,
+    "pullout_lb": 800,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N223",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N223",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "5/16-18",
+    "spring": "regular",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "P1000, P1100, P2000 and P3000 (B-Line B22, B24, B32)",
+    "weight_lb": 0.067,
+    "slip_lb": 450,
+    "pullout_lb": 750,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P1007",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P1008",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "3/8-16",
+    "spring": "regular",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "P1000, P1100, P2000 and P3000 (B-Line B22, B24, B32)",
+    "weight_lb": 0.1,
+    "slip_lb": 800,
+    "pullout_lb": 1000,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N228",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N228",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "3/8-16",
+    "spring": "regular",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "P1000, P1100, P2000 and P3000 (B-Line B22, B24, B32)",
+    "weight_lb": 0.093,
+    "slip_lb": 800,
+    "pullout_lb": 1100,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P1008",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P1009",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "7/16-14",
+    "spring": "regular",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "P1000, P1100, P2000 and P3000 (B-Line B22, B24, B32)",
+    "weight_lb": 0.09,
+    "slip_lb": 1000,
+    "pullout_lb": 1400,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N226",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N226",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "7/16-14",
+    "spring": "regular",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "P1000, P1100, P2000 and P3000 (B-Line B22, B24, B32)",
+    "weight_lb": 0.088,
+    "slip_lb": 1000,
+    "pullout_lb": 1500,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P1009",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P1010",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "1/2-13",
+    "spring": "regular",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.5,
+    "fits": "P1000, P1100, P2000 and P3000 (B-Line B22, B24, B32)",
+    "weight_lb": 0.12,
+    "slip_lb": 1500,
+    "pullout_lb": 2000,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N225",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N225",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "1/2-13",
+    "spring": "regular",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.5,
+    "fits": "P1000, P1100, P2000 and P3000 (B-Line B22, B24, B32)",
+    "weight_lb": 0.116,
+    "slip_lb": 1500,
+    "pullout_lb": 2000,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P1010",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P4006-1420",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "1/4-20",
+    "spring": "short",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "P3300, P4000, P4100, P4400 and P4520 (B-Line B42, B52, B54)",
+    "weight_lb": 0.07,
+    "slip_lb": 300,
+    "pullout_lb": 600,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N524",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N524",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "1/4-20",
+    "spring": "short",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "P3300, P4000, P4100, P4400 and P4520 (B-Line B42, B52, B54)",
+    "weight_lb": 0.067,
+    "slip_lb": 300,
+    "pullout_lb": 450,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P4006-1420",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P4007",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "5/16-18",
+    "spring": "short",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "P3300, P4000, P4100, P4400 and P4520 (B-Line B42, B52, B54)",
+    "weight_lb": 0.06,
+    "slip_lb": 500,
+    "pullout_lb": 800,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N523",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N523",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "5/16-18",
+    "spring": "short",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "P3300, P4000, P4100, P4400 and P4520 (B-Line B42, B52, B54)",
+    "weight_lb": 0.067,
+    "slip_lb": 450,
+    "pullout_lb": 750,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P4007",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P4008",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "3/8-16",
+    "spring": "short",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "P3300, P4000, P4100, P4400 and P4520 (B-Line B42, B52, B54)",
+    "weight_lb": 0.09,
+    "slip_lb": 800,
+    "pullout_lb": 1000,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N528",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N528",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "3/8-16",
+    "spring": "short",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "P3300, P4000, P4100, P4400 and P4520 (B-Line B42, B52, B54)",
+    "weight_lb": 0.093,
+    "slip_lb": 800,
+    "pullout_lb": 1100,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P4008",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P4009",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "7/16-14",
+    "spring": "short",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "P3300, P4000, P4100, P4400 and P4520 (B-Line B42, B52, B54)",
+    "weight_lb": 0.09,
+    "slip_lb": 1000,
+    "pullout_lb": 1400,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N526",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N526",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "7/16-14",
+    "spring": "short",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "P3300, P4000, P4100, P4400 and P4520 (B-Line B42, B52, B54)",
+    "weight_lb": 0.088,
+    "slip_lb": 1000,
+    "pullout_lb": 1500,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P4009",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P4010",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "1/2-13",
+    "spring": "short",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "P3300, P4000, P4100, P4400 and P4520 (B-Line B42, B52, B54)",
+    "weight_lb": 0.08,
+    "slip_lb": 1500,
+    "pullout_lb": 2000,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N525",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N525",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "1/2-13",
+    "spring": "short",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "P3300, P4000, P4100, P4400 and P4520 (B-Line B42, B52, B54)",
+    "weight_lb": 0.088,
+    "slip_lb": 1500,
+    "pullout_lb": 1500,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P4010",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P5506-1420",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "1/4-20",
+    "spring": "long",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "P5000 and P5500 (B-Line B11, B12)",
+    "weight_lb": 0.07,
+    "slip_lb": 300,
+    "pullout_lb": 600,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N724",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N724",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "1/4-20",
+    "spring": "long",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "P5000 and P5500 (B-Line B11, B12)",
+    "weight_lb": 0.067,
+    "slip_lb": 300,
+    "pullout_lb": 450,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P5506-1420",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P5507",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "5/16-18",
+    "spring": "long",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "P5000 and P5500 (B-Line B11, B12)",
+    "weight_lb": 0.06,
+    "slip_lb": 500,
+    "pullout_lb": 800,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N723",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N723",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "5/16-18",
+    "spring": "long",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "P5000 and P5500 (B-Line B11, B12)",
+    "weight_lb": 0.067,
+    "slip_lb": 450,
+    "pullout_lb": 750,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P5507",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P5508",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "3/8-16",
+    "spring": "long",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "P5000 and P5500 (B-Line B11, B12)",
+    "weight_lb": 0.1,
+    "slip_lb": 800,
+    "pullout_lb": 1000,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N728",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N728",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "3/8-16",
+    "spring": "long",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "P5000 and P5500 (B-Line B11, B12)",
+    "weight_lb": 0.093,
+    "slip_lb": 800,
+    "pullout_lb": 1100,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P5508",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P5509",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "7/16-14",
+    "spring": "long",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "P5000 and P5500 (B-Line B11, B12)",
+    "weight_lb": 0.1,
+    "slip_lb": 1000,
+    "pullout_lb": 1400,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N726",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N726",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "7/16-14",
+    "spring": "long",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "P5000 and P5500 (B-Line B11, B12)",
+    "weight_lb": 0.088,
+    "slip_lb": 1000,
+    "pullout_lb": 1500,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P5509",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P5510",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "1/2-13",
+    "spring": "long",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.5,
+    "fits": "P5000 and P5500 (B-Line B11, B12)",
+    "weight_lb": 0.12,
+    "slip_lb": 1500,
+    "pullout_lb": 2000,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N725",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N725",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "1/2-13",
+    "spring": "long",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.5,
+    "fits": "P5000 and P5500 (B-Line B11, B12)",
+    "weight_lb": 0.116,
+    "slip_lb": 1500,
+    "pullout_lb": 2000,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     81
+    ],
+    "equiv": "P5510",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P3006-1420",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "1/4-20",
+    "spring": "none",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "any 1-5/8 channel (the 1/2-13 one: P1000, P1100, P2000, P3000, P5000, P5500)",
+    "weight_lb": 0.06,
+    "slip_lb": 300,
+    "pullout_lb": 600,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N224WO",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N224WO",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "1/4-20",
+    "spring": "none",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "any 1-5/8 channel (the 1/2-13 one: P1000, P1100, P2000, P3000, P5000, P5500)",
+    "weight_lb": 0.067,
+    "slip_lb": 300,
+    "pullout_lb": 450,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     80
+    ],
+    "equiv": "P3006-1420",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P3007",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "5/16-18",
+    "spring": "none",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "any 1-5/8 channel (the 1/2-13 one: P1000, P1100, P2000, P3000, P5000, P5500)",
+    "weight_lb": 0.06,
+    "slip_lb": 500,
+    "pullout_lb": 800,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N223WO",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N223WO",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "5/16-18",
+    "spring": "none",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.25,
+    "fits": "any 1-5/8 channel (the 1/2-13 one: P1000, P1100, P2000, P3000, P5000, P5500)",
+    "weight_lb": 0.067,
+    "slip_lb": 450,
+    "pullout_lb": 750,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     80
+    ],
+    "equiv": "P3007",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P3008",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "3/8-16",
+    "spring": "none",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "any 1-5/8 channel (the 1/2-13 one: P1000, P1100, P2000, P3000, P5000, P5500)",
+    "weight_lb": 0.09,
+    "slip_lb": 800,
+    "pullout_lb": 1000,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N228WO",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N228WO",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "3/8-16",
+    "spring": "none",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "any 1-5/8 channel (the 1/2-13 one: P1000, P1100, P2000, P3000, P5000, P5500)",
+    "weight_lb": 0.093,
+    "slip_lb": 800,
+    "pullout_lb": 1100,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     80
+    ],
+    "equiv": "P3008",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P3009",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "7/16-14",
+    "spring": "none",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "any 1-5/8 channel (the 1/2-13 one: P1000, P1100, P2000, P3000, P5000, P5500)",
+    "weight_lb": 0.09,
+    "slip_lb": 1000,
+    "pullout_lb": 1400,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N226WO",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N226WO",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "7/16-14",
+    "spring": "none",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.375,
+    "fits": "any 1-5/8 channel (the 1/2-13 one: P1000, P1100, P2000, P3000, P5000, P5500)",
+    "weight_lb": 0.088,
+    "slip_lb": 1000,
+    "pullout_lb": 1500,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     80
+    ],
+    "equiv": "P3009",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "P3010",
+    "brand": "Unistrut",
+    "family": "channel_nut",
+    "thread": "1/2-13",
+    "spring": "none",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.5,
+    "fits": "any 1-5/8 channel (the 1/2-13 one: P1000, P1100, P2000, P3000, P5000, P5500)",
+    "weight_lb": 0.11,
+    "slip_lb": 1500,
+    "pullout_lb": 2000,
+    "materials": [
+     "steel_zinc",
+     "steel_hdg"
+    ],
+    "pages": [
+     72,
+     73
+    ],
+    "equiv": "N225WO",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   },
+   {
+    "size": "N225WO",
+    "brand": "B-Line",
+    "family": "channel_nut",
+    "thread": "1/2-13",
+    "spring": "none",
+    "L": 0.75,
+    "W": 1.359375,
+    "drop": 0.28125,
+    "t": 0.5,
+    "fits": "any 1-5/8 channel (the 1/2-13 one: P1000, P1100, P2000, P3000, P5000, P5500)",
+    "weight_lb": 0.116,
+    "slip_lb": 1500,
+    "pullout_lb": 2000,
+    "materials": [
+     "steel_zinc"
+    ],
+    "pages": [
+     80
+    ],
+    "equiv": "P3010",
+    "words": "Channel Nut",
+    "note": "The makers print the thread, thickness and weight but not the length and width: the 3/4 x 1-23/64 footprint is the size distributors list for these nuts. The spring is not drawn.",
+    "verify": true
+   }
+  ]
+ },
+ "not_yet": [
+  {
+   "what": "B-Line's angled, U and Z fittings, Unistrut's other U and Z fittings, wing fittings, post bases and brackets",
+   "why": "the catalogs draw them in 3D views whose printed dimensions do not settle every leg or hole; they come in a later update"
+  },
+  {
+   "what": "end caps",
+   "why": "neither catalog prints their sizes"
+  },
+  {
+   "pns": [
+    "P1750"
+   ],
+   "why": "the printed legs give a part 12% heavier than its printed weight, so a leg reading is in doubt"
+  },
+  {
+   "pns": [
+    "P1028"
+   ],
+   "why": "a plain cross of the printed size weighs 8% less than printed, so the drawn corners are not settled"
+  },
+  {
+   "pns": [
+    "B132"
+   ],
+   "why": "a plain cross of the printed size weighs 16% less than printed, so the drawn corners are not settled"
+  },
+  {
+   "pns": [
+    "P1357"
+   ],
+   "why": "the printed legs give a part 17% lighter than printed"
+  },
+  {
+   "pns": [
+    "P1359"
+   ],
+   "why": "the printed legs give a part 26% lighter than printed"
+  },
+  {
+   "pns": [
+    "P1315"
+   ],
+   "why": "the printed legs give a part 14% lighter than printed"
+  }
+ ]
+}

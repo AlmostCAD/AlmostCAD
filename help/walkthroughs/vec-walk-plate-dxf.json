@@ -1,0 +1,58 @@
+{
+  "id": "vec-walk-plate-dxf",
+  "title": "Draw a plate with a hole and export the DXF",
+  "program": "jdvector",
+  "summary": "Draw a 12 x 8 plate with a 1 inch hole, save it, and export a DXF for the plasma table, in seven steps.",
+  "order": 1,
+  "keywords": ["first drawing", "plate", "hole", "dxf", "export", "save", "beginner", "tutorial", "rectangle", "circle"],
+  "related": ["vec-getting-started", "vec-guide-shapes", "vec-guide-dxf"],
+  "steps": [
+    {
+      "text": "Pick **New…** from the File menu. Type the name **Plate**, set the **Width** to 12 and the **Height** to 8, and click **Create**.",
+      "program": "jdvector",
+      "show": "file.new",
+      "done": { "cmd": "file.new" },
+      "more": "You can also pick a sheet size from the Size list. Type sizes the shop way: 3-1/8, 2'-6\"."
+    },
+    {
+      "text": "Pick the **Rectangle** tool (or press {{key:M}}). Click on the artboard without dragging. In the box, type **12** for the Width and **8** for the Height, leave the Corner radius at 0 and click **OK**.",
+      "program": "jdvector",
+      "show": "tool.rect",
+      "done": { "cmd": "tool.rect" },
+      "more": "A click puts the top-left corner where you clicked. For a rounded corner, type a Corner radius. It goes out to the DXF as a true arc."
+    },
+    {
+      "text": "Pick the **Selection** tool (press {{key:V}}), click the rectangle, and in the **PROPERTIES** panel set **X** to 0 and **Y** to 0 with the Reference point on the bottom-left dot, so the plate sits on the artboard corner.",
+      "program": "jdvector",
+      "show": "tool.select",
+      "done": { "cmd": "tool.select" },
+      "more": "The Reference point grid decides which point of the plate X and Y mean. It starts on the center."
+    },
+    {
+      "text": "Pick the **Ellipse** tool (or press {{key:L}}). Click inside the plate, type **1** for the Width and **1** for the Height and click **OK**. That is a 1\" circle.",
+      "program": "jdvector",
+      "show": "tool.ellipse",
+      "done": { "cmd": "tool.ellipse" },
+      "more": "Hold Alt when you click and the click is the center of the circle."
+    },
+    {
+      "text": "Select the circle with the **Selection** tool, set the Reference point to the center dot, and type **X** 6 and **Y** 4 in **PROPERTIES**. The hole is in the middle of the plate.",
+      "program": "jdvector",
+      "more": "To cut the hole out of the plate as one shape, select both and click **Minus Front** in the PATHFINDER panel. It is not needed for the DXF: a circle inside an outline is already a hole."
+    },
+    {
+      "text": "Press {{key:Ctrl+S}}, pick a folder, and save the drawing as **Plate**. It is saved as a .jdv file.",
+      "program": "jdvector",
+      "show": "file.save",
+      "done": { "cmd": "file.save" },
+      "more": "Save as you go. AlmostVector also keeps a copy of unsaved work and offers it back after a crash."
+    },
+    {
+      "text": "Pick **Export DXF…** from the File menu, under **Export**. Leave the type on **Lines and arcs (CNC, R12)**, click **Export** and pick where to put the file. A **DXF REPORT** shows what is in it: one circle and four lines.",
+      "program": "jdvector",
+      "show": "file.exportDxf",
+      "done": { "cmd": "file.exportDxf" },
+      "more": "The hole is one CIRCLE in the file, not a string of short lines. If the report shows open outlines, see the troubleshooting article on gaps."
+    }
+  ]
+}

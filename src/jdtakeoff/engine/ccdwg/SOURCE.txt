@@ -1,0 +1,6 @@
+cc-dwg - CadCraft 0.8's DWG reader, the files of https://github.com/getcadcraft/cadcraft app/dwg that read a DWG
+(read.js and what it imports), copied unchanged from commit 2e6fee4a123aa47597b6d2bc388ccfd1576b0422 (2026-11-01),
+plus upstream's own fix from commit 66c3cfcba684f47854edb885ccdbad9845fa973a (2026-11-02) in read.js and objects-write.js:
+a class record's DWG and maintenance versions are BITLONG, not BITSHORT (R2018 files' maintenance version 329).
+Copyright 2026 The Data Design Group, Inc. Apache License 2.0 (LICENSE); its notice is NOTICE.
+AlmostTakeoff's own src/jdtakeoff/engine/dwg.js puts what it reads in the shape of AlmostTakeoff's DXF reader.

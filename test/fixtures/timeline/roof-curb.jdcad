@@ -1,0 +1,231 @@
+{
+ "format": "jdcad",
+ "version": 1,
+ "id": "doc_lq4zd0021q",
+ "name": "Untitled",
+ "created": "2026-10-06T11:34:49.273Z",
+ "modified": "2026-10-06T11:34:54.770Z",
+ "settings": {
+  "units": "in",
+  "displayFormat": "fractional",
+  "denom": 64,
+  "decimals": 3,
+  "angleDecimals": 1
+ },
+ "params": {
+  "d1": {
+   "expr": "10 in",
+   "kind": "length",
+   "owner": "sketch_lq9570033d",
+   "comment": "",
+   "user": false
+  },
+  "d2": {
+   "expr": "5 in",
+   "kind": "length",
+   "owner": "sketch_lq9570033d",
+   "comment": "",
+   "user": false
+  },
+  "d3": {
+   "expr": "1/2 in",
+   "kind": "length",
+   "owner": "extrude_lq9810048p",
+   "comment": "Extrude distance",
+   "user": false
+  }
+ },
+ "paramSeq": 3,
+ "features": [
+  {
+   "id": "sketch_lq9570033d",
+   "type": "sketch",
+   "name": "Sketch1",
+   "plane": {
+    "kind": "origin",
+    "name": "XY"
+   },
+   "sk": {
+    "ents": {
+     "_o": {
+      "t": "point",
+      "x": 0,
+      "y": 0,
+      "fixed": true,
+      "origin": true
+     },
+     "p1": {
+      "t": "point",
+      "x": 10,
+      "y": 0
+     },
+     "p2": {
+      "t": "point",
+      "x": 10,
+      "y": 5
+     },
+     "p3": {
+      "t": "point",
+      "x": 0,
+      "y": 5
+     },
+     "l4": {
+      "t": "line",
+      "p1": "_o",
+      "p2": "p1",
+      "cons": false
+     },
+     "l5": {
+      "t": "line",
+      "p1": "p1",
+      "p2": "p2",
+      "cons": false
+     },
+     "l6": {
+      "t": "line",
+      "p1": "p2",
+      "p2": "p3",
+      "cons": false
+     },
+     "l7": {
+      "t": "line",
+      "p1": "p3",
+      "p2": "_o",
+      "cons": false
+     }
+    },
+    "cons": [
+     {
+      "id": "k8",
+      "t": "horizontal",
+      "a": "l4"
+     },
+     {
+      "id": "k9",
+      "t": "horizontal",
+      "a": "l6"
+     },
+     {
+      "id": "k10",
+      "t": "vertical",
+      "a": "l5"
+     },
+     {
+      "id": "k11",
+      "t": "vertical",
+      "a": "l7"
+     }
+    ],
+    "dims": [
+     {
+      "id": "d12",
+      "t": "distance",
+      "a": "l4",
+      "pos": [
+       5,
+       -0.6
+      ],
+      "param": "d1"
+     },
+     {
+      "id": "d13",
+      "t": "distance",
+      "a": "l7",
+      "pos": [
+       -0.6,
+       2.5
+      ],
+      "param": "d2"
+     }
+    ],
+    "proj": [],
+    "seq": 13,
+    "names": [
+     [
+      "p.bottom",
+      "l4"
+     ],
+     [
+      "p.right",
+      "l5"
+     ],
+     [
+      "p.top",
+      "l6"
+     ],
+     [
+      "p.left",
+      "l7"
+     ],
+     [
+      "p.p1",
+      "_o"
+     ],
+     [
+      "p.p2",
+      "p1"
+     ],
+     [
+      "p.p3",
+      "p2"
+     ],
+     [
+      "p.p4",
+      "p3"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "extrude_lq9810048p",
+   "type": "extrude",
+   "name": "Extrude1",
+   "profiles": [
+    {
+     "sketch": "sketch_lq9570033d",
+     "key": "l4+,l5+,l6+,l7+",
+     "sample": [
+      5,
+      2.5
+     ]
+    }
+   ],
+   "faces": [],
+   "mode": "one",
+   "ext1": "distance",
+   "ext2": "distance",
+   "op": "new",
+   "symmetricWhole": false,
+   "d1Param": "d3",
+   "taper1Param": null,
+   "startOffsetParam": null
+  }
+ ],
+ "marker": 2,
+ "bodies": {
+  "extrude_lq9810048p": {
+   "name": "Body1",
+   "visible": true,
+   "autoName": "Body1",
+   "autoHint": null
+  }
+ },
+ "comps": {},
+ "sketchVis": {
+  "sketch_lq9570033d": false
+ },
+ "planeVis": {},
+ "originVisible": false,
+ "counters": {
+  "Sketch": 1,
+  "Extrude": 1,
+  "Body": 1
+ },
+ "sheetRules": null,
+ "activeSheetRule": null,
+ "ductStandards": null,
+ "namedViews": [],
+ "selSets": [],
+ "drawings": [],
+ "home": null
+}

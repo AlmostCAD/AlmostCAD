@@ -1,0 +1,206 @@
+{
+  "sources": [
+    {"id": "s1", "title": "CDE Fasteners spec sheet sthexhd - ASME B18.6.3-2013 'Hex & Hex Washer Heads for Self-Tapping & Self-Drilling Screws' (A, W, H, F, U max/min; head_h/washer values used here = max limits)", "url": "https://cdefasteners.com/sites/default/files/product-specs/sthexhd.pdf"},
+    {"id": "s2", "title": "Tanner Bolt Sthexhd.pdf - same ASME B18.6.3 hex/hex-washer head table (header cites 2010 edition); rows #4-#1/2 agree with s1 for #6-#14", "url": "https://www.tannerbolt.com/media/akeneo_connector/Sthexhd.pdf"},
+    {"id": "s3", "title": "AFT Fasteners - Hex Head and Hex Washer Head dimension table (width across flats, head height, washer dia, washer thickness, max/min); agrees with s1/s2", "url": "https://aftfasteners.com/hex-head-machine-screws-hex-washer-heads-machine-screws-dimensions-specifications"},
+    {"id": "s4", "title": "Fastener Superstore item 394879 - #6-20 self-drilling hex washer head, steel/zinc: head ht 0.080-0.093, washer dia 0.302-0.328, 1/4 AF, #2 point", "url": "https://www.fastenersuperstore.com/products/394879/self-drilling-screws?pid=18324"},
+    {"id": "s5", "title": "Fastener Superstore item 362331 - #8-18 self-drilling hex washer head: head ht 0.096-0.110, washer dia 0.322-0.348, 1/4 AF, #2 point", "url": "https://www.fastenersuperstore.com/products/362331/self-drilling-screws"},
+    {"id": "s6", "title": "Fastener Superstore item 364540 - #12-14 self-drilling hex washer head: head ht 0.139-0.155, washer dia 0.398-0.432, 5/16 AF, #3 point", "url": "https://www.fastenersuperstore.com/products/364540/self-drilling-screws"},
+    {"id": "s7", "title": "Fastener Superstore item 242363 - #6-20 Type AB hex washer head: head ht 0.080-0.093, washer dia 0.302-0.328, 1/4 AF", "url": "https://www.fastenersuperstore.com/products/242363/self-tapping-screws"},
+    {"id": "s8", "title": "Fastener Superstore item 433564 - #10-16 Type AB hex washer head: washer dia 0.384-0.414, 5/16 AF", "url": "https://www.fastenersuperstore.com/products/433564/self-tapping-screws"},
+    {"id": "s9", "title": "Fastener Superstore item 354035 - 1/4-14 (#14) Type AB hex washer head, 18-8: head ht 0.172-0.190, washer dia 0.480-0.520, 3/8 AF", "url": "https://www.fastenersuperstore.com/products/354035/self-tapping-screws"},
+    {"id": "s10", "title": "Fastener Superstore item 162399 - 1/4-14 (#14) Type AB hex washer head, steel/zinc: same head ht/washer dia as s9 but listed 7/16 AF (alternate wrench size)", "url": "https://www.fastenersuperstore.com/products/162399/self-tapping-screws"},
+    {"id": "s11", "title": "American Fastener Technologies - self-drilling screw thread table: #6-20 .139/.135, #8-18 .166/.161, #10-16 .189/.183, #12-14 .215/.209, 1/4-14 .246/.240 major dia max/min; point protrusion allowances", "url": "https://www.americanfastener.com/self-drilling-screws/"},
+    {"id": "s12", "title": "Allfasteners USA - Self Drilling Screws technical data sheet (SAE J78 Type BSD major/minor dia and point protrusion; matches s11 major dia)", "url": "https://allfasteners.com/pub/media/sparsh/product_attachment/SelfDrillingScrews_TDS.pdf"},
+    {"id": "s13", "title": "Tanner Bolt / CDE Stdrill.pdf - SAE J78-2013 Type BSD/CSD self-drilling screws, 'Type BSD Self-Drilling Screw Selection Chart': 6/#2 .035-.090, 8/#2 .035-.100, 10/#2 .035-.110, 10/#3 .110-.175, 12/#3 .110-.210, 1/4/#3 .110-.220", "url": "https://www.tannerbolt.com/media/akeneo_connector/Stdrill.pdf"},
+    {"id": "s14", "title": "AFT Fasteners - self-drilling screws 'material thickness by point size' table: #2 pt #6 .035-.090, #8 .035-.100, #10 .035-.110; #3 pt #10 .110-.175, #12 .110-.210, #14 .110-.210", "url": "https://www.aftfasteners.com/self-drilling-screws/"},
+    {"id": "s15", "title": "ITW Buildex TEKS Light Duty selector (8-18 x 1/2 #2 pt .036-.100; 10-16 #3 pt .036-.175; 10-16/1-4-14 #1 pt .018-.095; lengths)", "url": "https://www.buildsite.com/pdf/itwbuildex/TEKS-Self-Drilling-Fasteners-Product-Data-2964407.pdf"},
+    {"id": "s16", "title": "ITW Buildex TEKS Medium Duty selector (12-14 and 1/4-14 HWH, drill & tap capacity .036-.210, lengths 3/4 to 4)", "url": "https://www.buildsite.com/pdf/itwbuildex/TEKS-Self-Drilling-Fasteners-Product-Data-2964408.pdf"},
+    {"id": "s17", "title": "ICC-ES ESR-2196 (Hilti self-drilling screws, ASTM C1513) Table 1: #8-18 #2 .035-.100; #10-16 #2 .035-.110 and #3 .110-.175; #12-14 #3 .110-.210; 1/4-14 #3 .110-.220; lengths", "url": "https://icc-es.org/wp-content/uploads/report-directory/ESR-2196.pdf"},
+    {"id": "s18", "title": "ICC-ES ESR-1976 (ITW Buildex TEKS) Table 1: #12-14 and 1/4-14 TEKS/3 capacity .036-.210 (disagrees with .220 in s13/s17 for 1/4-14); lengths 1/2 to 4", "url": "https://icc-es.org/wp-content/uploads/report-directory/ESR-1976.pdf"},
+    {"id": "s19", "title": "CDE Fasteners - indented hex washer self-drill screw inventory by size (lengths for #6-20, #8-18, #10-16, #12-14); states made to ASME B18.6.3 & SAE J78", "url": "https://cdefasteners.com/order-online/unslotted-indented-hexwasher-self-drill-screw-full-thread-zinc-and-bake"},
+    {"id": "s20", "title": "CDE Fasteners - self-drill product listing (#10-16 and #12-14 lengths)", "url": "https://cdefasteners.com/taxonomy/term/6208"},
+    {"id": "s21", "title": "Engineers Edge - Sheet metal thread dimensions for Types AB, A (cites ANSI B18.6.4): AB #6-20 .139/.132, #8-18 .166/.159, #10-16 .189/.182, #12-14 .215/.208, 1/4-14 .246/.237 major dia max/min", "url": "https://ns2.engineersedge.com/hardware/sheet_metal_thread_dimensions_15668.htm"},
+    {"id": "s22", "title": "Tanner Bolt / CDE SttypeAB.pdf - ASME B18.6.3-2013 'Threads for Self-Tapping Screws Type AB' (TPI and major/minor dia; agrees with s21)", "url": "https://www.tannerbolt.com/media/akeneo_connector/SttypeAB.pdf"},
+    {"id": "s23", "title": "Engineers Edge - Approximate pilot hole sizes for Type A steel sheet metal screws by sheet thickness (drilled/clean-punched column used). NO Type AB by-gauge table was found, so this Type A table is the proxy for pilot_hole_by_gauge: .018/.024/.030/.036/.048 in mapped to 26/24/22/20/18 ga. #12 and #14 have no .018 row and #6 has no .048 row - nearest published row carried", "url": "https://engineersedge.com/hardware/pilot_hole_sizes_for_steel_sheet_metal_15670.htm"},
+    {"id": "s24", "title": "TR Fastenings - Type AB inch hole sizes (thickness-independent): #6 .116 (#32), #8 .136 (#29), #10 .159 (#21), #12 .182 (#14), 1/4 .209 (#4); max/min hole ranges", "url": "https://www.trfastenings.com/knowledge-base/self-tapping-screws/hole-sizes"},
+    {"id": "s25", "title": "Triangle Fastener (SFS) - tapping screw hole size chart #6-20 #32 (.124/.116/.108), #8-18 #29 (.148/.138/.128), #10-16 #21 (.170/.159/.148), #12-14 #14 (.194/.182/.169), 1/4-14 #4 (.226/.211/.196)", "url": "https://apps.uk.sfs.com/sana/scc/live/TFC/MASTER%20DOCUMENT%20PDF%20FILES/244%20drill%20bit%20%20hole%20size%20chart%20for%20tapping%20screws%20technical%20data.pdf"},
+    {"id": "s26", "title": "Tanner Bolt / CDE Sthole.pdf - Suggested test plate thicknesses & hole sizes for Types AB-B-25 (ASME test-plate holes: 6-20 #32 .116, 8-18 #29 .136, 10-16 #21 .159, 12-14 3/16 .1875, 1/4-14 5.5mm .2165)", "url": "https://www.tannerbolt.com/media/akeneo_connector/Sthole.pdf"},
+    {"id": "s27", "title": "Fastener Superstore pilot hole and drill bit sizing chart - Type AB/B/25 recommended holes (#6 .116, #8 .136, #10 .159, #12 .1875, 1/4 .2188)", "url": "https://www.fastenersuperstore.com/fastener-guides/pilot-hole-drill-bit-sizing-chart"},
+    {"id": "s28", "title": "Albany County Fasteners - sheet metal screw size chart (common lengths: #6 3/8-3, #8 1/2-4, #10 1/2-6, #12 3/4-6, #14 3/4-6)", "url": "https://www.albanycountyfasteners.com/media/be/5c/b0/1764617820/sheet-metal-screw-size-chart.pdf"},
+    {"id": "s29", "title": "CDE Fasteners - Type AB truss-head inventory by size (stocked Type AB lengths per size)", "url": "https://cdefasteners.com/taxonomy/term/5973"},
+    {"id": "s30", "title": "CDE Fasteners - Type AB serrated hex washer 7/16 AF, 1/4-14 x 5/8, 3/4, 1 (made to ASME B18.6.3 & SAE J933)", "url": "https://cdefasteners.com/taxonomy/term/5975"},
+    {"id": "s31", "title": "Olander.com item pages for Stanley POP 1/8 dia aluminum body/steel mandrel (AD41BS, AD42ABS, AD43ABS, AD44ABS, AD45BS, AD46BS, AD48BS, AD410BS): grip ranges, mandrel .076, flange dia .238-.262, flange thk .032-.040, drill #30, blind-side protrusion. Pattern: https://www.olander.com/items/<ITEM>", "url": "https://www.olander.com/items/AD42ABS"},
+    {"id": "s32", "title": "Olander.com item pages for Stanley POP 5/32 dia (AD52ABS, AD53BS, AD54BS, AD56BS, AD58BS, AD58ABS): grip, mandrel .095, flange dia .296-.328, flange thk .039-.047, drill #20, protrusion", "url": "https://www.olander.com/items/AD54BS"},
+    {"id": "s33", "title": "Olander.com item pages for Stanley POP 3/16 dia (AD62BS, AD64BS, AD66BS, AD610BS, AD612BS, AD614BS; AD616BS title; AD68ABSLF): grip, mandrel .114, flange dia .357-.393, flange thk .047-.055, hole .192-.196, drill #10, protrusion", "url": "https://www.olander.com/items/AD64BS"},
+    {"id": "s34", "title": "Olander.com item pages for Stanley POP 1/4 dia (AD84BS title, SD84BS, AD86BS, AD88BS, SD812BS, SD816BS): grip, mandrel .151, flange dia .475-.525, flange thk .065-.073, hole .257-.261, drill F, protrusion", "url": "https://www.olander.com/items/AD86BS"},
+    {"id": "s35", "title": "Lawson Products open-end dome-head rivet item pages (industry no. 42, 44, 45, 46, 48, 54, 56, 58, 62, 64, 66, 610, 84, 86, 88, 812): grip, body length, head dia and height (IFI nominal .250/.040, .315/.050, .375/.060, .500/.080), drill", "url": "https://www.lawsonproducts.com/products/open-end-rivet-dome-head-aluminum-1-8-1949"},
+    {"id": "s36", "title": "McMaster-Carr blind rivet tables (domed head): grip ranges, lengths, head dia/ht examples (1/8 .262/.04, 1/4 .525 or .5/.08)", "url": "https://www.mcmaster.com/products/97519A652/"},
+    {"id": "s37", "title": "Zoro - Stanley POP AD43BS201 (1/8, IFI-114-19): grip .126-.187, head 1/4 x .036, body length listed 5/16 (nominal; about .025 shorter than .337 in s35/s40)", "url": "https://www.zoro.com/stanley-engineered-fastening-blind-rivet-dome-head-18-in-dia-516-in-l-aluminum-body-500-pk-ad43bs201/i/G2492156/"},
+    {"id": "s38", "title": "Zoro Select 3/16 x 6-12 open-end dome rivet (IFI 114): grip .626-.750, body length 61/64, head 3/8 +/-.019 x .06, drill #11", "url": "https://www.zoro.com/zoro-select-blind-rivet-dome-head-316-in-dia-6164-in-l-aluminum-body-250-pk-u341210180612/i/G2795180/"},
+    {"id": "s39", "title": "New Holland Rochester - Size 52 open-end blind rivet (IFI 114 Grade 11): length under head .300, head .312 x .050, drill #20", "url": "https://www.newhollandrochester.com/shop/34149/"},
+    {"id": "s40", "title": "RivetsChunk.pdf (IFI-grade open-end rivet catalog pages, dash 32-816). Used only for 1/8, 3/16, 1/4 body lengths (agree with s35); its 5/32 section is garbled and was NOT used", "url": "https://cdn.glitch.com/b94de031-23a0-4bb9-8af8-62b636e54303%2FRivetsChunk.pdf"},
+    {"id": "s41", "title": "Albany County Fasteners - blind rivet size chart (drill: 1/8 #30, 5/32 #20, 3/16 #9, 1/4 F; head dia .250/.313/.375/.500)", "url": "https://www.albanycountyfasteners.com/media/d2/48/f5/1764614304/blind-rivet-size-chart.pdf"},
+    {"id": "s42", "title": "Zoro - Stanley POP AD810BS203 (1/4, IFI-114-19): grip .501-.625, head 1/2 x .069, body length listed 27/32 (nominal; s35/s40 list .875 for 8-10)", "url": "https://www.zoro.com/stanley-engineered-fastening-blind-rivet-dome-head-14-in-dia-2732-in-l-aluminum-body-100-pk-ad810bs203/i/G1543263/"}
+  ],
+
+  "hex_washer_head_self_drilling": {
+    "standard": "ASME B18.6.4 / SAE J78 (self-drilling tapping screws, hex washer head)",
+    "sizes": [
+      {
+        "size": "#6-20", "d": 0.139, "tpi": 20,
+        "hex_af": 0.250, "head_h": 0.093, "washer_dia": 0.328, "washer_t": 0.025,
+        "point": "#2", "drill_capacity": 0.090,
+        "lengths": [0.375, 0.5, 0.625, 0.75, 1.0, 1.25, 1.5, 2.0],
+        "src": ["s1", "s2", "s3", "s4", "s11", "s12", "s13", "s14", "s19"]
+      },
+      {
+        "size": "#8-18", "d": 0.166, "tpi": 18,
+        "hex_af": 0.250, "head_h": 0.110, "washer_dia": 0.348, "washer_t": 0.031,
+        "point": "#2", "drill_capacity": 0.100,
+        "lengths": [0.375, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0],
+        "src": ["s1", "s2", "s3", "s5", "s11", "s12", "s13", "s14", "s15", "s17", "s19"]
+      },
+      {
+        "size": "#10-16", "d": 0.189, "tpi": 16,
+        "hex_af": 0.312, "head_h": 0.120, "washer_dia": 0.414, "washer_t": 0.031,
+        "point": "#2", "drill_capacity": 0.110,
+        "lengths": [0.375, 0.5, 0.625, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0],
+        "src": ["s1", "s2", "s3", "s11", "s12", "s13", "s14", "s17", "s19", "s20"]
+      },
+      {
+        "size": "#12-14", "d": 0.215, "tpi": 14,
+        "hex_af": 0.312, "head_h": 0.155, "washer_dia": 0.432, "washer_t": 0.039,
+        "point": "#3", "drill_capacity": 0.210,
+        "lengths": [0.5, 0.625, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0],
+        "src": ["s1", "s2", "s3", "s6", "s11", "s12", "s13", "s14", "s16", "s17", "s18", "s19", "s20"]
+      },
+      {
+        "size": "1/4-14", "d": 0.246, "tpi": 14,
+        "hex_af": 0.375, "head_h": 0.190, "washer_dia": 0.520, "washer_t": 0.050,
+        "point": "#3", "drill_capacity": 0.220,
+        "lengths": [0.75, 0.875, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0],
+        "src": ["s1", "s2", "s3", "s9", "s10", "s11", "s12", "s13", "s16", "s17", "s18"],
+        "verify": true
+      }
+    ]
+  },
+
+  "hex_washer_head_type_ab": {
+    "standard": "ASME B18.6.4 type AB sheet metal screw, hex washer head (HVAC zip screws)",
+    "sizes": [
+      {
+        "size": "#6", "d": 0.139, "tpi": 20,
+        "hex_af": 0.250, "head_h": 0.093, "washer_dia": 0.328, "washer_t": 0.025,
+        "pilot_hole_by_gauge": {"26": 0.104, "24": 0.104, "22": 0.104, "20": 0.106, "18": 0.106},
+        "lengths": [0.375, 0.5, 0.625, 0.75, 1.0],
+        "src": ["s1", "s2", "s3", "s7", "s21", "s22", "s23", "s24", "s25", "s26", "s27", "s28", "s29"],
+        "verify": true
+      },
+      {
+        "size": "#8", "d": 0.166, "tpi": 18,
+        "hex_af": 0.250, "head_h": 0.110, "washer_dia": 0.348, "washer_t": 0.031,
+        "pilot_hole_by_gauge": {"26": 0.125, "24": 0.125, "22": 0.125, "20": 0.125, "18": 0.128},
+        "lengths": [0.5, 0.625, 0.75, 1.0, 1.25, 1.5, 2.0],
+        "src": ["s1", "s2", "s3", "s5", "s21", "s22", "s23", "s24", "s25", "s26", "s27", "s28", "s29"],
+        "verify": true
+      },
+      {
+        "size": "#10", "d": 0.189, "tpi": 16,
+        "hex_af": 0.312, "head_h": 0.120, "washer_dia": 0.414, "washer_t": 0.031,
+        "pilot_hole_by_gauge": {"26": 0.136, "24": 0.136, "22": 0.136, "20": 0.136, "18": 0.149},
+        "lengths": [0.5, 0.625, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0],
+        "src": ["s1", "s2", "s3", "s8", "s21", "s22", "s23", "s24", "s25", "s26", "s27", "s28", "s29"],
+        "verify": true
+      },
+      {
+        "size": "#12", "d": 0.215, "tpi": 14,
+        "hex_af": 0.312, "head_h": 0.155, "washer_dia": 0.432, "washer_t": 0.039,
+        "pilot_hole_by_gauge": {"26": 0.161, "24": 0.161, "22": 0.161, "20": 0.161, "18": 0.161},
+        "lengths": [0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0],
+        "src": ["s1", "s2", "s3", "s6", "s21", "s22", "s23", "s24", "s25", "s26", "s27", "s28", "s29"],
+        "verify": true
+      },
+      {
+        "size": "#14", "d": 0.246, "tpi": 14,
+        "hex_af": 0.375, "head_h": 0.190, "washer_dia": 0.520, "washer_t": 0.050,
+        "pilot_hole_by_gauge": {"26": 0.185, "24": 0.185, "22": 0.189, "20": 0.191, "18": 0.196},
+        "lengths": [0.625, 0.75, 1.0, 1.25, 1.5, 2.0],
+        "src": ["s1", "s2", "s3", "s9", "s10", "s21", "s22", "s23", "s24", "s25", "s26", "s27", "s28", "s29", "s30"],
+        "verify": true
+      }
+    ]
+  },
+
+  "blind_rivet_open_end": {
+    "standard": "IFI-114 open-end blind rivets, dome head, aluminum body / steel mandrel (Grade 52 style)",
+    "sizes": [
+      {
+        "dia_code": 4, "d": 0.125, "drill": "#30", "drill_dia": 0.1285,
+        "head_dia": 0.250, "head_h": 0.040, "mandrel_dia": 0.076,
+        "grips": [
+          {"code": "4-1", "grip_min": 0.031, "grip_max": 0.062, "body_length": 0.212},
+          {"code": "4-2", "grip_min": 0.063, "grip_max": 0.125, "body_length": 0.275},
+          {"code": "4-3", "grip_min": 0.126, "grip_max": 0.187, "body_length": 0.337},
+          {"code": "4-4", "grip_min": 0.188, "grip_max": 0.250, "body_length": 0.400},
+          {"code": "4-5", "grip_min": 0.251, "grip_max": 0.312, "body_length": 0.462},
+          {"code": "4-6", "grip_min": 0.313, "grip_max": 0.375, "body_length": 0.525},
+          {"code": "4-8", "grip_min": 0.376, "grip_max": 0.500, "body_length": 0.650},
+          {"code": "4-10", "grip_min": 0.501, "grip_max": 0.625, "body_length": 0.775}
+        ],
+        "src": ["s31", "s35", "s36", "s37", "s40", "s41"],
+        "verify": true
+      },
+      {
+        "dia_code": 5, "d": 0.15625, "drill": "#20", "drill_dia": 0.161,
+        "head_dia": 0.312, "head_h": 0.050, "mandrel_dia": 0.095,
+        "grips": [
+          {"code": "5-2", "grip_min": 0.063, "grip_max": 0.125, "body_length": 0.300},
+          {"code": "5-3", "grip_min": 0.126, "grip_max": 0.187, "body_length": 0.363, "verify": true},
+          {"code": "5-4", "grip_min": 0.188, "grip_max": 0.250, "body_length": 0.425},
+          {"code": "5-6", "grip_min": 0.251, "grip_max": 0.375, "body_length": 0.550},
+          {"code": "5-8", "grip_min": 0.376, "grip_max": 0.500, "body_length": 0.675}
+        ],
+        "src": ["s32", "s35", "s36", "s39", "s41"],
+        "verify": true
+      },
+      {
+        "dia_code": 6, "d": 0.1875, "drill": "#10", "drill_dia": 0.1935,
+        "head_dia": 0.375, "head_h": 0.060, "mandrel_dia": 0.114,
+        "grips": [
+          {"code": "6-2", "grip_min": 0.063, "grip_max": 0.125, "body_length": 0.325},
+          {"code": "6-4", "grip_min": 0.126, "grip_max": 0.250, "body_length": 0.450},
+          {"code": "6-6", "grip_min": 0.251, "grip_max": 0.375, "body_length": 0.575},
+          {"code": "6-8", "grip_min": 0.376, "grip_max": 0.500, "body_length": 0.700},
+          {"code": "6-10", "grip_min": 0.501, "grip_max": 0.625, "body_length": 0.825},
+          {"code": "6-12", "grip_min": 0.626, "grip_max": 0.750, "body_length": 0.950},
+          {"code": "6-14", "grip_min": 0.751, "grip_max": 0.875, "body_length": 1.075},
+          {"code": "6-16", "grip_min": 0.876, "grip_max": 1.000, "body_length": 1.200, "verify": true}
+        ],
+        "src": ["s33", "s35", "s36", "s38", "s40", "s41"],
+        "verify": true
+      },
+      {
+        "dia_code": 8, "d": 0.250, "drill": "F", "drill_dia": 0.257,
+        "head_dia": 0.500, "head_h": 0.080, "mandrel_dia": 0.151,
+        "grips": [
+          {"code": "8-4", "grip_min": 0.063, "grip_max": 0.250, "body_length": 0.500, "verify": true},
+          {"code": "8-6", "grip_min": 0.251, "grip_max": 0.375, "body_length": 0.625},
+          {"code": "8-8", "grip_min": 0.376, "grip_max": 0.500, "body_length": 0.750},
+          {"code": "8-10", "grip_min": 0.501, "grip_max": 0.625, "body_length": 0.875, "verify": true},
+          {"code": "8-12", "grip_min": 0.626, "grip_max": 0.750, "body_length": 1.000},
+          {"code": "8-14", "grip_min": 0.751, "grip_max": 0.875, "body_length": 1.125, "verify": true},
+          {"code": "8-16", "grip_min": 0.876, "grip_max": 1.000, "body_length": 1.250}
+        ],
+        "src": ["s34", "s35", "s36", "s40", "s41", "s42"],
+        "verify": true
+      }
+    ]
+  },
+
+  "materials": [
+    {"id": "steel_zinc", "label": "Steel, zinc plated", "density_lb_in3": 0.2836},
+    {"id": "ss410", "label": "410 stainless", "density_lb_in3": 0.28},
+    {"id": "al_steel_mandrel", "label": "Aluminum body, steel mandrel", "density_lb_in3": 0.0975}
+  ]
+}

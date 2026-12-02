@@ -1,0 +1,11 @@
+SECTION 23 31 13 - METAL DUCTS
+PART 3 - EXECUTION
+3.5 DUCT CONSTRUCTION SCHEDULE
+  A. Build each system to the classes below.
+| SYSTEM | PRESSURE CLASS | SEAL CLASS | LEAKAGE CLASS (RECT / ROUND)
+| Supply, upstream of VAV boxes | +4 in. wg | A | 6 / 3
+| Supply, downstream of VAV boxes | +2 in. wg | A | 12 / 6
+| Return | -2 in. wg | A | 12 / 6
+| Exhaust | -2 in. wg | A | 12 / 6
+| Outside air | -1 in. wg | B | 24 / 12
+END OF SECTION 23 31 13

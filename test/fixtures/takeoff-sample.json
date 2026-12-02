@@ -1,0 +1,51 @@
+{
+  "_about": "A made-up takeoff (one floor, one rooftop unit, two VAV boxes) for JDcad's takeoff tests. Every problem the checks look for is in it on purpose: see test/takeoff.test.mjs.",
+  "job": "Sample Building - 1st Floor",
+  "job_no": "S-100",
+  "source": "Sample M-101 (made up)",
+  "ref": "L1",
+  "levels": { "L1": 0, "Roof": 14 },
+  "z": { "ceil": 9, "joist": 12.5 },
+  "joint_len_in": 60,
+  "sheet": { "name": "M-101", "page": 1, "scale": "1/8\" = 1'-0\"", "origin_pt": [72, 72] },
+  "rooms": [["101", "OFFICE", 20, 72], ["102", "OFFICE", 34, 32], ["103", "CONFERENCE", 45, 95], ["105", "STORAGE", 6, 20]],
+  "air_types": {
+    "B": "TITUS TMS-AA 24x24, 8\" neck, 290 cfm max",
+    "C": "TITUS TMS-AA 24x24, 10\" neck, 410 cfm max",
+    "D": "TITUS PXP-AA 24x24 (22x22 neck) return/transfer, 1300 cfm max"
+  },
+  "runs": [
+    { "id": "SA-M", "sys": "SA", "pts": [[10, 50], [25, 50], [40, 50]], "sizes": [[24, 16], [20, 14]], "zs": [10.5, 10.5], "start": { "k": "riser", "to": "Roof", "note": "FROM RTU-1 ABOVE" }, "end": { "k": "cap" } },
+    { "id": "IN-1", "sys": "SA", "pts": [[20, 50], [20, 60]], "sizes": [[10]], "zs": [10.5], "start": { "k": "tap", "on": "SA-M" }, "end": { "k": "vav_in", "tag": "VAV-1" } },
+    { "id": "V1", "sys": "SA", "pts": [[20, 64], [20, 80], [30, 80]], "sizes": [[12, 10]], "zs": [10.5], "start": { "k": "vav_out", "tag": "VAV-1" }, "end": { "k": "cap" } },
+    { "id": "IN-2", "sys": "SA", "pts": [[35, 50], [35, 42]], "sizes": [[8]], "zs": [10.5], "start": { "k": "tap", "on": "SA-M" }, "end": { "k": "vav_in", "tag": "VAV-2" } },
+    { "id": "V2", "sys": "SA", "pts": [[35, 38], [35, 30]], "sizes": [[6, 6]], "zs": [10.5], "start": { "k": "vav_out", "tag": "VAV-2" }, "end": { "k": "cap" } },
+    { "id": "RA-M", "sys": "RA", "pts": [[30, 56], [10, 56]], "sizes": [[20, 12]], "zs": [10.5], "start": { "k": "cap" }, "end": { "k": "riser", "to": "Roof", "note": "TO RTU-1 ABOVE" }, "dtype": "mitered" },
+    { "id": "RB-1", "sys": "RA", "pts": [[30, 62], [30, 57]], "sizes": [[8, 8]], "zs": [9.3], "start": { "k": "drop", "grille": "G2" }, "end": { "k": "tap", "on": "RA-M" } },
+    { "id": "X-1", "sys": "RA", "pts": [[40, 70], [45, 70]], "sizes": [[8, 8]], "zs": [12.3], "start": { "k": "tap", "on": "RA-M" }, "end": { "k": "open" } }
+  ],
+  "vavs": [
+    { "tag": "VAV-1", "cfm": 750, "min": 250, "inlet": 10, "xy": [20, 62], "dir": [0, 1] },
+    { "tag": "VAV-2", "cfm": 800, "min": 250, "inlet": 8, "xy": [35, 40], "dir": [0, -1] }
+  ],
+  "terminals": [
+    { "tag": "D1", "type": "B", "sys": "SA", "cfm": 250, "xy": [18, 70], "vav": "VAV-1", "neck": 8, "vd": true, "feed": { "run": "V1", "tap": [20, 70], "path": [[19, 70]] } },
+    { "tag": "D2", "type": "B", "sys": "SA", "cfm": 250, "xy": [28, 83], "vav": "VAV-1", "neck": 10, "vd": true, "feed": { "run": "V1", "tap": [28, 80], "path": [[28, 81]] } },
+    { "tag": "D3", "type": "B", "sys": "SA", "cfm": 250, "xy": [24, 92], "vav": "VAV-1", "neck": 8, "vd": true, "feed": { "run": "V1", "tap": [24, 80], "path": [[24, 81]] } },
+    { "tag": "D4", "type": "C", "sys": "SA", "cfm": 400, "xy": [33, 32], "vav": "VAV-2", "neck": 10, "vd": true, "feed": { "run": "V2", "tap": [35, 32], "path": [[34, 32]] } },
+    { "tag": "D5", "type": "Q", "sys": "SA", "cfm": 150, "xy": [5, 5], "neck": 6 },
+    { "tag": "G1", "type": "D", "sys": "RA", "cfm": 600, "xy": [25, 56], "neck": [24, 12] },
+    { "tag": "G2", "type": "D", "sys": "RA", "cfm": 300, "xy": [30, 62], "neck": [8, 8] },
+    { "tag": "G3", "type": "D", "sys": "RA", "cfm": 200, "xy": [5, 10], "neck": [8, 8] }
+  ],
+  "collars": [{ "grille": "G1", "run": "RA-M", "xy": [25, 56] }],
+  "flags": ["Made up for the tests"],
+  "schedules": {
+    "vav": [
+      { "tag": "VAV-1", "space_served": "101 OFFICE; 103 CONFERENCE", "cooling_cfm_max": 750, "cooling_cfm_min": 250, "inlet_dia_in": 10 },
+      { "tag": "VAV-2", "space_served": "102 OFFICE", "cooling_cfm_max": 850, "cooling_cfm_min": 250, "inlet_dia_in": 8 },
+      { "tag": "VAV-9", "space_served": "105 STORAGE", "cooling_cfm_max": 300, "cooling_cfm_min": 100, "inlet_dia_in": 6 }
+    ],
+    "rtu": [{ "tag": "RTU-1", "max_supply_cfm": 2000, "min_oa_cfm": 300, "area_served": "1ST FLOOR" }]
+  }
+}

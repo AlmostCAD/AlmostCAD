@@ -1,0 +1,64 @@
+{
+  "id": "cad-walk-first-part",
+  "title": "Your first part",
+  "program": "jdcad",
+  "summary": "Sketch a rectangle on a plane, size it, pull it into a plate, round the edges and save it, in eight steps.",
+  "order": 10,
+  "keywords": ["first part", "beginner", "tutorial", "plate", "learn", "new user", "sketch to solid", "extrude", "fillet", "save"],
+  "related": ["cad-getting-started"],
+  "steps": [
+    {
+      "text": "Make sure you are in the **DESIGN** workspace. Use the workspace switch at the top, and pick **DESIGN**. If you want a clean start, choose **New Design** from the **File** menu.",
+      "program": "jdcad",
+      "done": { "ws": "design" },
+      "more": "A new design starts empty. Save it with a name at the end."
+    },
+    {
+      "text": "Click **Create Sketch** in {{ui:DESIGN › SOLID › CREATE}}, then click an origin plane, like the flat one along the floor. The view turns to look straight at it and the SKETCH tab opens.",
+      "program": "jdcad",
+      "show": "sketch.create",
+      "done": { "mode": "sketch" },
+      "more": "You can also click a flat face of a part that is already there. If you pick the plane first, **Create Sketch** starts at once."
+    },
+    {
+      "text": "Click **2-Point Rectangle** (or press {{key:R}}). Click one corner, then the opposite corner. To type the size, enter the width, press {{key:Tab}}, enter the height and press {{key:Enter}}.",
+      "program": "jdcad",
+      "show": "sk.rect",
+      "done": { "cmd": "sk.rect" },
+      "more": "Sizes you type become dimensions. Fractions work, like 6 1/2."
+    },
+    {
+      "text": "Click **Sketch Dimension** (or press {{key:D}}), click one side of the rectangle, click where the text should go, type a size like 6 and press {{key:Enter}}. Do the same for the other side.",
+      "program": "jdcad",
+      "show": "sk.dim",
+      "done": { "cmd": "sk.dim" },
+      "more": "The lines turn black when the sketch is fully defined. Blue lines can still move. See [Sketch Dimension](cmd:sk.dim)."
+    },
+    {
+      "text": "Click **Finish Sketch**.",
+      "program": "jdcad",
+      "show": "sketch.finish",
+      "done": { "mode": "model" },
+      "more": "The sketch stays in the timeline. Double-click it there to change it later."
+    },
+    {
+      "text": "Click **Extrude** (or press {{key:E}}). Click inside the rectangle, type a **Distance** like 1/2, and click **OK**.",
+      "program": "jdcad",
+      "show": "extrude",
+      "done": { "cmd": "extrude" },
+      "more": "You can also drag the arrow in the canvas. The plate shows in the browser under Bodies, and the step is on the timeline. See [Extrude](cmd:extrude)."
+    },
+    {
+      "text": "Click **Fillet** (or press {{key:F}}). Click the four top edges of the plate, set the **Radius** (it starts at 1/4 in), and click **OK**.",
+      "program": "jdcad",
+      "show": "fillet",
+      "done": { "cmd": "fillet" },
+      "more": "Pick the edges first and then click Fillet, and they are used right away. See [Fillet](cmd:fillet)."
+    },
+    {
+      "text": "Save your part. Press {{key:Ctrl+S}}, pick a name and a folder, and click Save. New designs save as .ac3d files.",
+      "program": "jdcad",
+      "more": "Click **Done** when it has saved. A \"Saved\" message shows. Next, read [Getting started with AlmostCAD](help:cad-getting-started)."
+    }
+  ]
+}

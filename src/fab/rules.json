@@ -1,0 +1,1272 @@
+{
+  "_comment": "JDCAD fab check rules - NEUTRAL published numbers only. Every rule names its sources (ids in `sources` at the bottom) and carries verify: true where the sources disagree, use different measuring bases or rest on one source; a person should confirm those before relying on them. Nothing here is measured in a shop. The shop's own machines (cutting process, plasma table, press brake length / tonnage / V dies, shear) live in Preferences > Shop Machines (prefs.fab); until they are entered, the machine checks do not run and the die is estimated from `dieEstimate`. Units: inches, US short tons. T = material thickness, R = inside bend radius, V = V-die opening, d = nominal bolt diameter, P = thread pitch.",
+  "version": 1,
+  "date": "2026-10-04",
+  "verify": true,
+  "defaultProcess": "plasma",
+  "processes": [
+    {
+      "id": "plasma",
+      "label": "Plasma"
+    },
+    {
+      "id": "laser",
+      "label": "Laser"
+    },
+    {
+      "id": "punch",
+      "label": "Turret punch"
+    }
+  ],
+  "materials": [
+    {
+      "id": "stainless",
+      "label": "Stainless steel",
+      "match": "stainless|\\bss\\b|\\b30[1-4]l?\\b|\\b31[06]l?\\b|\\b4[13]0\\b"
+    },
+    {
+      "id": "al6061",
+      "label": "Aluminum 6061",
+      "match": "6061"
+    },
+    {
+      "id": "aluminum",
+      "label": "Aluminum",
+      "match": "alum|\\b5052\\b|\\b3003\\b|\\b5005\\b|\\b1100\\b"
+    },
+    {
+      "id": "mild",
+      "label": "Mild / galvanized steel",
+      "match": ""
+    }
+  ],
+  "rules": {
+    "dieEstimate": {
+      "title": "Press brake die",
+      "explain": "Until the shop's V dies are entered, the die for a thickness is estimated with the classic air-bending rule: an opening of 8 x T up to 1/2 in, 10 x T above. With the shop's dies entered, the die nearest that size is used, never one under 6 x T while a wider one exists.",
+      "bands": [
+        {
+          "maxT": 0.5,
+          "k": 8
+        },
+        {
+          "maxT": null,
+          "k": 10
+        }
+      ],
+      "minVT": 6,
+      "src": [
+        "s40",
+        "s36",
+        "s37",
+        "s39",
+        "s5",
+        "s6"
+      ],
+      "verify": true,
+      "note": "FMA: V = T x 8 up to 1/2 in, T x 10 above (s40). MetalForming 2016 bands are 6 / 8 / 10 / 12 x T (s39); Benson calls 6-12 x T with 8 x T optimum the old rule (s36, s37). WILA: V under 6 x T wears the tooling and raises the force (s5, s6)."
+    },
+    "minFlange": {
+      "title": "Flange too short to bend",
+      "explain": "A flange has to reach across the die: 70% of the V opening for a standard die (110% for bends past 90 degrees); at half the opening or less the part drops into the die.",
+      "basis": "Outside leg: from the bend to the flange edge, measured to the bend apex (virtual sharp); bends past 90 degrees are measured like a 90 degree bend. A leg that ends at another bend is measured apex to apex. The flange must reach the minimum over at least half of the bend length.",
+      "warnV": 0.7,
+      "errorV": 0.5,
+      "acuteWarnV": 1.1,
+      "lengthShare": 0.5,
+      "src": [
+        "s1",
+        "s43",
+        "s7",
+        "s4",
+        "s5",
+        "s14",
+        "s19",
+        "s23",
+        "s114"
+      ],
+      "verify": true,
+      "note": "0.70 x V standard die and about 1.10 x V for an acute die: Benson (s1); chart ratios 0.70-0.75 (s43); fabricator table 0.71-0.78 (s7). Hard floor: more than half the V opening (WILA s4, s5). SendCutSend: 50-60% of the bend length must meet the minimum (s14, s19). Flange measured to the apex: SendCutSend EDU (s23), Fabworks (s114)."
+    },
+    "hem": {
+      "title": "Hem too short",
+      "explain": "A hem's return has to be at least 4 x T long (3 x T is the floor some shops will try) and an open, teardrop or rope hem needs an inside diameter of at least T. A teardrop's opening (where its tail ends) wants at least a quarter of T, and a rolled hem (a curl) an outside radius of at least 2 x T.",
+      "basis": "Return length measured from the outside of the hem bend to the edge; a double hem's return is its last layer, a rope's the straight past its turn back. A rolled hem has no return.",
+      "warnT": 4,
+      "errorT": 3,
+      "recommendT": 6,
+      "openIdT": 1,
+      "teardropGapT": 0.25,
+      "rolledMinRadiusT": 1,
+      "src": [
+        "h7",
+        "h8",
+        "h2",
+        "h12",
+        "h14",
+        "h13",
+        "h3",
+        "h10",
+        "h11",
+        "h4",
+        "h21",
+        "h5",
+        "h6",
+        "h1",
+        "h25"
+      ],
+      "verify": true,
+      "note": "Closed hem return 4 x T: Approved (h7), DFMPro (h8, measured from outside the bend), Protolabs (h2), WayKen (h12), mfgrobots (h14), MachineMFG (h13), Rapid Sheet Metal (h3), Manara (h10). JLCCNC: 3 x T minimum, 4-6 x T recommended (h11). FacFox, HLH, RapidDirect, ProLeanTech say 6 x T (h4, h21, h5, h6). Open / teardrop inside diameter at least T: Xometry (h1, h25), Protolabs (h2), DFMPro (h8). Teardrop opening at least 1/4 T and a curl's outside radius at least 2 x T (inside radius T): Xometry (h1). A rope hem is taken as an open hem (inside diameter); a double hem's last layer as its return (0.102.0)."
+    },
+    "holeToBend": {
+      "title": "Hole too close to a bend",
+      "explain": "Holes and slots inside the stretch zone of a bend come out egg-shaped: keep the hole edge at least half the die opening from the bend line (2.5 x T + R when the die is not known), and never closer than 2 x T to where the bend starts.",
+      "basis": "Hole edge to the bend line (the bend centre line in the flat pattern). The error floor is 2 x T from the bend tangent (where the bend starts).",
+      "warnV": 0.5,
+      "warnT": 2.5,
+      "warnPlusR": true,
+      "errorT": 2,
+      "slotT": 4,
+      "src": [
+        "s14",
+        "s15",
+        "s18",
+        "s19",
+        "s28",
+        "s29",
+        "s33",
+        "s88",
+        "s59",
+        "s10",
+        "s12",
+        "s114"
+      ],
+      "verify": true,
+      "note": "SendCutSend: half the die width from the bend line (s14, s15, s18, s19). Fabcon: 2.5 x T + R from the bend line (s28, s29). The Fabricator: 2 x T from the start of the bend radius (s33). Slots and cutouts 4 x T (Wevolver s88, Xometry Pro s59, Protolabs s10, s12). Fabworks' distortion zone is larger in thin gauge (0.201 in, s114)."
+    },
+    "holeToEdge": {
+      "title": "Hole too close to the edge",
+      "explain": "Leave at least 2 x T of material between a hole and the edge of the blank (never less than 1/16 in on 0.036 in and thinner, 1/8 in above); under 1 x T the web tears or burns away.",
+      "basis": "Hole edge to the blank edge, in the flat.",
+      "warnT": 2,
+      "errorT": 1,
+      "floors": [
+        {
+          "maxT": 0.036,
+          "min": 0.0625
+        },
+        {
+          "maxT": null,
+          "min": 0.125
+        }
+      ],
+      "src": [
+        "s45",
+        "s32",
+        "s44",
+        "s47",
+        "s31",
+        "s86",
+        "s60",
+        "s10",
+        "s11",
+        "s12",
+        "s26"
+      ],
+      "verify": true,
+      "note": "2 x T for punching (Mate s45, Fabcon s32, Century s44); 1 x T minimum, 1.5-2 x T recommended (s47, s31, s86, s60). Thin-gauge floors 0.062 in at 0.036 in and under, 0.125 in above (Protolabs s10, s11, s12, s26; Century s44). No plasma maker publishes a number."
+    },
+    "holeToHole": {
+      "title": "Holes too close together",
+      "explain": "Leave a web of at least 2 x T between two holes; under 1 x T it distorts or burns through.",
+      "basis": "Hole edge to hole edge (the web), in the flat.",
+      "warnT": 2,
+      "errorT": 1,
+      "src": [
+        "s45",
+        "s44",
+        "s60",
+        "s47",
+        "s90",
+        "s92",
+        "s13"
+      ],
+      "verify": true,
+      "note": "2 x T (Mate s45, Century s44, aPriori s60, s47, s90); 1 x T (Fractory s92; cluster punching s13)."
+    },
+    "minHole": {
+      "title": "Hole too small to cut",
+      "explain": "Plasma holes smaller than the plate is thick come out tapered and out of round: keep holes at least 1.5 x T (1 x T is the floor). Laser goes down to 0.5 x T; a turret punch needs 1 x T in mild steel, 2 x T in stainless, 0.75 x T in aluminum.",
+      "basis": "Hole diameter (slot or cutout width) against the thickness, for the shop's cutting process.",
+      "plasma": {
+        "warnT": 1.5,
+        "errorT": 1.0
+      },
+      "laser": {
+        "warnT": 1.0,
+        "errorT": 0.5
+      },
+      "punch": {
+        "warnT": 1.2,
+        "errorT": {
+          "mild": 1.0,
+          "stainless": 2.0,
+          "aluminum": 0.75,
+          "al6061": 0.75
+        }
+      },
+      "src": [
+        "s50",
+        "s51",
+        "s53",
+        "s49",
+        "s97",
+        "s31",
+        "s92",
+        "s10",
+        "s21",
+        "s22",
+        "s45",
+        "s46",
+        "s13"
+      ],
+      "verify": true,
+      "note": "Plasma: Hypertherm calls d < 1.5 x T a small hole (s50); Kjellberg and JLCCNC about 1.5 x T (s51, s53); Hypertherm's general rule is 1:1 (s49, s97). Laser: 0.5 x T (SendCutSend s21, s22), 1 x T conservative (Fabcon s31, Fractory s92, Protolabs s10). Punch, unguided tooling: 0.75 / 1 / 2 x T aluminum / mild / stainless (Mate s45, s46); 1.2 x T (Protolabs and JLCCNC s13, s53)."
+    },
+    "bendRelief": {
+      "title": "Bend relief missing or too small",
+      "explain": "Where a bend stops short of the edge, cut a relief at least T wide and T + R deep past the bend line, or the brake tears the corner. Where two bends meet at a corner, cut the corner away within R + T of where the bend lines cross.",
+      "basis": "Relief beyond the end of the bend, measured from the bend line (centre line in the flat).",
+      "widthT": 1,
+      "depthTplusR": true,
+      "cornerRplusT": true,
+      "src": [
+        "s28",
+        "s29",
+        "s88",
+        "s86",
+        "s59",
+        "s33",
+        "s44",
+        "s17",
+        "s18"
+      ],
+      "verify": true,
+      "note": "Width at least T (Fabcon s28, s29; Wevolver s88; Yijin s86; Xometry Pro s59). Depth T + R (The Fabricator s33, Fabcon s29, Century s44); SendCutSend adds 0.020 in and measures from the bend line, and sizes a corner relief circle R + T + 0.020 in where bends intersect (s17, s18). Widths of 0.5 x T and 0.8 x T are also published."
+    },
+    "minRadius": {
+      "title": "Bend radius too tight",
+      "explain": "Bending tighter than the material's minimum radius cracks the outside of the bend: mild and galvanized steel 1 x T, 304 stainless 1.5 x T, 5052 aluminum 1 x T, 6061-T6 1.5 x T or more.",
+      "basis": "Inside bend radius against the thickness.",
+      "byMaterial": {
+        "mild": 1.0,
+        "stainless": 1.5,
+        "aluminum": 1.0,
+        "al6061": 1.5
+      },
+      "src": [
+        "s68",
+        "s28",
+        "s25",
+        "s34",
+        "s86",
+        "s88",
+        "s30",
+        "s1",
+        "s63",
+        "s64"
+      ],
+      "verify": true,
+      "note": "Mild steel and galvanized R = T agrees across Durma (s68), Fabcon (s28, s30), Approved (s25), Davis (s34), Yijin (s86), Wevolver (s88). 304: 1.5 x T (Durma s68, Fabcon s28), published 0.5-4 x T. 5052-H32: 1 x T (Fabcon s28), 1.5 x T conservative (Benson s1); 6061-T6: 1.5 x T (Durma s68), 1-6 x T published (s63, s64). Grain direction matters."
+    },
+    "protrusion": {
+      "title": "Bolt too short",
+      "explain": "A bolt has to come through the nut: flush is the bare minimum for structural bolts, one full thread past the nut is the usual minimum and two is good practice; more than 10 threads sticking out is too long.",
+      "basis": "Bolt end past the nut's outer face, in thread pitches.",
+      "errorPitches": 0,
+      "warnPitches": 1,
+      "aimPitches": 2,
+      "maxThreads": 10,
+      "src": [
+        "s70",
+        "s69",
+        "s71",
+        "s72",
+        "s73",
+        "s74",
+        "s103"
+      ],
+      "verify": true,
+      "note": "RCSC (A325 / A490): end flush with the nut face or beyond (s70, s69). One pitch: NSTM ch. 075 (s71, s74), SCI AD 268 (s72), EN 1090-2 (s73), common practice (s103). Two pitches: IFI (s69), MSFC-STD-486B (s74), DIN 78 (s71, s74, s73). NSTM: where practicable no more than 5 threads, never more than 10 (s71, s74)."
+    },
+    "engagement": {
+      "title": "Not enough thread",
+      "explain": "A screw in a tapped hole needs thread engaged at least 1 x d in steel, 1.5 x d in cast iron or brass and 2 x d in aluminum, or the thread strips before the screw breaks. A screw with no nut and no tapped hole holds nothing.",
+      "basis": "Length of the screw inside material smaller than its thread (a tapped or tap-drill hole).",
+      "byMaterial": {
+        "mild": 1.0,
+        "stainless": 1.0,
+        "aluminum": 2.0,
+        "al6061": 2.0,
+        "castIron": 1.5
+      },
+      "src": [
+        "s76",
+        "s78",
+        "s77",
+        "s102"
+      ],
+      "verify": true,
+      "note": "Steel about 1 x d and aluminum 2 x d (Nord-Lock s76, Project Materials s78, MachineMFG s102); cast iron / brass 1.5 x d (s78, Tameson s77). Nord-Lock warns the multiples are not enough for soft or special alloys."
+    },
+    "drillCapacity": {
+      "title": "Tek screw can't drill through",
+      "explain": "A self-drilling screw only drills the steel thickness its point is made for; thicker material needs a pilot hole or a bigger point.",
+      "basis": "Material under the screw against the drill capacity in the parts tables (SAE J78 point sizes, src/parts/data).",
+      "src": [],
+      "verify": false,
+      "note": "The capacities and their sources live in the parts library tables."
+    },
+    "rivetGrip": {
+      "title": "Rivet grip doesn't fit",
+      "explain": "A blind rivet only sets right when the material it clamps is inside its grip range.",
+      "basis": "Material under the rivet against the grip range in the parts tables (IFI-114, src/parts/data).",
+      "src": [],
+      "verify": false,
+      "note": "The grip ranges and their sources live in the parts library tables."
+    },
+    "boltEdge": {
+      "title": "Bolt hole too close to the edge (AISC)",
+      "explain": "Structural bolt holes need the AISC J3.4 edge distance from the hole centre to the edge of the plate.",
+      "basis": "Centre of a standard hole to the edge of the connected part (AISC 360 Table J3.4, 2010 and later).",
+      "table": [
+        [
+          0.5,
+          0.75
+        ],
+        [
+          0.625,
+          0.875
+        ],
+        [
+          0.75,
+          1.0
+        ],
+        [
+          0.875,
+          1.125
+        ],
+        [
+          1.0,
+          1.25
+        ],
+        [
+          1.125,
+          1.5
+        ],
+        [
+          1.25,
+          1.625
+        ]
+      ],
+      "overFactor": 1.25,
+      "src": [
+        "s112",
+        "s80",
+        "s84",
+        "s111"
+      ],
+      "verify": true,
+      "note": "Table J3.4 rows read from a hosted copy of the June 2010 AISC Specification (s112) and Draftsperson.net (s80); 3/4 in = 1 in (Purdue s84); 7/8 in = 1-1/8 in (s111). Over 1-1/4 in: 1.25 x d. Footnote: lesser edge distances need J3.10 / J4 checks and the engineer of record. Bolts under 1/2 in are not tabulated and are not checked."
+    },
+    "boltSpacing": {
+      "title": "Bolts too close together (AISC)",
+      "explain": "Structural bolts need at least 2-2/3 x d centre to centre; 3 x d is preferred.",
+      "basis": "Centre to centre of standard holes (AISC 360 J3.3).",
+      "errorD": 2.6667,
+      "warnD": 3,
+      "src": [
+        "s82",
+        "s84",
+        "s81"
+      ],
+      "verify": false,
+      "note": "Three AISC-based sources agree (s82, s84, s81)."
+    },
+    "tonnage": {
+      "title": "Press brake tonnage",
+      "explain": "Air-bending force: tons per foot = 575 x T^2 / V for 60,000 psi mild steel (T and V in inches), times the material factor. The brake should keep at least 20% in reserve, and a short bend can't take the full rating: full tonnage only over 60% of the bed.",
+      "basis": "Estimate for 90 degree air bends with V near 8 x T.",
+      "k": 575,
+      "factor": {
+        "mild": 1.0,
+        "stainless": 1.5,
+        "aluminum": 0.7,
+        "al6061": 1.28
+      },
+      "margin": 0.2,
+      "fullLoadShare": 0.6,
+      "src": [
+        "t1",
+        "t2",
+        "t10",
+        "t12",
+        "t14",
+        "t16",
+        "t30",
+        "t31",
+        "t32",
+        "t5",
+        "t6",
+        "t7",
+        "t13",
+        "t23",
+        "t8",
+        "t3",
+        "t15",
+        "t28"
+      ],
+      "verify": true,
+      "note": "575 x T^2 / V tons per foot: Benson and trade press (t1, t2, t10, t12, t14, t16, t30, t31, t32); metric forms land 2-11% lower. Stainless x 1.5 (t5, t6, t7, t13, t23; published 1.25-1.6); 5052-H32 0.7 is the highest published factor (Cincinnati t8; others 0.5-0.65); 6061-T6 1.28 (t2; Cincinnati 0.8). No galvanized factor is published (mild steel used). At least 20% capacity margin (Benson t1). Full rated tonnage only over a bend of 60% or more of the distance between the side frames (Benson t3, t2; ADH t13, t15; t28) - one lineage."
+    },
+    "shear": {
+      "title": "Shear capacity",
+      "explain": "Shears are rated in mild steel. Stainless takes about 60% of that thickness (75% at most); aluminum is taken at the mild-steel rating unless the shear's chart says more.",
+      "basis": "Blank thickness against the shear's rated mild-steel thickness times the material factor; a blank needs one side no longer than the blade.",
+      "factor": {
+        "mild": 1.0,
+        "stainless": 0.6,
+        "aluminum": 1.0,
+        "al6061": 1.0
+      },
+      "stainlessMax": 0.75,
+      "src": [
+        "sh6",
+        "sh7",
+        "sh9",
+        "sh8",
+        "sh1",
+        "sh4",
+        "sh3",
+        "sh2",
+        "sh13",
+        "sh12",
+        "sh11"
+      ],
+      "verify": true,
+      "note": "Stainless derating 0.6-0.7 (ADH sh6, tubingchina sh9, Ermaksan / Nargesa / Roper pairs sh2, sh11, sh12), 0.5 (SSINA sh8, ADH sh7, Metallkraft sh13), 0.75 (Betenbender production rating sh1, dealer chart sh4). Aluminum 1.0 for hard alloys up to about 2 x for soft alloys (Tennsmith sh3, chart sh4, ADH sh6). Each maker rates mild steel at a different tensile strength."
+    },
+    "interference": {
+      "title": "Parts run into each other",
+      "explain": "Two parts occupy the same space. Bolts in their own nuts and screws in tapped holes are not counted.",
+      "basis": "Exact solid overlap between bodies.",
+      "minVolume": 1e-06,
+      "src": [],
+      "verify": false,
+      "note": "Geometry, not a published rule: overlaps under 1e-6 cubic inches (touching faces) are ignored."
+    },
+    "frameStock": {
+      "title": "Member longer than stock",
+      "explain": "A frame member longer than the stock length can't be cut from one stick: splice it or order longer stock.",
+      "basis": "Long-point length against the stock length (Cut List settings).",
+      "src": [],
+      "verify": false,
+      "note": "Uses the cut list stock length (Preferences of the Cut List window, else the frames standards file)."
+    },
+    "table": {
+      "title": "Too big for the plasma table",
+      "explain": "The blank does not fit the plasma table's cutting area in either direction.",
+      "basis": "Flat blank (or plate) size against the table's cutting area.",
+      "src": [],
+      "verify": false,
+      "note": "Machine data comes from Preferences > Shop Machines."
+    },
+    "brakeLength": {
+      "title": "Bend longer than the brake",
+      "explain": "The bend is longer than the press brake's bending length.",
+      "basis": "Bend length against the brake's bending length.",
+      "src": [],
+      "verify": false,
+      "note": "Machine data comes from Preferences > Shop Machines."
+    }
+  },
+  "sources": [
+    {
+      "id": "h1",
+      "title": "A Quick Guide to Countersinks, Curls, and Hems (Understanding Sheet Metal Tolerances)",
+      "url": "https://www.xometry.com/blog/understanding-sheet-metal-tolerances",
+      "publisher": "Xometry",
+      "kind": "fabricator guide"
+    },
+    {
+      "id": "h2",
+      "title": "8 ways to improve sheet metal parts (hems paragraph)",
+      "url": "https://www.protolabs.com/resources/design-tips/8-ways-to-improve-sheet-metal-parts/",
+      "publisher": "Protolabs",
+      "kind": "fabricator guide"
+    },
+    {
+      "id": "h3",
+      "title": "Rapid Sheet Metal Design Guide",
+      "url": "https://usermanual.wiki/Document/Rapid20Sheet20Metal2020Design20Guide.215475056/html",
+      "publisher": "Rapid Sheet Metal (copy on usermanual.wiki)",
+      "kind": "fabricator guide"
+    },
+    {
+      "id": "h4",
+      "title": "FacFox sheet fabrication guideline (also facfox.com/docs/kb/design-guidelines-sheet-metal-fabrication)",
+      "url": "https://facfox.com/docs/kb/sheet-fabrication-guideline",
+      "publisher": "FacFox",
+      "kind": "fabricator guide"
+    },
+    {
+      "id": "h5",
+      "title": "Sheet metal hemming",
+      "url": "https://www.rapiddirect.com/blog/sheet-metal-hemming/",
+      "publisher": "RapidDirect",
+      "kind": "fabricator guide"
+    },
+    {
+      "id": "h6",
+      "title": "Sheet metal hemming (proleantech.com ?p=244891)",
+      "url": "https://proleantech.com/?p=244891",
+      "publisher": "ProLeanTech",
+      "kind": "fabricator guide"
+    },
+    {
+      "id": "h7",
+      "title": "What type of hem does your custom sheet metal part need",
+      "url": "https://www.approvedsheetmetal.com/blog/what-type-of-hem-does-your-custom-sheet-metal-part-need",
+      "publisher": "Approved Sheet Metal",
+      "kind": "fabricator guide"
+    },
+    {
+      "id": "h8",
+      "title": "A Definitive Guide to DFM Success: Sheet Metal Design Guidelines, hem rules, Issue XII (June 2015)",
+      "url": "https://cdn.dfmpro.com/wp-content/uploads/2015/06/Definitive-Guide-to-DFM-success_Sheet-Metal-Design-guidelines_Issue_XII_June2015-.pdf",
+      "publisher": "Geometric Limited (DFMPro)",
+      "kind": "other"
+    },
+    {
+      "id": "h10",
+      "title": "Hemming sheet metal (dated 2026-08-16)",
+      "url": "https://manaracorp.com/hemming-sheet-metal/",
+      "publisher": "Manara Corp",
+      "kind": "fabricator guide"
+    },
+    {
+      "id": "h11",
+      "title": "Sheet metal hemming: types, process, and hem flange design",
+      "url": "https://jlccnc.com/blog/what-is-sheet-metal-hemming",
+      "publisher": "JLCCNC",
+      "kind": "fabricator guide"
+    },
+    {
+      "id": "h12",
+      "title": "Sheet metal hemming",
+      "url": "https://waykenrm.com/blogs/sheet-metal-hemming/",
+      "publisher": "WayKen",
+      "kind": "fabricator guide"
+    },
+    {
+      "id": "h13",
+      "title": "Comprehensive guide to sheet metal hemming techniques, uses and tips",
+      "url": "https://shop.machinemfg.com/comprehensive-guide-to-sheet-metal-hemming-techniques-uses-and-tips",
+      "publisher": "MachineMFG",
+      "kind": "other"
+    },
+    {
+      "id": "h14",
+      "title": "Sheet metal hemming: techniques, types, and benefits for durable fabrication",
+      "url": "https://www.mfgrobots.com/Article/mfg/mpm/54447.html",
+      "publisher": "mfgrobots (content aggregator)",
+      "kind": "other"
+    },
+    {
+      "id": "h21",
+      "title": "Design guide: sheet metal bending",
+      "url": "https://hlhrapid.com/knowledge/design-guide-sheet-metal-bending/",
+      "publisher": "HLH Rapid",
+      "kind": "fabricator guide"
+    },
+    {
+      "id": "h25",
+      "title": "Tips for making sheet metal parts (syndicated Xometry text, G. Paulsen)",
+      "url": "https://mag.addmaker.tw/en/2021/04/15/tips-for-making-sheet-metal-parts/",
+      "publisher": "AMag / Xometry (syndication)",
+      "kind": "other"
+    },
+    {
+      "id": "s1",
+      "title": "Steve Benson, 'Press brake bending tips for forming tapered bends and determining minimum flange lengths'",
+      "url": "https://www.thefabricator.com/article/bending/press-brake-bending-tips-for-forming-tapered-bends-and-determining-minimum-flange-lengths",
+      "publisher": "The Fabricator (FMA)",
+      "kind": "trade"
+    },
+    {
+      "id": "s4",
+      "title": "WILA - Bending short flanges",
+      "url": "https://wilatooling.com/applications/bending-short-flanges",
+      "publisher": "WILA (press brake tooling maker)",
+      "kind": "primary"
+    },
+    {
+      "id": "s5",
+      "title": "WILA - V-opening (knowledge article)",
+      "url": "https://www.wilatooling.com/knowledge-innovation/knowledge-articles/v-opening/",
+      "publisher": "WILA (press brake tooling maker)",
+      "kind": "primary"
+    },
+    {
+      "id": "s6",
+      "title": "WILA - Air bending",
+      "url": "https://www.wilatooling.com/applications/air-bending/",
+      "publisher": "WILA (press brake tooling maker)",
+      "kind": "primary"
+    },
+    {
+      "id": "s7",
+      "title": "247TailorSteel - Bending guidelines (min leg length, internal radius, holes near bend line tables)",
+      "url": "https://www.247tailorsteel.com/en/bending-guidelines",
+      "publisher": "247TailorSteel (laser + bending fabricator)",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s10",
+      "title": "Protolabs - Design Guidelines for Sheet Metal Fabrication",
+      "url": "https://www.protolabs.com/services/sheet-metal-fabrication/design-guidelines/",
+      "publisher": "Protolabs",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s11",
+      "title": "Protolabs - Design tips for sheet metal parts ('7 ways to improve sheet metal parts')",
+      "url": "https://www.protolabs.com/resources/design-tips/8-ways-to-improve-sheet-metal-parts/",
+      "publisher": "Protolabs",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s12",
+      "title": "LaShawn LeBaron (Protolabs), Eastec 2019 presentation - sheet metal design rules",
+      "url": "https://east.mtseries.com/globalassets/eastec/pdf/2019-presentations/lebaron-lashawn.pdf",
+      "publisher": "Protolabs",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s13",
+      "title": "Protolabs - Punching design guidelines",
+      "url": "https://protolabs.com/services/sheet-metal-fabrication/punching",
+      "publisher": "Protolabs",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s14",
+      "title": "SendCutSend - Bending deformation guidelines",
+      "url": "https://sendcutsend.com/guidelines/bend-deformation/",
+      "publisher": "SendCutSend",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s15",
+      "title": "SendCutSend - CNC bending guidelines",
+      "url": "https://sendcutsend.com/guidelines/bending",
+      "publisher": "SendCutSend",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s17",
+      "title": "SendCutSend - Guide to designing bend reliefs",
+      "url": "https://sendcutsend.com/blog/guide-to-designing-bend-reliefs",
+      "publisher": "SendCutSend",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s18",
+      "title": "SendCutSend - Guide to planning features around bend lines",
+      "url": "https://sendcutsend.com/?p=72872",
+      "publisher": "SendCutSend",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s19",
+      "title": "SendCutSend - How to avoid deformation in bent sheet metal parts",
+      "url": "https://sendcutsend.com/blog/avoid-deformation-bent-sheet-metal/",
+      "publisher": "SendCutSend",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s21",
+      "title": "SendCutSend FAQ - Best practices for minimum geometry",
+      "url": "https://sendcutsend.com/faq/what-are-best-practices-for-minimum-geometry/",
+      "publisher": "SendCutSend",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s22",
+      "title": "SendCutSend EDU[CAD]TION chapter 5 lesson 2 (DFM for laser / routing)",
+      "url": "https://sendcutsend.com/wp-content/uploads/2025/11/5.2.pdf",
+      "publisher": "SendCutSend",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s23",
+      "title": "SendCutSend EDU[CAD]TION chapter 5 lesson 4 (bending terminology; flange length measured from apex)",
+      "url": "https://sendcutsend.com/wp-content/uploads/2025/11/5.4.pdf",
+      "publisher": "SendCutSend",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s25",
+      "title": "Approved Sheet Metal - Use this flange formula for sheet metal forming (4T + R)",
+      "url": "https://www.approvedsheetmetal.com/blog/use-this-flange-formula-for-sheet-metal-forming",
+      "publisher": "Approved Sheet Metal",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s26",
+      "title": "Approved Sheet Metal - The Sheet Metal Designer's Toolbox (DFM reference)",
+      "url": "https://www.approvedsheetmetal.com/blog/sheet-metal-fabrication-dfm-design-reference-guide",
+      "publisher": "Approved Sheet Metal",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s28",
+      "title": "Fabcon - Best practices for designing custom sheet metal parts",
+      "url": "https://fabcon.com/articles/sheet-metal-fabrication/sheet-metal-design-best-practices/",
+      "publisher": "Fabcon",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s29",
+      "title": "Fabcon - Sheet Metal Design for Manufacturability Guidelines",
+      "url": "https://fabcon.com/articles/?p=534",
+      "publisher": "Fabcon",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s30",
+      "title": "Fabcon - Sheet Metal DFM Best Practices for Fabrication (12 practices)",
+      "url": "https://blog.fabcon.com/?p=202",
+      "publisher": "Fabcon",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s31",
+      "title": "Fabcon - Sheet metal laser cutting tolerances guide",
+      "url": "https://fabcon.com/articles/?p=544",
+      "publisher": "Fabcon",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s32",
+      "title": "Fabcon - CNC punching sheet metal: process, benefits & DFM tips",
+      "url": "https://fabcon.com/articles/?p=644",
+      "publisher": "Fabcon",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s33",
+      "title": "The Fabricator - Design tips for sheet metal bend relief, small holes, hole distortion near bends and minimum flange widths",
+      "url": "https://www.thefabricator.com/article/bending/design-tips-for-sheet-metal-bend-relief-small-holes-hole-distortion-near-bends-and-minimum-flange-widths",
+      "publisher": "The Fabricator (FMA)",
+      "kind": "trade"
+    },
+    {
+      "id": "s34",
+      "title": "Gerald Davis, 'What to know about sheet metal bend radius and minimum flange' (updated 2023-02-01)",
+      "url": "https://www.thefabricator.com/thefabricator/article/shopmanagement/what-to-know-about-sheet-metal-bend-radius-and-minimum-flange",
+      "publisher": "The Fabricator (FMA)",
+      "kind": "trade"
+    },
+    {
+      "id": "s36",
+      "title": "Steve Benson (2004), 'Air forming and V-die selection'",
+      "url": "https://www.thefabricator.com/thefabricator/article/bending/air-forming-and-v-die-selection",
+      "publisher": "The Fabricator (FMA)",
+      "kind": "trade"
+    },
+    {
+      "id": "s37",
+      "title": "The Fabricator - 'Die width selection'",
+      "url": "https://www.thefabricator.com/thefabricator/article/bending/die-width-selection",
+      "publisher": "The Fabricator (FMA)",
+      "kind": "trade"
+    },
+    {
+      "id": "s39",
+      "title": "MetalForming (Sept 2016) 'How Tonnage Impacts Press-Brake Bending' - p42 (V multipliers by thickness) and p44 (air-bend chart)",
+      "url": "https://www.metalformingmagazine.com/public/images/2016/09/digital/files/basic-html/page42.html",
+      "publisher": "MetalForming magazine (PMA)",
+      "kind": "trade"
+    },
+    {
+      "id": "s40",
+      "title": "F&M (Fabricating & Metalworking), 'How to Select a V-Die Opening for Press Brake Bending' (2017-07-12)",
+      "url": "https://fandmmag.com/2017/07/how-to-select-a-v-die-opening-for-press-brake-bending",
+      "publisher": "Fabricating & Metalworking",
+      "kind": "trade"
+    },
+    {
+      "id": "s43",
+      "title": "SheetMetal.Me - Air Bend Force Chart (2018-09-13), PDF hosted on homemadetools.net",
+      "url": "https://www.homemadetools.net/forum/attachments/hello-there-sheetmetal.me-%96-air-bend-force-chart.pdf-25465d1536890175",
+      "publisher": "SheetMetal.Me (hosted by forum)",
+      "kind": "secondary"
+    },
+    {
+      "id": "s44",
+      "title": "Century Manufacturing / Ty-Wood Corp - Manufacturing Reference Guide for Sheet Metal Products",
+      "url": "https://www.pblprojects.org/wp-content/uploads/2019/03/Manufacturing-Reference-Guide_for_Sheet_Metal_Products.pdf",
+      "publisher": "Century Mfg / Ty-Wood (Holliston MA), hosted by pblprojects.org",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s45",
+      "title": "Mate Precision Technologies - Punching holes (spacing + punch-to-material ratios)",
+      "url": "https://www.mate.com/technical-resources/punch-press-resources/tips-techniques/punching/techniques/holes/",
+      "publisher": "Mate (punch tooling maker)",
+      "kind": "primary"
+    },
+    {
+      "id": "s46",
+      "title": "MetalForming (Mar 2017) p35 - punch-to-material ratios, nonguided vs guided tooling",
+      "url": "https://www.metalformingmagazine.com/public/images/2017/03/digital/files/basic-html/page35.html",
+      "publisher": "MetalForming magazine (PMA)",
+      "kind": "trade"
+    },
+    {
+      "id": "s47",
+      "title": "MetalForming (Jan 2018) p42 - 'Fabrication: DFM' hole/edge/spacing rules",
+      "url": "https://www.metalformingmagazine.com/public/images/2018/01/digital/files/basic-html/page42.html",
+      "publisher": "MetalForming magazine (PMA)",
+      "kind": "trade"
+    },
+    {
+      "id": "s49",
+      "title": "Hypertherm FAQ - How can I cut better holes?",
+      "url": "https://www.hypertherm.com/resources/faqs/how-can-i-cut-better-holes/",
+      "publisher": "Hypertherm (plasma maker)",
+      "kind": "primary"
+    },
+    {
+      "id": "s50",
+      "title": "Hypertherm - 'Troubleshooting cut quality problems - hole quality' (c) 2023; PDF hosted on Langmuir Systems forum",
+      "url": "https://forum.langmuirsystems.com/uploads/short-url/vQKGI3Eb4d948Hwdaj71lb8cNng.pdf",
+      "publisher": "Hypertherm (plasma maker)",
+      "kind": "primary"
+    },
+    {
+      "id": "s51",
+      "title": "Kjellberg - Holes (plasma hole cutting)",
+      "url": "https://www.kjellberg.de/holes.html",
+      "publisher": "Kjellberg Finsterwalde (plasma maker)",
+      "kind": "primary"
+    },
+    {
+      "id": "s53",
+      "title": "JLCCNC - Hole cutting in sheet metal: techniques, tolerances and applications",
+      "url": "https://jlccnc.com/blog/sheet-metal-hole-cutting",
+      "publisher": "JLCCNC",
+      "kind": "secondary"
+    },
+    {
+      "id": "s59",
+      "title": "Xometry Pro (EU) - Sheet metal bending design tips",
+      "url": "https://xometry.pro/en/articles/sheet-metal-bending-design-tips/",
+      "publisher": "Xometry (EU)",
+      "kind": "secondary"
+    },
+    {
+      "id": "s60",
+      "title": "aPriori Cost Model Guide 2019 R2 - Hole-to-bend / hole-to-blank / hole-to-hole proximity thresholds",
+      "url": "https://docs.apriori.com/Collateral/Documents/English-US/online_help/2019_R2/COST_MODEL_GUIDE/AP_CMG0594Hole-to-bend_Proximity_Thresholds.html",
+      "publisher": "aPriori (cost-estimating software)",
+      "kind": "software"
+    },
+    {
+      "id": "s63",
+      "title": "Approximate minimum radii for 90 deg cold bend, aluminum alloys table (5052 O/H32/H34 rows) - Aircraft Spruce catalog copy",
+      "url": "https://m.aircraftspruce.ca/catalog/pdf/aluminumalloy.pdf",
+      "publisher": "Aircraft Spruce (reproduces standard alloy/temper table)",
+      "kind": "secondary"
+    },
+    {
+      "id": "s64",
+      "title": "MetalForming (Jun 2014) p43 'Tooling by Design' - Table 3 minimum bend radii for select alloys",
+      "url": "https://www.metalformingmagazine.com/public/images/2014/06/digital/files/basic-html/page43.html",
+      "publisher": "MetalForming magazine (PMA)",
+      "kind": "trade"
+    },
+    {
+      "id": "s68",
+      "title": "Durma - Minimum bend radius for sheet metal: chart, formula & design guide",
+      "url": "https://durmapress.com/minimum-bend-radius-for-sheet-metal-chart-formula-design-guide",
+      "publisher": "Durma (press brake maker)",
+      "kind": "primary"
+    },
+    {
+      "id": "s69",
+      "title": "Portland Bolt - FAQ: recommended thread protrusion/engagement past the nut (collates IFI, RCSC, AISC, FHWA, ASME B31.3)",
+      "url": "https://portlandbolt.com/technical/faqs/recommendation-on-thread-engagement",
+      "publisher": "Portland Bolt",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s70",
+      "title": "AISC Steel Solutions Center FAQ - RCSC 'Sufficient Thread Engagement' (RCSC Spec Sect. 8.1) and stick-through",
+      "url": "https://aisc.org/steel-solutions-center/engineering-faqs/6.11.-other-general-information",
+      "publisher": "AISC",
+      "kind": "primary"
+    },
+    {
+      "id": "s71",
+      "title": "Eng-Tips FAQ fid=1331 - thread protrusion (Naval Ships' Technical Manual ch.075, DIN 78, SAE ARP700, ASME B31.1)",
+      "url": "https://www.eng-tips.com/faqs.cfm?fid=1331",
+      "publisher": "Eng-Tips (engineer-written FAQ citing standards)",
+      "kind": "secondary"
+    },
+    {
+      "id": "s72",
+      "title": "SCI Advisory Desk AD 268 - bolt length / projection beyond nut (New Steel Construction, Nov 2003)",
+      "url": "https://newsteelconstruction.com/wp/wp-content/uploads/TechPaper/NSCNov03_AD268.pdf",
+      "publisher": "Steel Construction Institute (UK)",
+      "kind": "primary"
+    },
+    {
+      "id": "s73",
+      "title": "Fuchs Schraubenwerk presentation (Bauforumstahl) - bolt length selection; cites EN 1090-2 8.2.2, DIN 78, EN 14399-4, DIN 7990",
+      "url": "https://archiv.bauforumstahl.de/fileadmin/user_upload/bauforumstahl.de/veranstaltungen/21_Mechanische_Verbindungsmittel/08_Fuchs-Schraubenwerk_Schraubenlaenge_FC_e.pdf",
+      "publisher": "Fuchs Schraubenwerk (structural bolt maker)",
+      "kind": "primary"
+    },
+    {
+      "id": "s74",
+      "title": "Engineers Edge - Minimum threads protruding beyond nut (cites MSFC-STD-486B, DIN 78)",
+      "url": "https://www.engineersedge.com/hardware/minimum_threads_protruding_beyond_nut_13155.htm",
+      "publisher": "Engineers Edge",
+      "kind": "secondary"
+    },
+    {
+      "id": "s76",
+      "title": "Nord-Lock - The Experts: thread engagement in a tapped hole",
+      "url": "https://www.nord-lock.com/insights/bolting-tips/2015/the-experts-thread-engagement-in-a-tapped-hole/",
+      "publisher": "Nord-Lock (fastener-locking maker)",
+      "kind": "primary"
+    },
+    {
+      "id": "s77",
+      "title": "Tameson - Thread engagement chart",
+      "url": "https://tameson.com/pages/thread-engagement-chart",
+      "publisher": "Tameson",
+      "kind": "secondary"
+    },
+    {
+      "id": "s78",
+      "title": "Project Materials - Thread engagement (steel/cast iron/aluminum/plastic table)",
+      "url": "https://blog.projectmaterials.com/quick-answers/gaskets-bolts/thread-engagement/",
+      "publisher": "Project Materials",
+      "kind": "secondary"
+    },
+    {
+      "id": "s80",
+      "title": "Draftsperson.net - AISC minimum edge distance (current 2010+ table and superseded pre-2010 table); also https://blog.draftsperson.net/?p=86",
+      "url": "https://blog.draftsperson.net/edge-distance",
+      "publisher": "Draftsperson.net (steel detailing site; cites ANSI/AISC 360-22 J3.4)",
+      "kind": "secondary"
+    },
+    {
+      "id": "s81",
+      "title": "ideCAD help - AISC 360-16 geometry control (Table J3.4M metric edge distances, J3.3 spacing text)",
+      "url": "https://help.idecad.com/ideCAD/geometry-control-for-connection-design-with-aisc-3",
+      "publisher": "ideCAD (structural CAD vendor)",
+      "kind": "software"
+    },
+    {
+      "id": "s82",
+      "title": "AISC Modern Steel Construction - Steel Quiz, Oct 2004 (min spacing 2-2/3 d, 3d preferred, AISC LRFD 1999 J3.3)",
+      "url": "https://www.aisc.org/globalassets/modern-steel/archives/2004/10/2004v10_quiz.pdf",
+      "publisher": "AISC",
+      "kind": "primary"
+    },
+    {
+      "id": "s84",
+      "title": "Purdue CE470 bolted connections notes (J3.3 spacing text; J3.4 edge distance for 3/4 in = 1 in)",
+      "url": "https://engineering.purdue.edu/~ahvarma/CE%20470/BACKUP/Bolted%20Connections/CE470Ch3Bolts_Part1.doc",
+      "publisher": "Purdue University (A. Varma)",
+      "kind": "secondary"
+    },
+    {
+      "id": "s86",
+      "title": "Yijin Solution - Sheet metal design guidelines",
+      "url": "https://yijinsolution.com/sheet-metal-guides/sheet-metal-design-guidelines/",
+      "publisher": "Yijin Solution (China fabricator)",
+      "kind": "secondary"
+    },
+    {
+      "id": "s88",
+      "title": "Wevolver - Sheet metal design tips for bending",
+      "url": "https://www.wevolver.com/article/sheet-metal-design-tips-for-bending",
+      "publisher": "Wevolver",
+      "kind": "secondary"
+    },
+    {
+      "id": "s90",
+      "title": "Makerverse - Best practices: designing for laser cutting",
+      "url": "https://makerverse.com/?p=10123",
+      "publisher": "Makerverse",
+      "kind": "secondary"
+    },
+    {
+      "id": "s92",
+      "title": "Fractory - CAD design tips",
+      "url": "https://fractory.com/?p=3439",
+      "publisher": "Fractory",
+      "kind": "fabricator"
+    },
+    {
+      "id": "s97",
+      "title": "Hypertherm (Jim Colt, 2001) - Techniques to improve small hole cut quality on carbon steel with a CNC plasma system (hosted copy)",
+      "url": "https://forum.linuxcnc.org/media/kunena/attachments/20660/hyperthermholes.pdf",
+      "publisher": "Hypertherm (plasma maker)",
+      "kind": "primary"
+    },
+    {
+      "id": "s102",
+      "title": "MachineMFG - Comprehensive guide to designing parts for tapping",
+      "url": "https://shop.machinemfg.com/comprehensive-guide-to-designing-parts-for-tapping/",
+      "publisher": "MachineMFG",
+      "kind": "secondary"
+    },
+    {
+      "id": "s103",
+      "title": "Fastfix Technology - Should a bolt thread protrude past the nut? (2021-03-04)",
+      "url": "https://fastfixtechnology.com/other-industries/should-a-bolt-thread-protrude-past-the-nut",
+      "publisher": "Fastfix Technology",
+      "kind": "secondary"
+    },
+    {
+      "id": "s111",
+      "title": "Eng-Tips thread 520229 - minimum bolt edge distance (forum quote: Table J3.4 gives 1-1/8 in for 7/8 in bolts)",
+      "url": "https://www.eng-tips.com/viewthread.cfm?qid=520229",
+      "publisher": "Eng-Tips forum",
+      "kind": "secondary"
+    },
+    {
+      "id": "s112",
+      "title": "AISC Specification for Structural Steel Buildings (June 22, 2010) - Table J3.4 'Minimum Edge Distance from Center of Standard Hole to Edge of Connected Part, in.' (hosted copy on PDFCOFFEE)",
+      "url": "https://pdfcoffee.com/table-j34-minimum-edge-distance-from-center-of-standard-hole-to-edge-of-connected-part-in-pdf-free.html",
+      "publisher": "AISC (third-party hosted copy)",
+      "kind": "primary"
+    },
+    {
+      "id": "s114",
+      "title": "Fabworks - Bending Guidelines (material table: min flange, distortion zone, est. radius; page copyright 2026)",
+      "url": "https://www.fabworks.com/resources/guidelines/bending",
+      "publisher": "Fabworks, Inc.",
+      "kind": "fabricator"
+    },
+    {
+      "id": "sh1",
+      "title": "Betenbender Model 10-250 hydraulic shear spec sheet",
+      "url": "https://www.conklinmetal.com/wp-content/uploads/2015/11/Betenbender-Hydraulic-Shear-Spec-Sheet.pdf",
+      "publisher": "Betenbender (sheet hosted by Conklin Metal)",
+      "kind": "maker"
+    },
+    {
+      "id": "sh2",
+      "title": "10M16 mechanical sheet metal shear",
+      "url": "https://roperwhitney.com/our-products/10m16-mechanical-sheet-metal-shear/",
+      "publisher": "Roper Whitney",
+      "kind": "maker"
+    },
+    {
+      "id": "sh3",
+      "title": "Tennsmith Model 52H hydraulic shear manual (2015)",
+      "url": "https://www.conklinmetal.com/wp-content/uploads/2024/02/Tennsmith-Model-52H-Hydraulic-Shear-Manual-2015.pdf",
+      "publisher": "Tennsmith (manual hosted by Conklin Metal)",
+      "kind": "maker"
+    },
+    {
+      "id": "sh4",
+      "title": "Intro to shears and shearing (capacity chart)",
+      "url": "https://www.southernfabsales.com/hubfs/docs/intro-to-sheers-and-shearing.pdf",
+      "publisher": "Southern Fabricating Machinery Sales (dealer)",
+      "kind": "other"
+    },
+    {
+      "id": "sh6",
+      "title": "Comprehensive guide to hydraulic shearing machine cutting capacities (2025-01-25, modified 2025-07-22)",
+      "url": "https://shop.adhmt.com/comprehensive-guide-to-hydraulic-shearing-machine-cutting-capacities/",
+      "publisher": "ADH Machine Tool",
+      "kind": "maker"
+    },
+    {
+      "id": "sh7",
+      "title": "Hydraulic shearing machine specifications",
+      "url": "https://www.adhmt.com/hydraulic-shearing-machine-specifications/",
+      "publisher": "ADH Machine Tool",
+      "kind": "maker"
+    },
+    {
+      "id": "sh8",
+      "title": "Fabtech presentation: shearing stainless steel",
+      "url": "https://www.ssina.com/wp-content/uploads/2019/08/Fabtech_Presentation.pdf",
+      "publisher": "SSINA (Specialty Steel Industry of North America)",
+      "kind": "other"
+    },
+    {
+      "id": "sh9",
+      "title": "Shearing (stainless): down-rating note",
+      "url": "https://www.tubingchina.com/Shearing.htm",
+      "publisher": "tubingchina.com",
+      "kind": "other"
+    },
+    {
+      "id": "sh11",
+      "title": "Ermaksan CNC HGD 3100x10 used-machine listing",
+      "url": "https://www.exapro.com/ermaksan-cnc-hgd-3100x10-p260214115/",
+      "publisher": "Exapro (dealer listing)",
+      "kind": "other"
+    },
+    {
+      "id": "sh12",
+      "title": "Nargesa C3006 used-machine listing",
+      "url": "https://www.exapro.com/nargesa-c3006-p250512040/",
+      "publisher": "Exapro (dealer listing)",
+      "kind": "other"
+    },
+    {
+      "id": "sh13",
+      "title": "MTBS E motorized sheet metal shears",
+      "url": "https://www.stuermer-machines.com/metalworking/metalworking-machines-shears/37570233757013/",
+      "publisher": "Stuermer Maschinen (Metallkraft)",
+      "kind": "maker"
+    },
+    {
+      "id": "t1",
+      "title": "Taking a deep dive into press brake tonnage, Part I: Improving formulas (S. Benson, 2019-11-12)",
+      "url": "https://www.thefabricator.com/thefabricator/article/bending/taking-a-deep-dive-into-press-brake-tonnage-part-i-improving-formulas",
+      "publisher": "The Fabricator",
+      "kind": "trade press"
+    },
+    {
+      "id": "t2",
+      "title": "Bending basics: Why tonnage matters (S. Benson, 2013-08-01)",
+      "url": "https://www.thefabricator.com/thefabricator/article/bending/bending-basics-why-tonnage-matters",
+      "publisher": "The Fabricator",
+      "kind": "trade press"
+    },
+    {
+      "id": "t3",
+      "title": "Discovering the limits of press brake tooling (S. Benson, 2001-05-30)",
+      "url": "https://www.thefabricator.com/thefabricator/article/bending/discovering-the-limits-of-press-brake-tooling",
+      "publisher": "The Fabricator",
+      "kind": "trade press"
+    },
+    {
+      "id": "t5",
+      "title": "How Tonnage Impacts Press-Brake Bending (Wilson Tool), MetalForming Sept 2016, pp. 40-44",
+      "url": "https://www.metalformingmagazine.com/public/images/2016/09/digital/files/basic-html/page42.html",
+      "publisher": "MetalForming Magazine (article supplied by Wilson Tool International)",
+      "kind": "trade press"
+    },
+    {
+      "id": "t6",
+      "title": "WILA catalog (USA) p.140: Air bending tonnage chart",
+      "url": "https://catalog.wilatooling.com/WILA-Catalog-USA/140",
+      "publisher": "WILA",
+      "kind": "maker"
+    },
+    {
+      "id": "t7",
+      "title": "WILA catalog (GB) p.110: Air bending tonnage chart",
+      "url": "https://catalog.wilatooling.com/WILA-Catalog-GB/110/",
+      "publisher": "WILA",
+      "kind": "maker"
+    },
+    {
+      "id": "t8",
+      "title": "Press Brake Capacities manual (bending factors chart, loading rules)",
+      "url": "https://forum.langmuirsystems.com/uploads/short-url/8SJD4jOEjlm40FjMEVGNEuVkwA8.pdf",
+      "publisher": "Cincinnati Incorporated (PDF copy hosted on the Langmuir Systems forum)",
+      "kind": "maker"
+    },
+    {
+      "id": "t10",
+      "title": "How to calculate press brake tonnage (July 2021; reproduces Benson text)",
+      "url": "https://www.bystronic.com/zaf/en/news/how-calculate-press-brake-tonnage",
+      "publisher": "Bystronic Inc.",
+      "kind": "maker"
+    },
+    {
+      "id": "t12",
+      "title": "Mastering press brake force calculation (metric and imperial formulas)",
+      "url": "https://shop.adhmt.com/?p=1085",
+      "publisher": "ADH Machine Tool",
+      "kind": "maker"
+    },
+    {
+      "id": "t13",
+      "title": "Press brake bending force: safe tonnage and CNC solutions",
+      "url": "https://www.adhmt.com/press-brake-bending-force/",
+      "publisher": "ADH Machine Tool",
+      "kind": "maker"
+    },
+    {
+      "id": "t14",
+      "title": "What is press brake tonnage",
+      "url": "https://www.adhmt.com/what-is-press-brake-tonnage/",
+      "publisher": "ADH Machine Tool",
+      "kind": "maker"
+    },
+    {
+      "id": "t15",
+      "title": "Press brake bending capacity: calculate safe tons per foot before a short bend",
+      "url": "https://www.adhmt.com/press-brake-bending-capacity-calculate-safe-tons-per-foot-before-a-short-bend/",
+      "publisher": "ADH Machine Tool",
+      "kind": "maker"
+    },
+    {
+      "id": "t16",
+      "title": "Press brake tonnage: key concepts (adhmt.com ?p=794)",
+      "url": "https://www.adhmt.com/?p=794",
+      "publisher": "ADH Machine Tool",
+      "kind": "maker"
+    },
+    {
+      "id": "t23",
+      "title": "Press brake tonnage chart calculator (also /stainless-steel)",
+      "url": "https://www.rmfg.com/resources/press-brake-tonnage-chart-calculator",
+      "publisher": "RMFG (fabricator guide)",
+      "kind": "fabricator guide"
+    },
+    {
+      "id": "t28",
+      "title": "Press brake tonnage counts",
+      "url": "https://www.southernfabsales.com/blog/press-brake-tonnage-counts",
+      "publisher": "Southern Fabricating Machinery Sales (dealer)",
+      "kind": "other"
+    },
+    {
+      "id": "t30",
+      "title": "Press brake tonnage calculator",
+      "url": "https://productivity.com/resource/calculators/press-brake-tonnage-calculator/",
+      "publisher": "productivity.com",
+      "kind": "other"
+    },
+    {
+      "id": "t31",
+      "title": "Press brake tonnage chart",
+      "url": "https://turn2engineering.com/charts-and-tables/press-brake-tonnage-chart",
+      "publisher": "turn2engineering",
+      "kind": "other"
+    },
+    {
+      "id": "t32",
+      "title": "Press brake tonnage calculator",
+      "url": "https://bendmath.com/press-brake/tonnage-calculator/",
+      "publisher": "bendmath.com",
+      "kind": "other"
+    }
+  ]
+}

@@ -1,0 +1,2576 @@
+[
+ {
+  "term": "S and drive",
+  "def": "A duct joint made with two cleats. The S cleat goes on the two wider faces and the drive cleat on the other two. It adds about 1/2 in. at each end of the duct section.",
+  "aka": [
+   "s&d",
+   "s cleat",
+   "drive cleat",
+   "slip and drive"
+  ],
+  "see": "cam-drive-slip",
+  "program": "jductcam"
+ },
+ {
+  "term": "Drive slip",
+  "def": "A flat cleat that slides onto the duct end and gets driven over to lock the joint. It is the drive half of an S and drive joint.",
+  "aka": [
+   "drive cleat"
+  ],
+  "see": "cam-drive-slip",
+  "program": "jductcam"
+ },
+ {
+  "term": "Pittsburgh lock",
+  "def": "The usual long seam on rectangular duct. One edge forms a pocket, the other a flange that goes in and gets hammered or rolled over to lock.",
+  "aka": [
+   "pittsburgh",
+   "pitt",
+   "pittsburgh seam"
+  ],
+  "see": "cad-shop-pittsburgh",
+  "program": "jdcad"
+ },
+ {
+  "term": "Pittsburgh machine",
+  "def": "The machine in the SHOP workspace that forms the Pittsburgh pocket and flange on a sheet edge. You place it on the shop floor as one of the Shop Machines.",
+  "aka": [
+   "pittsburgh former"
+  ],
+  "see": "cad-shop-pittsburgh",
+  "program": "jdcad"
+ },
+ {
+  "term": "TDC",
+  "def": "A flange system rolled onto the duct end instead of using separate cleats. The SHOP workspace has a TDC machine for it.",
+  "aka": [
+   "tdf",
+   "tdc flange",
+   "ductmate"
+  ],
+  "see": "cad-shop-tdc",
+  "program": "jdcad"
+ },
+ {
+  "term": "Button lock",
+  "def": "A snap-lock seam for lighter duct. One edge forms a pocket, the other a tail, and buttons are punched along the seam to hold it.",
+  "aka": [
+   "button punch",
+   "button punch snap lock",
+   "snap lock"
+  ],
+  "see": "cam-seams",
+  "program": "jductcam"
+ },
+ {
+  "term": "Standing seam",
+  "def": "A seam where the two edges stand up on the duct and are folded over together. Shops use it to stiffen larger duct.",
+  "aka": [
+   "standing s"
+  ],
+  "see": "cam-seams",
+  "program": "jductcam"
+ },
+ {
+  "term": "Seam allowance",
+  "def": "The extra material added to a blank for a seam or joint. The seam type decides how much.",
+  "aka": [
+   "lap",
+   "seam add"
+  ],
+  "see": "cam-seam-construction",
+  "program": "jductcam"
+ },
+ {
+  "term": "Spin-in",
+  "def": "A round tap on a duct that feeds an air device. In a takeoff it is the flex run from a duct to a diffuser.",
+  "aka": [
+   "spin in",
+   "spinin",
+   "collar tap"
+  ],
+  "see": "cad-takeoff-flex",
+  "program": "jdcad"
+ },
+ {
+  "term": "Shoe tap",
+  "def": "A fitting that taps a branch off the side of a duct at a 90 degree angle. The shop makes it as a 90 degree shoe tap, and there is an oval version.",
+  "aka": [
+   "shoe",
+   "90 shoe tap",
+   "shoetap"
+  ],
+  "see": "cad-guide-duct-fittings",
+  "program": "jdcad"
+ },
+ {
+  "term": "Tap",
+  "def": "A branch taken off the side of a duct, usually round. In AlmostCAD, Tap is a command in the duct fittings.",
+  "aka": [
+   "branch tap"
+  ],
+  "see": "cad-duct-tap",
+  "program": "jdcad"
+ },
+ {
+  "term": "Square to round",
+  "def": "A fitting that changes a rectangular duct end to a round one.",
+  "aka": [
+   "rectangular to round",
+   "rect to round",
+   "sq to rd",
+   "transition"
+  ],
+  "see": "cad-duct-sqtoround",
+  "program": "jdcad"
+ },
+ {
+  "term": "Offset",
+  "def": "A duct fitting that shifts the duct sideways or up and down without changing its size. It is not the Offset command in sketching.",
+  "aka": [
+   "jog",
+   "offset transition"
+  ],
+  "see": "cam-fitting-transition-offset",
+  "program": "jductcam"
+ },
+ {
+  "term": "Transition",
+  "def": "A fitting that changes the duct from one size to another.",
+  "aka": [
+   "reducer",
+   "increaser"
+  ],
+  "see": "cad-duct-transition",
+  "program": "jdcad"
+ },
+ {
+  "term": "Reducer",
+  "def": "A fitting that makes the duct smaller from one end to the other.",
+  "aka": [
+   "reducing fitting"
+  ],
+  "see": "cad-duct-reducer",
+  "program": "jdcad"
+ },
+ {
+  "term": "Radius elbow",
+  "def": "An elbow with a smooth curved throat and heel. You pick the radius when you place it.",
+  "aka": [
+   "radius ell",
+   "rad elbow",
+   "round throat elbow"
+  ],
+  "see": "cad-duct-radiuselbow",
+  "program": "jdcad"
+ },
+ {
+  "term": "Mitered elbow",
+  "def": "An elbow with square corners, a flat cut across the corner. Turning vanes usually go inside to guide the air.",
+  "aka": [
+   "square elbow",
+   "mitered ell",
+   "sq elbow",
+   "square throat elbow"
+  ],
+  "see": "cad-duct-sqelbow",
+  "program": "jdcad"
+ },
+ {
+  "term": "Square throat elbow",
+  "def": "A square elbow whose inside corner is square and whose outside has a radius.",
+  "aka": [
+   "sq throat"
+  ],
+  "see": "cad-duct-sqthroatelbow",
+  "program": "jdcad"
+ },
+ {
+  "term": "Gore elbow",
+  "def": "A round elbow built from several tapered pieces, called gores, joined at angles.",
+  "aka": [
+   "gored elbow",
+   "gore"
+  ],
+  "see": "cad-duct-goreelbow",
+  "program": "jdcad"
+ },
+ {
+  "term": "Vanes",
+  "def": "Curved blades inside a mitered elbow that turn the air smoothly around the corner. They are bought ready-made on rails, and the shop cuts the rail to length.",
+  "aka": [
+   "turning vanes",
+   "turning vane",
+   "vane rail"
+  ],
+  "see": "cad-guide-duct-fittings",
+  "program": "jdcad"
+ },
+ {
+  "term": "Gauge",
+  "def": "The thickness of sheet metal, given as a number. A higher gauge number is a thinner sheet.",
+  "aka": [
+   "ga",
+   "sheet gauge"
+  ],
+  "see": "cam-material-gauge",
+  "program": "jductcam"
+ },
+ {
+  "term": "Sheet",
+  "def": "A flat piece of stock metal, such as 4 ft by 10 ft. A nest lays out the parts on it. In the DRAWING workspace a sheet is a drawing page, so check which one a page means.",
+  "aka": [
+   "stock sheet",
+   "plate stock"
+  ],
+  "see": "cam-materials",
+  "program": "jductcam"
+ },
+ {
+  "term": "Takeoff",
+  "def": "The list of duct, fittings and accessories counted from a drawing set. AlmostTakeoff makes it, and the TAKEOFF workspace in AlmostCAD builds it into 3D parts. A takeoff fitting is also another word for a tap, which is a different thing.",
+  "aka": [
+   "quantity takeoff",
+   "material takeoff",
+   "qto",
+   "estimate list"
+  ],
+  "see": "cad-guide-takeoff-overview",
+  "program": "jdcad"
+ },
+ {
+  "term": "VAV box",
+  "def": "A variable air volume box. It is a metal box in the duct that changes how much air goes to a room. It shows up on drawings with tags such as VAV-1.",
+  "aka": [
+   "vav",
+   "variable air volume",
+   "terminal unit"
+  ],
+  "program": "takeoff"
+ },
+ {
+  "term": "Diffuser",
+  "def": "An air outlet in a ceiling that spreads the air out. It is the end of a runout and is marked with a tag such as D-1.",
+  "aka": [
+   "ceiling diffuser",
+   "supply diffuser",
+   "sd"
+  ],
+  "program": "takeoff"
+ },
+ {
+  "term": "Grille",
+  "def": "An air opening with a fixed face, used for return or exhaust air.",
+  "aka": [
+   "return grille",
+   "exhaust grille",
+   "rg"
+  ],
+  "program": "takeoff"
+ },
+ {
+  "term": "Register",
+  "def": "A grille or diffuser with a damper behind it so you can adjust the air.",
+  "aka": [
+   "supply register"
+  ],
+  "program": "takeoff"
+ },
+ {
+  "term": "Flex",
+  "def": "Flexible round duct that connects a duct to a diffuser. In AlmostCAD the Flex command in TAKEOFF adds it.",
+  "aka": [
+   "flex duct",
+   "flexible duct",
+   "flexduct"
+  ],
+  "see": "cad-takeoff-flex",
+  "program": "jdcad"
+ },
+ {
+  "term": "Runout",
+  "def": "The branch of duct that runs from the main duct to a diffuser or grille. The Takeoff Standards hold an air speed for runouts to diffusers.",
+  "aka": [
+   "run out",
+   "branch run"
+  ],
+  "see": "cad-takeoff-standards",
+  "program": "jdcad"
+ },
+ {
+  "term": "Damper",
+  "def": "A blade in the duct that opens and closes to control or stop air flow.",
+  "aka": [
+   "volume damper",
+   "vd",
+   "balancing damper"
+  ],
+  "see": "cad-ref-takeoff-fittings",
+  "program": "jdcad"
+ },
+ {
+  "term": "Fire damper",
+  "def": "A damper that closes by itself in a fire so flame cannot travel through the duct.",
+  "aka": [
+   "fd",
+   "fire smoke damper"
+  ],
+  "see": "cad-ref-takeoff-fittings",
+  "program": "jdcad"
+ },
+ {
+  "term": "Blank",
+  "def": "The flat piece of sheet metal that gets folded into a fitting. AlmostCAD's DRAWING workspace can show a Blank view.",
+  "aka": [
+   "flat blank",
+   "flat piece",
+   "cut piece"
+  ],
+  "see": "cad-dv-blank",
+  "program": "jdcad"
+ },
+ {
+  "term": "Nest",
+  "def": "A layout of many flat parts on one sheet so you cut them with little waste. AlmostCAM does the nesting.",
+  "aka": [
+   "nesting",
+   "layout on the sheet"
+  ],
+  "see": "cam-nesting",
+  "program": "jductcam"
+ },
+ {
+  "term": "Remnant",
+  "def": "The leftover part of a sheet after you cut. Shops keep the big ones to use again.",
+  "aka": [
+   "drop",
+   "scrap piece",
+   "leftover"
+  ],
+  "see": "cam-nesting",
+  "program": "jductcam"
+ },
+ {
+  "term": "G-code",
+  "def": "The cutting instructions the plasma table reads. AlmostCAM writes them out as an .nc file.",
+  "aka": [
+   "gcode",
+   "nc file",
+   "cnc code"
+  ],
+  "see": "cam-gcode-output",
+  "program": "jductcam"
+ },
+ {
+  "term": "Plasma",
+  "def": "The cutting process that burns through sheet metal with a hot arc of gas. AlmostCAM makes the G-code for a plasma table.",
+  "aka": [
+   "plasma cutter",
+   "plasma table"
+  ],
+  "see": "cam-gcode-output",
+  "program": "jductcam"
+ },
+ {
+  "term": "Kerf",
+  "def": "The width of metal that the cutting removes. Nesting leaves room for it between parts.",
+  "aka": [
+   "cut width",
+   "saw kerf",
+   "plasma kerf"
+  ],
+  "see": "cam-nesting",
+  "program": "jductcam"
+ },
+ {
+  "term": "Notch",
+  "def": "A small piece cut out of a flat part, such as a corner cut so a seam or flange folds right.",
+  "aka": [
+   "corner notch",
+   "notching"
+  ],
+  "see": "cam-notching",
+  "program": "jductcam"
+ },
+ {
+  "term": "Hem",
+  "def": "An edge folded back on itself. A hem stiffens the edge and takes the sharp edge away.",
+  "aka": [
+   "hemmed edge",
+   "single hem",
+   "double hem"
+  ],
+  "see": "cad-sm-hem",
+  "program": "jdcad"
+ },
+ {
+  "term": "Cleat",
+  "def": "A short strip used to join duct sections or hold a flange. S cleats and drive cleats are the two kinds in an S and drive joint.",
+  "aka": [
+   "duct cleat"
+  ],
+  "see": "cam-drive-slip",
+  "program": "jductcam"
+ },
+ {
+  "term": "Flange",
+  "def": "In duct, a rolled or added edge at the end of a section that bolts or clips to the next. In sheet metal, a bent tab off an edge.",
+  "aka": [
+   "duct flange",
+   "tab"
+  ],
+  "see": "cad-sm-flange",
+  "program": "jdcad"
+ },
+ {
+  "term": "Bend",
+  "def": "A fold in sheet metal along a straight line.",
+  "aka": [
+   "fold",
+   "brake bend"
+  ],
+  "see": "cad-sm-bend",
+  "program": "jdcad"
+ },
+ {
+  "term": "Brake",
+  "def": "A machine that folds sheet metal along a straight line. In the SHOP workspace you add a Bend machine.",
+  "aka": [
+   "press brake",
+   "bending brake"
+  ],
+  "see": "cad-shop-bend",
+  "program": "jdcad"
+ },
+ {
+  "term": "Shear",
+  "def": "A machine that cuts sheet metal in a straight line. The SHOP workspace has a Shear machine.",
+  "aka": [
+   "squaring shear",
+   "guillotine"
+  ],
+  "see": "cad-shop-shear",
+  "program": "jdcad"
+ },
+ {
+  "term": "Beader",
+  "def": "A machine that rolls a bead, a raised ridge, into sheet metal to stiffen it.",
+  "aka": [
+   "beading machine",
+   "bead"
+  ],
+  "see": "cad-shop-beader",
+  "program": "jdcad"
+ },
+ {
+  "term": "Edger",
+  "def": "A machine that turns up or folds the edge of a sheet. The SHOP workspace has an Edger.",
+  "aka": [
+   "edging machine"
+  ],
+  "see": "cad-shop-edger",
+  "program": "jdcad"
+ },
+ {
+  "term": "Rolls",
+  "def": "A machine that rolls flat sheet into a round shape. The SHOP workspace has Rolls.",
+  "aka": [
+   "slip roll",
+   "roller",
+   "forming rolls"
+  ],
+  "see": "cad-shop-rolls",
+  "program": "jdcad"
+ },
+ {
+  "term": "Spot welder",
+  "def": "A machine that joins metal with small round welds at single points.",
+  "aka": [
+   "spot weld",
+   "spot welder"
+  ],
+  "see": "cad-shop-spot",
+  "program": "jdcad"
+ },
+ {
+  "term": "Weld",
+  "def": "A joint made by melting metal so the pieces fuse. The SHOP workspace has a Weld station.",
+  "aka": [
+   "welding",
+   "tig",
+   "mig"
+  ],
+  "see": "cad-shop-weld",
+  "program": "jdcad"
+ },
+ {
+  "term": "Shop floor",
+  "def": "The SHOP workspace view, where you place machines and see how work flows from one to the next.",
+  "aka": [
+   "floor plan",
+   "machine layout"
+  ],
+  "see": "cad-shop-machines",
+  "program": "jdcad"
+ },
+ {
+  "term": "Round duct",
+  "def": "Duct with a circular cross section.",
+  "aka": [
+   "spiral",
+   "spiral duct",
+   "round pipe"
+  ],
+  "see": "cad-duct-roundstraight",
+  "program": "jdcad"
+ },
+ {
+  "term": "Rectangular duct",
+  "def": "Duct with a rectangular cross section, given as width by height.",
+  "aka": [
+   "rect duct",
+   "square duct"
+  ],
+  "see": "cad-duct-straight",
+  "program": "jdcad"
+ },
+ {
+  "term": "Oval duct",
+  "def": "Duct with a flat oval cross section.",
+  "aka": [
+   "flat oval"
+  ],
+  "see": "cad-guide-duct-fittings",
+  "program": "jdcad"
+ },
+ {
+  "term": "Lateral",
+  "def": "A branch fitting that joins a main duct at an angle other than 90 degrees.",
+  "aka": [
+   "wye",
+   "y fitting",
+   "lat"
+  ],
+  "see": "cad-duct-lateral",
+  "program": "jdcad"
+ },
+ {
+  "term": "Tee",
+  "def": "A fitting where a branch comes off a main at 90 degrees.",
+  "aka": [
+   "t fitting",
+   "duct tee"
+  ],
+  "see": "cad-duct-tee",
+  "program": "jdcad"
+ },
+ {
+  "term": "Cross",
+  "def": "A fitting with four openings, two mains and two branches.",
+  "aka": [
+   "duct cross"
+  ],
+  "see": "cad-duct-cross",
+  "program": "jdcad"
+ },
+ {
+  "term": "End cap",
+  "def": "A flat piece that closes the end of a duct.",
+  "aka": [
+   "endcap",
+   "cap"
+  ],
+  "see": "cad-duct-endcap",
+  "program": "jdcad"
+ },
+ {
+  "term": "Boot",
+  "def": "A fitting that connects duct to a register or grille, or takes a branch down to it.",
+  "aka": [
+   "register boot",
+   "boot fitting"
+  ],
+  "see": "cad-duct-boot",
+  "program": "jdcad"
+ },
+ {
+  "term": "Static pressure",
+  "def": "The pressure the air puts on the duct walls, in inches of water. The duct pressure class sets how tight and strong the seams must be.",
+  "aka": [
+   "sp",
+   "w.g.",
+   "inches water gauge",
+   "pressure class"
+  ],
+  "program": "takeoff"
+ },
+ {
+  "term": "CFM",
+  "def": "Cubic feet of air per minute. It is how much air a duct or an outlet moves.",
+  "aka": [
+   "cubic feet per minute",
+   "airflow"
+  ],
+  "program": "takeoff"
+ },
+ {
+  "term": "Fabrication shop",
+  "def": "A shop that makes duct and fittings from sheet metal. The suite is built for one.",
+  "aka": [
+   "fab shop",
+   "duct shop"
+  ],
+  "see": "suite-getting-started",
+  "program": "suite"
+ },
+ {
+  "term": "Spec",
+  "def": "The written rules that come with a drawing set, such as which seams and gauges to use.",
+  "aka": [
+   "specification",
+   "specs"
+  ],
+  "program": "takeoff"
+ },
+ {
+  "term": "Duct size",
+  "def": "The width and height of rectangular duct, or the diameter of round duct, in inches. Written width by height.",
+  "aka": [
+   "duct dims",
+   "w x h"
+  ],
+  "program": "jdcad"
+ },
+ {
+  "term": "Inside dimension",
+  "def": "A size measured on the inside of the duct, not over the metal.",
+  "aka": [
+   "clear dimension",
+   "inside size",
+   "clear inside"
+  ],
+  "see": "cad-guide-duct-fittings",
+  "program": "jdcad"
+ },
+ {
+  "term": "Fabrication number",
+  "def": "The number AlmostCAM gives a part so shop and drawing agree. AlmostCAM shows it with the job.",
+  "aka": [
+   "shop fitting number",
+   "fab number",
+   "fab no"
+  ],
+  "see": "cam-fitting-numbers",
+  "program": "jductcam"
+ },
+ {
+  "term": "Part label",
+  "def": "The label printed or cut on a piece so the shop knows what it is.",
+  "aka": [
+   "piece label",
+   "tag label",
+   "marking"
+  ],
+  "see": "cam-piece-label",
+  "program": "jductcam"
+ },
+ {
+  "term": "Sketch",
+  "def": "A flat drawing of lines, arcs and circles on a plane. You turn it into a 3D body with a command like Extrude.",
+  "aka": [
+   "2d sketch",
+   "profile sketch"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Constraint",
+  "def": "A rule in a sketch that locks a relation, such as two lines being parallel or a point being on a line.",
+  "aka": [
+   "sketch constraint",
+   "relation",
+   "geometric constraint"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Dimension",
+  "def": "A number that fixes a size in a sketch, or a measure printed on a drawing.",
+  "aka": [
+   "driving dimension",
+   "sketch dimension"
+  ],
+  "see": "cad-dw-dim",
+  "program": "jdcad"
+ },
+ {
+  "term": "Profile",
+  "def": "A closed shape in a sketch that a command such as Extrude can turn into a solid.",
+  "aka": [
+   "closed loop",
+   "sketch profile",
+   "region"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Extrude",
+  "def": "A command that pulls a sketch profile into a 3D shape by a distance.",
+  "aka": [
+   "push pull",
+   "pad",
+   "boss",
+   "extrusion"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Revolve",
+  "def": "A command that spins a profile around an axis to make a round shape.",
+  "aka": [
+   "lathe",
+   "spin"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Fillet",
+  "def": "A rounded edge on a solid, or a rounded corner between two sketch lines.",
+  "aka": [
+   "round",
+   "edge round",
+   "rounded corner"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Chamfer",
+  "def": "A flat cut at an angle on a corner or edge.",
+  "aka": [
+   "bevel",
+   "edge break"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Timeline",
+  "def": "The row at the bottom of AlmostCAD that lists each step you made in order. You can go back and edit an early step.",
+  "aka": [
+   "history",
+   "feature tree",
+   "design history"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Component",
+  "def": "A part or group in the design that you can move as one thing. A design can have many components.",
+  "aka": [
+   "part",
+   "assembly part"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Body",
+  "def": "A solid or surface shape in a design.",
+  "aka": [
+   "solid body",
+   "solid"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Face",
+  "def": "A flat or curved surface on the outside of a body.",
+  "aka": [
+   "surface face"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Edge",
+  "def": "A line where two faces of a body meet.",
+  "aka": [
+   "body edge"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Parameter",
+  "def": "A named number in the design, such as a width, that you can change to resize the part.",
+  "aka": [
+   "user parameter",
+   "variable"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Flat pattern",
+  "def": "The flat shape a sheet metal part makes when you unfold it. It is what you cut out.",
+  "aka": [
+   "unfold",
+   "flat",
+   "development",
+   "flats"
+  ],
+  "see": "cad-guide-flat-patterns",
+  "program": "jdcad"
+ },
+ {
+  "term": "K-factor",
+  "def": "A number that tells where the bend neutral line sits in the metal. It decides how much length a bend takes up in the flat pattern.",
+  "aka": [
+   "k factor",
+   "neutral axis factor"
+  ],
+  "see": "cad-sm-rules",
+  "program": "jdcad"
+ },
+ {
+  "term": "Bend allowance",
+  "def": "The length of metal used up in a bend. It is added to the flat pattern.",
+  "aka": [
+   "bend add",
+   "ba"
+  ],
+  "see": "cad-sm-rules",
+  "program": "jdcad"
+ },
+ {
+  "term": "Bend relief",
+  "def": "A small cut at the end of a bend so the metal does not tear.",
+  "aka": [
+   "relief cut",
+   "relief"
+  ],
+  "see": "cad-sm-rules",
+  "program": "jdcad"
+ },
+ {
+  "term": "Sheet metal rule",
+  "def": "A set of thickness, bend radius, K-factor and relief settings the sheet metal commands use.",
+  "aka": [
+   "sm rule",
+   "sheet metal rules"
+  ],
+  "see": "cad-sm-rules",
+  "program": "jdcad"
+ },
+ {
+  "term": "Contour flange",
+  "def": "A sheet metal command that builds a flange along a sketch path.",
+  "aka": [],
+  "see": "cad-sm-contour",
+  "program": "jdcad"
+ },
+ {
+  "term": "Rip",
+  "def": "A cut in a sheet metal body so it can unfold.",
+  "aka": [
+   "seam cut",
+   "cut seam"
+  ],
+  "see": "cad-sm-rip",
+  "program": "jdcad"
+ },
+ {
+  "term": "Refold",
+  "def": "A command that folds a flat pattern back to its folded shape.",
+  "aka": [
+   "fold back"
+  ],
+  "see": "cad-sm-refold",
+  "program": "jdcad"
+ },
+ {
+  "term": "Work plane",
+  "def": "A flat plane you can sketch on that is not one of the main planes.",
+  "aka": [
+   "datum plane",
+   "construction plane",
+   "offset plane"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Origin",
+  "def": "The point where the three main planes cross. All the sizes in a design start from it.",
+  "aka": [
+   "datum",
+   "zero point"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Steel frame",
+  "def": "A frame built from steel sections such as angle and channel. The FRAME tools in DESIGN make them.",
+  "aka": [
+   "steel",
+   "angle iron",
+   "frame"
+  ],
+  "see": "cad-guide-steel-frames",
+  "program": "jdcad"
+ },
+ {
+  "term": "Miter",
+  "def": "A cut across the end of a piece at an angle so two pieces meet in a corner.",
+  "aka": [
+   "mitre",
+   "miter cut"
+  ],
+  "see": "cad-fr-miter",
+  "program": "jdcad"
+ },
+ {
+  "term": "Gusset",
+  "def": "A flat plate that braces a corner of a frame.",
+  "aka": [
+   "gusset plate"
+  ],
+  "see": "cad-fr-gusset",
+  "program": "jdcad"
+ },
+ {
+  "term": "Cut list",
+  "def": "A list of the lengths to cut for a frame.",
+  "aka": [
+   "cutlist"
+  ],
+  "see": "cad-fr-cutlist",
+  "program": "jdcad"
+ },
+ {
+  "term": "Render",
+  "def": "A picture of the design with light, color and a background. The RENDER workspace makes them.",
+  "aka": [
+   "rendering",
+   "image",
+   "visualize"
+  ],
+  "see": "cad-guide-render-scene",
+  "program": "jdcad"
+ },
+ {
+  "term": "Environment",
+  "def": "The background and light the RENDER workspace uses around the design.",
+  "aka": [
+   "background",
+   "lighting",
+   "hdri"
+  ],
+  "see": "cad-guide-render-environments",
+  "program": "jdcad"
+ },
+ {
+  "term": "Workspace",
+  "def": "One of the main areas of AlmostCAD: DESIGN, RENDER, DRAWING, SHOP and TAKEOFF. Each has its own ribbon.",
+  "aka": [
+   "mode",
+   "environment tab"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Ribbon",
+  "def": "The strip of tabs and buttons across the top of AlmostCAD. It changes with the workspace.",
+  "aka": [
+   "toolbar",
+   "tab bar"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Browser",
+  "def": "The panel in AlmostCAD that lists the parts and bodies in your design.",
+  "aka": [
+   "design browser",
+   "tree"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Marking menu",
+  "def": "The menu that opens when you right-click in the AlmostCAD canvas.",
+  "aka": [
+   "right click menu",
+   "context menu"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Canvas",
+  "def": "The big area in AlmostCAD where you see and work on the design.",
+  "aka": [
+   "viewport",
+   "graphics area"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "ViewCube",
+  "def": "The small cube in a corner of the canvas. Click a side to look from that direction.",
+  "aka": [
+   "view cube",
+   "orientation cube"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Orbit",
+  "def": "To turn the view around the design.",
+  "aka": [
+   "rotate view",
+   "tumble"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Fit",
+  "def": "A command that zooms so the whole design fits on the screen.",
+  "aka": [
+   "zoom extents",
+   "zoom all",
+   "zoom fit"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Snap",
+  "def": "A pull that makes the cursor jump to an end, middle or other point as you draw.",
+  "aka": [
+   "osnap",
+   "object snap"
+  ],
+  "see": "cad-getting-started",
+  "program": "jdcad"
+ },
+ {
+  "term": "Units",
+  "def": "The measures the design uses. AlmostCAD shows fractional inches.",
+  "aka": [
+   "inches",
+   "fractions",
+   "imperial"
+  ],
+  "see": "suite-preferences",
+  "program": "suite"
+ },
+ {
+  "term": "Drawing sheet",
+  "def": "A page in the DRAWING workspace that holds views, dimensions and a title block.",
+  "aka": [
+   "drawing page",
+   "sheet size"
+  ],
+  "see": "cad-dw-newsheet",
+  "program": "jdcad"
+ },
+ {
+  "term": "Title block",
+  "def": "The box on a drawing sheet with the title, job and who drew it.",
+  "aka": [
+   "titleblock"
+  ],
+  "see": "cad-drawing-titleblock",
+  "program": "jdcad"
+ },
+ {
+  "term": "Balloon",
+  "def": "A numbered circle on a drawing that points to a part. The number matches the parts list.",
+  "aka": [
+   "item number",
+   "callout number"
+  ],
+  "see": "cad-dw-balloon",
+  "program": "jdcad"
+ },
+ {
+  "term": "Parts list",
+  "def": "A table on a drawing that lists every part with its number and amount.",
+  "aka": [
+   "bill of materials",
+   "bom",
+   "parts table"
+  ],
+  "see": "cad-guide-drawing-parts-list",
+  "program": "jdcad"
+ },
+ {
+  "term": "Projected view",
+  "def": "A drawing view looked at from another side of an existing view.",
+  "aka": [
+   "ortho view",
+   "side view"
+  ],
+  "see": "cad-dv-projected",
+  "program": "jdcad"
+ },
+ {
+  "term": "Section view",
+  "def": "A drawing view that cuts through the part so you can see the inside.",
+  "aka": [
+   "cut view",
+   "cross section"
+  ],
+  "see": "cad-dv-section",
+  "program": "jdcad"
+ },
+ {
+  "term": "Detail view",
+  "def": "A closeup of a small area of another view, shown larger.",
+  "aka": [
+   "enlarged view",
+   "zoom view"
+  ],
+  "see": "cad-dv-detail",
+  "program": "jdcad"
+ },
+ {
+  "term": "Base view",
+  "def": "The first view you place on a drawing. Other views come from it.",
+  "aka": [
+   "first view"
+  ],
+  "see": "cad-dv-base",
+  "program": "jdcad"
+ },
+ {
+  "term": "Centerline",
+  "def": "A line drawn through the middle of a round part or hole.",
+  "aka": [
+   "center line"
+  ],
+  "see": "cad-dw-centerline",
+  "program": "jdcad"
+ },
+ {
+  "term": "Centermark",
+  "def": "A small cross marking the center of a hole or circle.",
+  "aka": [
+   "center mark"
+  ],
+  "see": "cad-dw-centermark",
+  "program": "jdcad"
+ },
+ {
+  "term": "Leader",
+  "def": "A line with an arrow that points from a note to a part of the drawing.",
+  "aka": [
+   "note line"
+  ],
+  "see": "cad-dw-leader",
+  "program": "jdcad"
+ },
+ {
+  "term": "DXF",
+  "def": "A file type that many cutting machines read. AlmostCAD exports a flat pattern or drawing to .dxf.",
+  "aka": [
+   "dxf file",
+   ".dxf",
+   "cad exchange"
+  ],
+  "see": "cad-dw-exportdxf",
+  "program": "jdcad"
+ },
+ {
+  "term": "ac3d",
+  "def": "The AlmostCAD design file, .ac3d. A .jdcad file is the older name of the same kind of file.",
+  "aka": [
+   ".ac3d",
+   ".jdcad",
+   "design file"
+  ],
+  "see": "suite-opening-files",
+  "program": "suite"
+ },
+ {
+  "term": "Drawing set",
+  "def": "The group of sheets from the engineer or architect for a job. You open it in AlmostTakeoff to count the duct.",
+  "aka": [
+   "plan set",
+   "job set",
+   "drawings",
+   "plans"
+  ],
+  "see": "tk-getting-started",
+  "program": "takeoff"
+ },
+ {
+  "term": "Sheet number",
+  "def": "The number on a drawing sheet, such as M-101. The M sheets are the mechanical ones.",
+  "aka": [
+   "sheet no",
+   "drawing number"
+  ],
+  "program": "takeoff"
+ },
+ {
+  "term": "Mechanical sheet",
+  "def": "A drawing sheet that shows heating, ventilating and air conditioning. These sheets hold the duct.",
+  "aka": [
+   "m sheet",
+   "hvac sheet"
+  ],
+  "program": "takeoff"
+ },
+ {
+  "term": "Schedule",
+  "def": "A table on a drawing that lists equipment, such as diffusers or VAV boxes, with their sizes and air flow.",
+  "aka": [
+   "equipment schedule",
+   "air device schedule"
+  ],
+  "program": "takeoff"
+ },
+ {
+  "term": "Tag",
+  "def": "The short name beside a piece of equipment on a drawing, such as D-1 or VAV-1. The schedule looks it up.",
+  "aka": [
+   "equipment tag",
+   "mark"
+  ],
+  "see": "cad-takeoff-tags",
+  "program": "jdcad"
+ },
+ {
+  "term": "Scale",
+  "def": "The ratio between the drawing and the real building, such as 1/8 in. = 1 ft. A takeoff needs the right scale to measure lengths.",
+  "aka": [
+   "drawing scale",
+   "sheet scale"
+  ],
+  "see": "pdf-set-scale",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Calibrate",
+  "def": "To set the scale of a page by measuring a length you already know on it.",
+  "aka": [
+   "calibration",
+   "set scale by measuring"
+  ],
+  "see": "pdf-calibrate",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Scale zone",
+  "def": "A part of a page that has its own scale, different from the rest of the sheet.",
+  "aka": [
+   "scale area",
+   "zone scale"
+  ],
+  "see": "pdf-scale-zone",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Count",
+  "def": "A measuring tool that marks each item you click, such as each diffuser, and adds them up.",
+  "aka": [
+   "count tool",
+   "item count",
+   "each"
+  ],
+  "see": "pdf-m-count",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Length measure",
+  "def": "A measuring tool that gives the length of a straight line on the page.",
+  "aka": [
+   "linear measure",
+   "distance"
+  ],
+  "see": "pdf-m-length",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Polylength",
+  "def": "A measuring tool that follows a run with several bends and adds up the total length.",
+  "aka": [
+   "polyline length",
+   "run length"
+  ],
+  "see": "pdf-m-polylength",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Area measure",
+  "def": "A measuring tool that gives the area inside a shape you outline.",
+  "aka": [
+   "area",
+   "square feet",
+   "sf"
+  ],
+  "see": "pdf-m-area",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Takeoff workspace",
+  "def": "The TAKEOFF workspace in AlmostCAD. It opens a takeoff file and builds the duct into 3D parts.",
+  "aka": [
+   "takeoff tab"
+  ],
+  "see": "cad-guide-takeoff-overview",
+  "program": "jdcad"
+ },
+ {
+  "term": "Takeoff file",
+  "def": "The .json file AlmostTakeoff makes. AlmostCAD's TAKEOFF workspace opens it.",
+  "aka": [
+   "takeoff json",
+   "takeoff export",
+   ".json takeoff"
+  ],
+  "see": "cad-takeoff-opentakeoff",
+  "program": "jdcad"
+ },
+ {
+  "term": "Fitting",
+  "def": "Any piece of duct that is not a straight run, such as an elbow, tee or transition. In a takeoff it is a part with a type and sizes.",
+  "aka": [
+   "duct fitting",
+   "fittings"
+  ],
+  "see": "cad-ref-takeoff-fittings",
+  "program": "jdcad"
+ },
+ {
+  "term": "Accessory",
+  "def": "A part in the duct that is not duct itself, such as a damper.",
+  "aka": [
+   "duct accessory",
+   "inline accessory"
+  ],
+  "see": "cad-takeoff-accessory",
+  "program": "jdcad"
+ },
+ {
+  "term": "Line up",
+  "def": "A command that moves a part so its connection meets the next one.",
+  "aka": [
+   "align",
+   "connect up",
+   "snap together"
+  ],
+  "see": "cad-takeoff-lineup",
+  "program": "jdcad"
+ },
+ {
+  "term": "Connector",
+  "def": "The open end of a part where another part joins. The takeoff tools show where they are.",
+  "aka": [
+   "port",
+   "connection point",
+   "end"
+  ],
+  "see": "cad-guide-takeoff-connectors",
+  "program": "jdcad"
+ },
+ {
+  "term": "Disconnect",
+  "def": "A command that separates two joined parts.",
+  "aka": [
+   "unjoin",
+   "break link"
+  ],
+  "see": "cad-takeoff-disconnect",
+  "program": "jdcad"
+ },
+ {
+  "term": "Takeoff standards",
+  "def": "Settings for the takeoff: duct sizes, speeds and rules the program uses when it fills gaps. They are in Preferences under Takeoff Standards.",
+  "aka": [
+   "standards",
+   "takeoff settings"
+  ],
+  "see": "cad-takeoff-standards",
+  "program": "jdcad"
+ },
+ {
+  "term": "Height",
+  "def": "How high the duct sits, measured from the floor. The TAKEOFF workspace has a Heights command to set it.",
+  "aka": [
+   "elevation",
+   "duct height",
+   "bottom of duct",
+   "bod"
+  ],
+  "see": "cad-guide-takeoff-heights",
+  "program": "jdcad"
+ },
+ {
+  "term": "Markup",
+  "def": "Anything you add on top of a PDF page, such as a cloud, arrow, note or text box. It is saved with the file and does not change the page under it.",
+  "aka": [
+   "annotation",
+   "redline",
+   "comment"
+  ],
+  "see": "pdf-guide-markups",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Cloud",
+  "def": "A scalloped outline you draw around something on a PDF to show a change. It is a revision cloud, not a weather one.",
+  "aka": [
+   "revision cloud",
+   "cloud markup"
+  ],
+  "see": "pdf-cloud",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Callout",
+  "def": "A text box with a leader line that points at something on the page.",
+  "aka": [
+   "call out",
+   "text callout"
+  ],
+  "see": "pdf-callout",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Stamp",
+  "def": "A ready-made mark such as Approved that you place on a page.",
+  "aka": [
+   "rubber stamp",
+   "approved stamp"
+  ],
+  "see": "pdf-stamp",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Tool Sets",
+  "def": "A saved set of markups you use again, so you can place the same one with a click.",
+  "aka": [
+   "tool set",
+   "saved markups",
+   "markup library"
+  ],
+  "see": "pdf-guide-tool-chest",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Overlay compare",
+  "def": "A way to see two versions of a sheet laid over each other so the changes show.",
+  "aka": [
+   "compare",
+   "overlay",
+   "drawing compare",
+   "revision compare"
+  ],
+  "see": "pdf-compare",
+  "program": "jdpdf"
+ },
+ {
+  "term": "FDF",
+  "def": "A small file type that holds only the markups, not the pages. You can export markups to .fdf and import them into another copy.",
+  "aka": [
+   "fdf file",
+   ".fdf",
+   "markup exchange"
+  ],
+  "see": "pdf-guide-fdf-exchange",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Flatten",
+  "def": "To burn the markups into the page so they cannot be changed or moved. AlmostPDF does this with Save Flat.",
+  "aka": [
+   "save flat",
+   "flattened pdf",
+   "burn in"
+  ],
+  "see": "pdf-save-flat",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Markups list",
+  "def": "A table of every markup in the file with its page. You can sort it and export it.",
+  "aka": [
+   "markups table",
+   "comment list"
+  ],
+  "see": "pdf-markups-table",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Snapshot",
+  "def": "A picture you copy of part of a page.",
+  "aka": [
+   "screen clip",
+   "clip"
+  ],
+  "see": "pdf-snapshot",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Sheet set",
+  "def": "A group of PDF pages treated as the sheets of one job, with sheet numbers and names.",
+  "aka": [
+   "page set",
+   "drawing set pdf"
+  ],
+  "see": "pdf-guide-sheet-sets",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Page label",
+  "def": "The name or number shown for a page, such as M-101, instead of its position in the file.",
+  "aka": [
+   "sheet label",
+   "page name"
+  ],
+  "see": "pdf-sheet-numbers",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Form field",
+  "def": "A box in a PDF that you can type in or tick.",
+  "aka": [
+   "fillable form",
+   "form"
+  ],
+  "see": "pdf-guide-forms-signatures",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Signature",
+  "def": "A signed mark you place on a PDF page.",
+  "aka": [
+   "sign",
+   "e-sign",
+   "initials"
+  ],
+  "see": "pdf-signatures",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Highlight",
+  "def": "A colored band over text. The Highlight Text tool marks the words you select.",
+  "aka": [
+   "highlighter",
+   "text highlight"
+  ],
+  "see": "pdf-highlight-text",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Lock",
+  "def": "To stop a markup from being moved or changed.",
+  "aka": [
+   "lock markup"
+  ],
+  "see": "pdf-lock",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Pan",
+  "def": "To slide the page around the window without zooming.",
+  "aka": [
+   "hand tool",
+   "drag view"
+  ],
+  "see": "pdf-pan",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Fit width",
+  "def": "A zoom that makes the page as wide as the window.",
+  "aka": [
+   "zoom to width"
+  ],
+  "see": "pdf-fit-width",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Actual size",
+  "def": "A zoom that shows the page at its real paper size.",
+  "aka": [
+   "100 percent",
+   "100%"
+  ],
+  "see": "pdf-actual-size",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Continuous",
+  "def": "A view where all pages scroll in one long column.",
+  "aka": [
+   "continuous scroll"
+  ],
+  "see": "pdf-continuous",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Extract pages",
+  "def": "To pull some pages out of a PDF into a new file.",
+  "aka": [
+   "extract",
+   "split out"
+  ],
+  "see": "pdf-extract",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Print",
+  "def": "To send the PDF to a printer or a print file, with or without the markups.",
+  "aka": [
+   "plot",
+   "hard copy"
+  ],
+  "see": "pdf-print",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Dimension markup",
+  "def": "A markup that shows a measured distance on the page. ",
+  "aka": [
+   "measure markup",
+   "dimension line"
+  ],
+  "see": "pdf-dimension",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Hub",
+  "def": "The AlmostCAD window that holds every program as a tab, with a Home screen and Ctrl+K search.",
+  "aka": [
+   "the hub",
+   "launcher",
+   "main window",
+   "suite window"
+  ],
+  "see": "suite-hub",
+  "program": "suite"
+ },
+ {
+  "term": "Home",
+  "def": "The first screen of the hub. It shows a tile for each program.",
+  "aka": [
+   "home screen",
+   "home tab",
+   "start screen"
+  ],
+  "see": "suite-hub",
+  "program": "suite"
+ },
+ {
+  "term": "Tab",
+  "def": "One open program or file in the hub. Click it to switch, middle-click to close.",
+  "aka": [
+   "program tab",
+   "hub tab"
+  ],
+  "see": "suite-hub",
+  "program": "suite"
+ },
+ {
+  "term": "Ctrl+K",
+  "def": "The shortcut that opens the command search in the hub. Type a few letters of a command and press Enter.",
+  "aka": [
+   "command search",
+   "command palette",
+   "palette"
+  ],
+  "see": "suite-ctrl-k",
+  "program": "suite"
+ },
+ {
+  "term": "Recovery copy",
+  "def": "A copy of your open work that the program saves on its own while you work. If it crashes, you can get the copy back.",
+  "aka": [
+   "autosave",
+   "auto save",
+   "backup copy",
+   "recover"
+  ],
+  "see": "suite-recovery",
+  "program": "suite"
+ },
+ {
+  "term": "Restart and Update",
+  "def": "The button in the update banner that closes the hub, installs the new version and starts it again. Nothing installs until you press it.",
+  "aka": [
+   "install update",
+   "apply update"
+  ],
+  "see": "suite-updates",
+  "program": "suite"
+ },
+ {
+  "term": "What's New",
+  "def": "The list of what changed in each version of the suite. It is under the Help menu.",
+  "aka": [
+   "release notes",
+   "changelog",
+   "new in this version"
+  ],
+  "see": "suite-updates",
+  "program": "suite"
+ },
+ {
+  "term": "Update banner",
+  "def": "The bar that tells you a new version is ready. It has the buttons Restart and Update and Remind Me Tomorrow.",
+  "aka": [
+   "update notice",
+   "update bar"
+  ],
+  "see": "suite-updates",
+  "program": "suite"
+ },
+ {
+  "term": "Remind Me Tomorrow",
+  "def": "The banner button that hides the update message for 24 hours.",
+  "aka": [
+   "later",
+   "snooze update"
+  ],
+  "see": "suite-updates",
+  "program": "suite"
+ },
+ {
+  "term": "Update address",
+  "def": "The web address the hub asks for new versions. Check for Updates uses it.",
+  "aka": [
+   "feed",
+   "update feed",
+   "update url",
+   "update server"
+  ],
+  "see": "suite-troubleshoot-feed-server",
+  "program": "suite"
+ },
+ {
+  "term": "Feed server",
+  "def": "A small program that serves new versions to a PC on your own network.",
+  "aka": [
+   "update server",
+   "local update server"
+  ],
+  "see": "suite-troubleshoot-feed-server",
+  "program": "suite"
+ },
+ {
+  "term": "Preferences",
+  "def": "The settings window. Each page holds one group of settings, such as Units & Display or Takeoff Standards.",
+  "aka": [
+   "settings",
+   "options",
+   "setup"
+  ],
+  "see": "suite-preferences",
+  "program": "suite"
+ },
+ {
+  "term": "AI control",
+  "def": "A setting that lets Claude drive AlmostCAD for you. It is off until you turn it on in Preferences.",
+  "aka": [
+   "claude control",
+   "mcp",
+   "ai bridge",
+   "automation"
+  ],
+  "see": "suite-ai-control",
+  "program": "suite"
+ },
+ {
+  "term": "Access token",
+  "def": "A long secret code that Claude needs to connect to AlmostCAD when AI control is on. Keep it private.",
+  "aka": [
+   "bearer token",
+   "token",
+   "api key"
+  ],
+  "see": "suite-ai-control",
+  "program": "suite"
+ },
+ {
+  "term": "Web version",
+  "def": "AlmostCAD in a browser, with no install. It has no AlmostCAM.",
+  "aka": [
+   "browser version",
+   "online version",
+   "web app"
+  ],
+  "see": "suite-web-version",
+  "program": "suite"
+ },
+ {
+  "term": "Did not answer",
+  "def": "The message a hub tab shows when its program has stopped replying. See the troubleshooting article for what to try.",
+  "aka": [
+   "not responding",
+   "frozen",
+   "hung",
+   "page stopped"
+  ],
+  "see": "suite-troubleshoot-did-not-answer",
+  "program": "suite"
+ },
+ {
+  "term": "Single instance",
+  "def": "The hub runs only once. If you open a file while it is running, the file opens in the window you already have.",
+  "aka": [
+   "one window",
+   "already running"
+  ],
+  "see": "suite-opening-files",
+  "program": "suite"
+ },
+ {
+  "term": "Open Recent",
+  "def": "The list in Ctrl+K of files you opened lately.",
+  "aka": [
+   "recent files",
+   "recents",
+   "mru"
+  ],
+  "see": "suite-ctrl-k",
+  "program": "suite"
+ },
+ {
+  "term": "Switch To",
+  "def": "The list in Ctrl+K of the tabs that are open. Pick one to go to it.",
+  "aka": [
+   "go to tab",
+   "jump to tab"
+  ],
+  "see": "suite-ctrl-k",
+  "program": "suite"
+ },
+ {
+  "term": "AlmostCAD",
+  "def": "The CAD program with the DESIGN, RENDER, SIMULATION, DRAWING, SHOP, TAKEOFF and BUILDING workspaces. Formerly JDcad.",
+  "aka": [
+   "cad",
+   "almost cad"
+  ],
+  "see": "suite-getting-started",
+  "program": "suite"
+ },
+ {
+  "term": "AlmostCAM",
+  "def": "The program that makes duct fitting patterns, nests them on sheets and writes G-code. It is written in Python and does not run in the web version. Formerly JDuctCAM.",
+  "aka": [
+   "cam",
+   "almost cam",
+   "ductcam"
+  ],
+  "see": "cam-getting-started",
+  "program": "jductcam"
+ },
+ {
+  "term": "AlmostTakeoff",
+  "def": "The program that reads a drawing set and builds a takeoff. Formerly JD Takeoff.",
+  "aka": [
+   "almost takeoff",
+   "tk"
+  ],
+  "see": "tk-getting-started",
+  "program": "takeoff"
+ },
+ {
+  "term": "AlmostPDF",
+  "def": "The PDF and markup program. Formerly JD PDF.",
+  "aka": [
+   "almost pdf",
+   "pdf program"
+  ],
+  "see": "pdf-getting-started",
+  "program": "jdpdf"
+ },
+ {
+  "term": "Engine",
+  "def": "The part of AlmostCAM that makes the patterns. The hub starts it for you the first time you open the AlmostCAM tab.",
+  "aka": [
+   "cam engine",
+   "python engine"
+  ],
+  "see": "suite-troubleshoot-cam-start",
+  "program": "jductcam"
+ },
+ {
+  "term": "Port",
+  "def": "A number the hub and AlmostCAM use to talk to each other on your PC. The default for AlmostCAM is 8474.",
+  "aka": [
+   "8474",
+   "engine port"
+  ],
+  "see": "suite-troubleshoot-cam-start",
+  "program": "jductcam"
+ },
+ {
+  "term": "Job",
+  "def": "A set of fittings that AlmostCAM turns into patterns, a nest and G-code.",
+  "aka": [
+   "cam job",
+   "job file"
+  ],
+  "see": "cam-jobs-saving",
+  "program": "jductcam"
+ },
+ {
+  "term": "Preset",
+  "def": "A saved group of settings you can load again.",
+  "aka": [
+   "saved settings",
+   "template"
+  ],
+  "see": "cam-presets",
+  "program": "jductcam"
+ },
+ {
+  "term": "Material",
+  "def": "The metal type and gauge a job uses. AlmostCAM keeps a list of them.",
+  "aka": [
+   "stock",
+   "metal",
+   "material list"
+  ],
+  "see": "cam-materials",
+  "program": "jductcam"
+ },
+ {
+  "term": "Feed rate",
+  "def": "How fast the cutter moves while it cuts.",
+  "aka": [
+   "feeds",
+   "cutting speed",
+   "ipm"
+  ],
+  "see": "cam-feeds",
+  "program": "jductcam"
+ },
+ {
+  "term": "Cut order",
+  "def": "The order the cutter cuts the parts and the lines in each part.",
+  "aka": [
+   "cut sequence",
+   "path order"
+  ],
+  "see": "cam-cut-order",
+  "program": "jductcam"
+ },
+ {
+  "term": "Duct liner",
+  "def": "Sound and heat insulation glued inside a duct, 1/2 in. to 2 in. thick. When a set's duct sizes are clear inside, a lined duct's sheet metal is bigger by its liner on every side: a 24x12 with a 1 in. liner is made 26x14.",
+  "aka": [
+   "liner",
+   "lined duct",
+   "acoustic liner",
+   "duct lining"
+  ],
+  "see": "cad-takeoff-liner",
+  "program": "jdcad"
+ },
+ {
+  "term": "Clear inside",
+  "def": "A duct size given as the air's opening, inside any liner, as most specs give it. The other way is the sheet metal size.",
+  "aka": [
+   "inside clear",
+   "net inside",
+   "inside dimensions",
+   "clear inside dimensions"
+  ],
+  "see": "cad-takeoff-liner",
+  "program": "jdcad"
+ },
+ {
+  "term": "Hanger",
+  "def": "What holds a duct up from the structure: a trapeze, a band and a rod, or straps. SMACNA's tables size each one by the duct and how far apart the hangers go.",
+  "aka": [
+   "duct hanger",
+   "duct support",
+   "support"
+  ],
+  "see": "cad-guide-takeoff-hangers",
+  "program": "jdcad"
+ },
+ {
+  "term": "Trapeze hanger",
+  "def": "Two threaded rods from the structure with a strut or an angle across under the duct. The duct sits on the strut.",
+  "aka": [
+   "trapeze",
+   "strut hanger",
+   "unistrut hanger"
+  ],
+  "see": "cad-guide-takeoff-hangers",
+  "program": "jdcad"
+ },
+ {
+  "term": "Threaded rod",
+  "def": "Steel rod threaded its whole length that hangs a trapeze or a band from the structure. It is sized by the load it carries.",
+  "aka": [
+   "all thread",
+   "all-thread",
+   "hanger rod",
+   "rod"
+  ],
+  "see": "cad-guide-takeoff-hangers",
+  "program": "jdcad"
+ },
+ {
+  "term": "Hanger schedule",
+  "def": "A table on the shop drawing with a row for each kind of hanger: the duct sizes it holds, its rod, its trapeze, band or strap, the spacing and how many.",
+  "aka": [
+   "hanger table",
+   "support schedule"
+  ],
+  "see": "cad-dw-hangerschedule",
+  "program": "jdcad"
+ },
+ {
+  "term": "Upper attachment",
+  "def": "What a rod or a strap hangs from at the structure: a beam clamp, a concrete insert or an anchor. The takeoff list counts one a rod, or one a strap.",
+  "aka": [
+   "beam clamp",
+   "concrete insert",
+   "anchor"
+  ],
+  "see": "cad-takeoff-hangersettings",
+  "program": "jdcad"
+ },
+ {
+  "term": "Duct section",
+  "def": "A view of the takeoff cut along a line drawn on a shop drawing's duct plan: the duct the line cuts, each straight one with its size and bottom, what stands behind the cut as far as the section's depth, and the ceiling and the structure with their heights.",
+  "aka": [
+   "section cut",
+   "duct cross section",
+   "section through the duct"
+  ],
+  "see": "cad-dw-ductsection",
+  "program": "jdcad"
+ },
+ {
+  "term": "Section depth",
+  "def": "How far past its cut line a duct section looks: what stands farther back is left out. 10'-0\" unless you change it in Edit View.",
+  "aka": [
+   "depth of section",
+   "section looks past"
+  ],
+  "see": "cad-dw-ductsection",
+  "program": "jdcad"
+ },
+ {
+  "term": "IFC",
+  "def": "Industry Foundation Classes: the open file format (.ifc) building models are shared in. TAKEOFF's Export IFC… writes what is built as an IFC4 model, each piece with its true shape, its system and its level; Open Takeoff… reads one.",
+  "aka": [
+   "ifc file",
+   ".ifc",
+   "ifc model",
+   "ifc4",
+   "industry foundation classes"
+  ],
+  "see": "cad-takeoff-ifc",
+  "program": "jdcad"
+ },
+ {
+  "term": "Clash check",
+  "def": "Finding where one trade's model runs into another's: duct through a beam, a pipe or a light. TAKEOFF's Clash Check… checks the duct against the other trades' models loaded with Load Model…; Export IFC… gives other clash-check programs the duct to clash there; TAKEOFF's own checks flag separate duct lines that crash into each other.",
+  "aka": [
+   "clash detection",
+   "clash",
+   "coordination",
+   "hard clash"
+  ],
+  "see": "cad-takeoff-clashcheck",
+  "program": "jdcad"
+ },
+ {
+  "term": "Clearance",
+  "def": "In a clash check, the room kept clear around the duct: what comes closer than it is listed to check, with how far off it is, even when it does not hit. TAKEOFF's Clash Check… sets it (0 lists only what the duct hits).",
+  "aka": [
+   "clearance zone",
+   "soft clash",
+   "clearance clash"
+  ],
+  "see": "cad-takeoff-clashcheck",
+  "program": "jdcad"
+ },
+ {
+  "term": "Trade",
+  "def": "Each kind of work in a building model, shown in its own color in TAKEOFF: Structure, Architecture, Piping, Fire protection, Electrical, Mechanical and Other. Each model loaded with Load Model… lists its trades in the browser, each with an eye: what is hidden is not checked.",
+  "aka": [
+   "other trades",
+   "discipline"
+  ],
+  "see": "cad-takeoff-loadmodel",
+  "program": "jdcad"
+ },
+ {
+  "term": "Strut channel",
+  "def": "Light steel channel, 1-5/8 in. wide, with a slot down one face and its lips turned in, so fittings bolt on anywhere along it. Unistrut and B-Line are the usual makers. Insert Frame has it as the Strut Channel family.",
+  "aka": [
+   "strut",
+   "unistrut",
+   "uni-strut",
+   "b-line strut",
+   "p1000"
+  ],
+  "see": "cad-fr-insert",
+  "program": "jdcad"
+ },
+ {
+  "term": "Channel nut",
+  "def": "A nut that sits in a strut's slot, under the lips, so a bolt through a fitting threads into it. Most have a spring that holds them in place while you work.",
+  "aka": [
+   "spring nut",
+   "strut nut",
+   "unistrut nut"
+  ],
+  "see": "cad-parts-strut",
+  "program": "jdcad"
+ },
+ {
+  "term": "Beam clamp",
+  "def": "A clamp that grips the edge of a steel beam's flange with a set screw, so a threaded rod can hang from the beam without drilling or welding it. A flange clamp's rod hangs beside the flange; a C-type clamp's rod hangs under it. Each clamp takes flanges up to a certain thickness.",
+  "aka": [
+   "c-clamp",
+   "c-type clamp",
+   "flange clamp",
+   "beam attachment"
+  ],
+  "see": "cad-parts-hangers",
+  "program": "jdcad"
+ },
+ {
+  "term": "Retainer strap",
+  "def": "A flat steel strap that holds a beam clamp on its beam: one end goes on the clamp's rod, under the clamp, and the strap runs across the flange toward its far edge, so the clamp cannot walk off the flange.",
+  "aka": [
+   "retaining strap",
+   "beam clamp strap",
+   "clamp strap"
+  ],
+  "see": "cad-parts-hangers",
+  "program": "jdcad"
+ },
+ {
+  "term": "Swivel nut",
+  "def": "A square nut a threaded rod screws into, made to sit in a clamp so the rod can swing a little. Unistrut's P2679 swivel nuts come for 1/4-20, 3/8-16 and 1/2-13 rod.",
+  "aka": [
+   "swivel nuts",
+   "p2679"
+  ],
+  "see": "cad-parts-hangers",
+  "program": "jdcad"
+ },
+ {
+  "term": "Rod coupling",
+  "def": "A long hex nut that joins two threaded rods end to end. A reducing coupling joins two rod sizes.",
+  "aka": [
+   "coupling nut",
+   "coupler nut",
+   "rod coupler",
+   "reducing coupling"
+  ],
+  "see": "cad-parts-hangers",
+  "program": "jdcad"
+ },
+ {
+  "term": "Concrete insert",
+  "def": "Steel set in the concrete when it is poured, for rods to hang from later. A continuous insert is strut channel with anchors on its back, set with its slot in the underside of the slab, so a rod can go anywhere along it on a channel nut.",
+  "aka": [
+   "continuous insert",
+   "cast-in insert",
+   "insert channel"
+  ],
+  "see": "cad-parts-hangers",
+  "program": "jdcad"
+ },
+ {
+  "term": "Malleable iron",
+  "def": "Cast iron made tough by a long heat treatment, so it bends before it breaks. Hanger castings such as Unistrut's flange clamps are made of it. AlmostCAD weighs it at 0.258 lb per cubic inch.",
+  "aka": [
+   "malleable",
+   "malleable cast iron"
+  ],
+  "see": "cad-parts-hangers",
+  "program": "jdcad"
+ },
+ {
+  "term": "Loss coefficient",
+  "def": "A fitting's pressure loss as a number times the velocity pressure of the air going through it. An elbow with a coefficient of 0.25 loses a quarter of the velocity pressure.",
+  "aka": [
+   "c value",
+   "c factor",
+   "fitting loss",
+   "k factor"
+  ],
+  "see": "cad-takeoff-pressure",
+  "program": "takeoff"
+ },
+ {
+  "term": "Velocity pressure",
+  "def": "The pressure the moving air has from its speed, in inches of water. Fittings lose a share of it.",
+  "aka": [
+   "vp",
+   "dynamic pressure"
+  ],
+  "see": "cad-takeoff-pressure",
+  "program": "takeoff"
+ },
+ {
+  "term": "Make-up air",
+  "def": "Outside air brought into a space to replace the air a fan exhausts, such as a kitchen hood. It is heated in winter.",
+  "aka": [
+   "makeup air",
+   "mua",
+   "mau",
+   "replacement air"
+  ],
+  "see": "cad-takeoff-makeup",
+  "program": "takeoff"
+ },
+ {
+  "term": "Rated wall",
+  "def": "A wall with a fire rating, or a smoke barrier. A duct that goes through it needs a fire damper, a smoke damper or a combination damper in the duct at the wall.",
+  "aka": [
+   "fire rated wall",
+   "fire wall",
+   "smoke barrier",
+   "fire barrier",
+   "fire partition"
+  ],
+  "see": "cad-takeoff-ratedwalls",
+  "program": "takeoff"
+ },
+ {
+  "term": "Level",
+  "def": "A floor of a building in an architect's model, with its height above the project's zero. BUILDING shows one level at a time in a plan, and the browser's Levels folder lists them.",
+  "aka": [
+   "storey",
+   "story",
+   "floor level"
+  ],
+  "see": "cad-guide-building-plan",
+  "program": "jdcad"
+ },
+ {
+  "term": "Real element",
+  "def": "A wall, door, window, floor, ceiling, roof, column, beam or room that BUILDING read with its own data, so clicking it shows its type, sizes and level.",
+  "aka": [
+   "real elements",
+   "built element"
+  ],
+  "see": "cad-guide-building-open",
+  "program": "jdcad"
+ },
+ {
+  "term": "Shape",
+  "def": "Something in an architect's model that could not be built as a real element, such as a curtain wall, a railing, a stair or furniture. BUILDING draws it as it is in the file, and PROPERTIES says why it is a shape.",
+  "aka": [
+   "shapes",
+   "drawn as a shape"
+  ],
+  "see": "cad-guide-building-open",
+  "program": "jdcad"
+ },
+ {
+  "term": "Cut height",
+  "def": "How far above a level's floor a plan is cut. Walls, doors and windows show as they stand at that height. It starts at 4'-0\".",
+  "aka": [
+   "cut plane",
+   "plan cut"
+  ],
+  "see": "cad-guide-building-plan",
+  "program": "jdcad"
+ },
+ {
+  "term": "Room ceiling",
+  "def": "A room's ceiling height in PROPERTIES. It comes from the ceiling over the room, or else the room's finish ceiling height, its height quantity or its own height, and last the height up to the next level.",
+  "aka": [
+   "ceiling height",
+   "room height"
+  ],
+  "see": "cad-guide-building-plan",
+  "program": "jdcad"
+ },
+ {
+  "term": "Location line",
+  "def": "Which part of a wall sits on the line you draw it along: Center, Face Out or Face In. Face Out and Face In follow the way you draw: walls drawn clockwise have Face Out outside. It is in the WALL window and in a wall's PROPERTIES.",
+  "aka": [
+   "wall location",
+   "justification",
+   "face out",
+   "face in",
+   "center line"
+  ],
+  "see": "cad-guide-building-draw",
+  "program": "jdcad"
+ },
+ {
+  "term": "Top constraint",
+  "def": "Where a wall's top stops: Unconnected (a height of its own) or Up to a level, so the wall follows that level when its floor moves. It is the Height choice in the WALL window and the Top constraint row in a wall's PROPERTIES.",
+  "aka": [
+   "wall top",
+   "top level",
+   "height constraint",
+   "up to level",
+   "unconnected"
+  ],
+  "see": "cad-guide-building-draw",
+  "program": "jdcad"
+ },
+ {
+  "term": "Host wall",
+  "def": "The wall a door or window is in. The door or window moves, copies and is deleted with its wall. PROPERTIES shows it in the Host wall row.",
+  "aka": [
+   "host",
+   "hosted",
+   "wall it is in",
+   "door host"
+  ],
+  "see": "cad-guide-building-draw",
+  "program": "jdcad"
+ },
+ {
+  "term": "Type",
+  "def": "In BUILDING, what every wall, door, window, floor or ceiling of one kind shares: its name, size and fire rating. A new building comes with starter types, and Types… adds your own. Edit Type… changes every element of a type at once.",
+  "aka": [
+   "element type",
+   "wall type",
+   "door type",
+   "family type",
+   "starter types"
+  ],
+  "see": "cad-guide-building-edit",
+  "program": "jdcad"
+ },
+ {
+  "term": "Mark",
+  "def": "The short tag on a door or window, such as D-101 or W-101. The tools start on the next free one, and the plan shows it.",
+  "aka": [
+   "door mark",
+   "window mark",
+   "door number",
+   "tag"
+  ],
+  "see": "cad-guide-building-draw",
+  "program": "jdcad"
+ },
+ {
+  "term": "Grip",
+  "def": "A small handle on a picked wall, floor or ceiling that you drag to change it: a wall's two ends and its middle, a floor's or ceiling's corners.",
+  "aka": [
+   "handle",
+   "pull a wall end",
+   "drag handle"
+  ],
+  "see": "cad-guide-building-edit",
+  "program": "jdcad"
+ },
+ {
+  "term": "Chain",
+  "def": "A run of walls drawn one after another, each corner starting the next wall. Enter ends it, and clicking the first point closes it. The Chain box in the WALL window turns it off.",
+  "aka": [
+   "wall chain",
+   "run of walls",
+   "continuous walls"
+  ],
+  "see": "cad-guide-building-draw",
+  "program": "jdcad"
+ },
+ {
+  "term": "Sheet line snap",
+  "def": "While a sheet shows under a level's plan, the pointer snaps to the middle of a wall drawn on the page, to its end or corner, or else to a line of the page. The hint says \"on the sheet's line\" and Alt turns it off.",
+  "aka": [
+   "snap to the sheet",
+   "sheet snap",
+   "trace snap",
+   "underlay snap"
+  ],
+  "see": "cad-guide-building-sheet",
+  "program": "jdcad"
+ },
+ {
+  "term": "Sheet under a plan",
+  "def": "A page of the architect's drawings (a PDF) that lies under one level's plan in BUILDING, so you can draw the walls over it. Open Sheet… puts it there and Line Up the Sheet makes it fit.",
+  "aka": [
+   "underlay",
+   "architect's pdf",
+   "trace sheet",
+   "background sheet",
+   "pdf under plan"
+  ],
+  "see": "cad-guide-building-sheet",
+  "program": "jdcad"
+ },
+ {
+  "term": "Anchor point",
+  "def": "A point on a path that you can pick and move. The path runs from one anchor point to the next. A corner point has a sharp turn. A smooth point has handles and the path curves through it.",
+  "aka": [
+   "anchor",
+   "point",
+   "node",
+   "vertex"
+  ],
+  "see": "vec-guide-pen",
+  "program": "jdvector"
+ },
+ {
+  "term": "Handle",
+  "def": "The short line that comes out of a smooth anchor point. Its length and direction shape the curve on that side of the point. Drag from a point with the Pen to pull handles out.",
+  "aka": [
+   "control handle",
+   "bezier handle",
+   "curve handle"
+  ],
+  "see": "vec-guide-pen",
+  "program": "jdvector"
+ },
+ {
+  "term": "True arc",
+  "def": "A round piece of an outline stored as a real arc with a center, radius and sweep, not as many short lines. AlmostVector keeps arcs true from the drawing to the DXF, so a hole is one CIRCLE and a rounded corner one ARC.",
+  "aka": [
+   "arc",
+   "real arc",
+   "circle",
+   "cnc arc"
+  ],
+  "see": "vec-guide-dxf",
+  "program": "jdvector"
+ },
+ {
+  "term": "Bulge",
+  "def": "A number on a polyline segment that says how much it bows out into an arc. Zero is a straight line. The two polyline types of the DXF export use it to keep arcs inside an outline.",
+  "aka": [
+   "polyline bulge",
+   "arc bulge"
+  ],
+  "see": "vec-guide-dxf",
+  "program": "jdvector"
+ },
+ {
+  "term": "Pathfinder",
+  "def": "The panel and Object submenu with ten ways to combine or cut selected shapes: Unite, Minus Front, Intersect, Exclude, Divide, Trim, Merge, Crop, Outline and Minus Back.",
+  "aka": [
+   "boolean",
+   "combine shapes",
+   "subtract",
+   "unite"
+  ],
+  "see": "vec-guide-pathfinder",
+  "program": "jdvector"
+ },
+ {
+  "term": "Shape Builder",
+  "def": "A tool that cuts overlapping shapes into regions. Drag across regions to merge them, click one to split it out, and Alt+click to delete.",
+  "aka": [
+   "shape builder tool",
+   "merge regions"
+  ],
+  "see": "vec-guide-shape-builder",
+  "program": "jdvector"
+ },
+ {
+  "term": "Offset Path",
+  "def": "A command that makes a new outline a set distance outside (positive) or inside (negative) the selected path, with Round, Miter or Bevel corners.",
+  "aka": [
+   "offset",
+   "inset",
+   "outset",
+   "grow",
+   "shrink"
+  ],
+  "see": "vec-guide-offset-path",
+  "program": "jdvector"
+ },
+ {
+  "term": "Outline Stroke",
+  "def": "A command that turns a line with a weight into a filled shape with the same outline.",
+  "aka": [
+   "stroke to shape",
+   "expand stroke"
+  ],
+  "see": "vec-guide-outline-stroke",
+  "program": "jdvector"
+ },
+ {
+  "term": "Artboard",
+  "def": "The sheet you draw on. Its bottom-left corner is the 0, 0 of the DXF you export. Set its name and size in File > Document Setup.",
+  "aka": [
+   "sheet",
+   "page",
+   "drawing area"
+  ],
+  "see": "vec-guide-files",
+  "program": "jdvector"
+ },
+ {
+  "term": "Compound path",
+  "def": "Several outlines made into one object so the inner ones become holes. Make one with Object > Compound Path > Make.",
+  "aka": [
+   "compound",
+   "path with holes"
+  ],
+  "see": "vec-guide-group",
+  "program": "jdvector"
+ },
+ {
+  "term": "Isolation",
+  "def": "Working inside one group alone. The rest of the drawing fades and cannot be picked until you leave with Esc or Exit Isolation.",
+  "aka": [
+   "isolate group",
+   "isolation mode"
+  ],
+  "see": "vec-guide-group",
+  "program": "jdvector"
+ },
+ {
+  "term": "Guide",
+  "def": "A line you pull off a ruler to line things up. Guides are saved in the .jdv file but never exported.",
+  "aka": [
+   "guides",
+   "ruler guide"
+  ],
+  "see": "vec-guide-guides",
+  "program": "jdvector"
+ },
+ {
+  "term": "Ruler origin",
+  "def": "The 0, 0 point the rulers and the X and Y fields count from. You can drag it somewhere else. Exports still count from the artboard corner.",
+  "aka": [
+   "zero point",
+   "origin",
+   "0,0"
+  ],
+  "see": "vec-guide-guides",
+  "program": "jdvector"
+ },
+ {
+  "term": "AlmostVector",
+  "def": "The suite's drawing program for flat parts. It keeps arcs true to the DXF. Formerly JD Vector.",
+  "aka": [
+   "jd vector",
+   "vector"
+  ],
+  "see": "vec-getting-started",
+  "program": "jdvector"
+ }
+]

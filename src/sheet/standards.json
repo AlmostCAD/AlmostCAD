@@ -1,0 +1,48 @@
+{
+  "_comment": "JDCAD sheet metal standards — NEUTRAL ship defaults. Gauge thicknesses are the published tables (Manufacturers' Standard Gage for galvanized/carbon steel, stainless and aluminum sheet gauges). K-factor 0.44 and the relief/miter/hem values are industry starting points, NOT shop-measured: verify with a test bend before production. Bend relief depth T + R (past where the bend starts) is the published minimum (src/fab/rules.json bendRelief). Shop-specific numbers belong in your shop standards file (Sheet Metal Rules ▸ Save to library), never in this file.",
+  "verify": true,
+  "defaultRule": "galv-20",
+  "templates": {
+    "kFactor": 0.44,
+    "bendRadius": "thickness",
+    "reliefShape": "round",
+    "reliefWidth": "max(thickness, 0.06 in)",
+    "reliefDepth": "thickness + bendRadius",
+    "cornerShape": "round",
+    "cornerSize": "4 * thickness",
+    "miterGap": "thickness",
+    "hemGap": "0.010 in",
+    "hemDeduction": ""
+  },
+  "materials": [
+    { "id": "galv", "name": "Galvanized steel", "gauges": [
+      ["30", 0.0157], ["28", 0.0187], ["26", 0.0217], ["24", 0.0276], ["22", 0.0336], ["20", 0.0396],
+      ["18", 0.0478], ["16", 0.0598], ["14", 0.0747], ["12", 0.1046], ["10", 0.1345]
+    ] },
+    { "id": "ss", "name": "Stainless steel", "kFactor": 0.45, "bendRadius": "max(thickness, 0.03 in)", "gauges": [
+      ["28", 0.0156], ["26", 0.0187], ["24", 0.0250], ["22", 0.0312], ["20", 0.0375], ["18", 0.0500],
+      ["16", 0.0625], ["14", 0.0781], ["12", 0.1094], ["10", 0.1406]
+    ] },
+    { "id": "al", "name": "Aluminum", "kFactor": 0.40, "gauges": [
+      ["24", 0.0201], ["22", 0.0253], ["20", 0.0320], ["18", 0.0403], ["16", 0.0508], ["14", 0.0641]
+    ], "plates": [0.040, 0.050, 0.063, 0.080, 0.090, 0.125, 0.1875, 0.250] },
+    { "id": "cs", "name": "Carbon steel plate", "kFactor": 0.45, "bendRadius": "1.5 * thickness", "plates": [0.1875, 0.25, 0.3125, 0.375] }
+  ],
+  "dxf": {
+    "version": "R12",
+    "layers": {
+      "outer": { "name": "OUTER_PROFILES", "color": 7 },
+      "inner": { "name": "INTERIOR_PROFILES", "color": 1 },
+      "bendUp": { "name": "BEND_UP", "color": 3, "linetype": "DASHED" },
+      "bendDown": { "name": "BEND_DOWN", "color": 5, "linetype": "DASHED" },
+      "extents": { "name": "BEND_EXTENTS", "color": 8 },
+      "etch": { "name": "ETCH", "color": 6 },
+      "text": { "name": "TEXT", "color": 2 }
+    },
+    "includeBends": true,
+    "includeNotes": false,
+    "_etch": "verify: the part mark's text height and the bend scribe tick length are neutral starting values",
+    "etch": { "partMark": false, "bendMarks": false, "markHeight": 0.25, "bendMarkLength": 0.25 },
+    "overkillTol": 0.0005
+  }
+}

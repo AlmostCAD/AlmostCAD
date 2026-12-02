@@ -1,0 +1,18 @@
+SECTION 23 31 13 - METAL DUCTS
+PART 1 - GENERAL
+1.3 PERFORMANCE REQUIREMENTS
+  A. Static-Pressure Classes: unless the drawings say otherwise, build ducts for these classes:
+    1. Supply Ducts (upstream of air terminal units): 2-inch wg.
+    2. Supply Ducts (downstream of air terminal units): 1-inch wg.
+    3. Supply Ducts (in mechanical equipment rooms): 3-inch wg.
+    4. Return Ducts (negative pressure): 1-inch wg.
+    5. Exhaust Ducts (negative pressure): 1-inch wg.
+    6. Transfer Ducts: 1/2-inch wg.
+PART 3 - EXECUTION
+3.4 SEAM AND JOINT SEALING
+  A. Seal ducts for the pressure class they are built for: Seal Class A for all duct over 2-inch wg and Seal Class B for the rest.
+3.8 FIELD QUALITY CONTROL
+  A. Leakage test the supply duct upstream of the air terminal units.
+  B. Allowable leakage: Leakage Class 3 for round and flat-oval ducts and Leakage Class 6 for rectangular ducts.
+  C. Test pressure: test at 3-inch wg.
+END OF SECTION 23 31 13

@@ -1,0 +1,68 @@
+SECTION 23 31 13 - METAL DUCTS
+PART 1 - GENERAL
+1.1 SUMMARY
+  A. This section covers the sheet metal ductwork of the heating, ventilating and air conditioning systems.
+1.2 SUBMITTALS
+  A. Shop drawings: plans at one quarter inch scale showing duct sizes, elevations, fittings and the construction and leakage classes of each system.
+PART 2 - PRODUCTS
+2.1 SHEET METAL
+  A. Galvanized sheet steel with a G90 coating. No duct shall be made lighter than 26 gauge.
+2.2 SEALANT
+  A. Joint and seam sealant: water based, listed for indoor and outdoor use.
+PART 3 - EXECUTION
+3.1 INSTALLATION
+  A. Build and hang all duct to the SMACNA duct construction standards for the pressure class each system is scheduled for below.
+  B. Seal every joint before the duct is insulated.
+3.2 FIELD QUALITY CONTROL
+  A. Leakage tests:
+    1. Test to the SMACNA air duct leakage test manual and hand in a report of every test.
+    2. Systems to be tested:
+      a. Duct with a pressure class above 3-inch wg: test no less than 50 percent of the duct area of each pressure class.
+      b. Supply duct with a pressure class of 2-inch wg or more: test no less than 25 percent of the duct area of each pressure class.
+      c. Return duct with a pressure class of 2-inch wg or more: test no less than 25 percent of the duct area of each pressure class.
+    3. Test each section at its pressure class.
+    4. Test before the duct is insulated or concealed.
+3.3 DUCT SCHEDULE
+  A. Make all duct of galvanized sheet steel unless noted otherwise.
+  B. Supply Ducts:
+    1. Ducts Downstream of Terminal Units:
+      a. Pressure Class: Positive 1-inch wg (250 Pa).
+      b. Minimum SMACNA Seal Class: A.
+      c. SMACNA Leakage Class for Rectangular: 12.
+      d. SMACNA Leakage Class for Round and Flat Oval: 6.
+    2. Ducts Connected to Variable-Air-Volume Air-Handling Units:
+      a. Pressure Class: Positive 3-inch wg (750 Pa).
+      b. Minimum SMACNA Seal Class: A.
+      c. SMACNA Leakage Class for Rectangular: 6.
+      d. SMACNA Leakage Class for Round and Flat Oval: 3.
+  C. Return Ducts:
+    1. Ducts Connected to Air-Handling Units:
+      a. Pressure Class: Positive or negative 2-inch wg (500 Pa).
+      b. Minimum SMACNA Seal Class: A.
+      c. SMACNA Leakage Class for Rectangular: 12.
+      d. SMACNA Leakage Class for Round and Flat Oval: 6.
+  D. Exhaust Ducts:
+    1. Ducts Connected to General Exhaust Fans:
+      a. Pressure Class: Negative 1-inch wg (250 Pa).
+      b. Minimum SMACNA Seal Class: B.
+      c. SMACNA Leakage Class for Rectangular: 24.
+      d. SMACNA Leakage Class for Round and Flat Oval: 12.
+    2. Ducts Connected to Kitchen Hoods: welded black steel, 16 gauge minimum, built to NFPA 96.
+  E. Outdoor-Air Ducts:
+    1. Ducts Connected to Air-Handling Units:
+      a. Pressure Class: Positive or negative 2-inch wg (500 Pa).
+      b. Minimum SMACNA Seal Class: A.
+      c. SMACNA Leakage Class for Rectangular: 12.
+      d. SMACNA Leakage Class for Round and Flat Oval: 6.
+END OF SECTION 23 31 13
+SECTION 23 33 00 - AIR DUCT ACCESSORIES
+PART 3 - EXECUTION
+3.1 INSTALLATION
+  A. Provide manual volume dampers in supply, return and exhaust duct wherever a branch leaves a larger duct.
+  B. Fire dampers: install where duct passes through a rated wall, as the drawings and the damper's listing show.
+END OF SECTION 23 33 00
+SECTION 23 33 46 - FLEXIBLE DUCTS
+PART 3 - EXECUTION
+3.1 INSTALLATION
+  A. Connect diffusers to their runouts with flexible duct no longer than 5 feet, pulled out straight.
+END OF SECTION 23 33 46

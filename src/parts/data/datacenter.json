@@ -1,0 +1,341 @@
+{
+ "about": "Data center parts (0.97.0): 19-inch rack cabinets and raised access floor panels at the sizes their makers print, each row with its sources. Numbers are the makers' datasheet values (inches; the rack datasheets' millimetres beside them); \"verify\" marks a row whose sources disagree on some value. Not here yet (not published in what was read): pedestal heads, ladder rack rungs, wire basket tray wire.",
+ "sources": [
+  {
+   "id": "v1",
+   "title": "Digital Loggers rack specs (EIA-310 summary; not a rack maker's drawing)",
+   "url": "https://digital-loggers.com/rackspecs.html"
+  },
+  {
+   "id": "v2",
+   "title": "APC AR3100 product document (Schneider datasheet, hosted by Mouser)",
+   "url": "https://www.mouser.com/datasheet/2/357/2/AR3100_document-3207790.pdf"
+  },
+  {
+   "id": "v3",
+   "title": "APC AR3300 product document (Schneider datasheet, hosted by Mouser)",
+   "url": "https://www.mouser.com/datasheet/2/357/1/AR3300_document-3061454.pdf"
+  },
+  {
+   "id": "v4",
+   "title": "APC AR3350 product document (Schneider datasheet, hosted by Mouser)",
+   "url": "https://www.mouser.com/datasheet/2/357/2/AR3350_document-3210591.pdf"
+  },
+  {
+   "id": "v5",
+   "title": "APC AR3357 product document (Schneider datasheet, hosted by Mouser)",
+   "url": "https://www.mouser.com/datasheet/3/187/10/AR3357_document.pdf"
+  },
+  {
+   "id": "v6",
+   "title": "Vertiv VR3100 product page (EMEA)",
+   "url": "https://www.vertiv.com/en-emea/products-catalog/facilities-enclosures-and-racks/racks-and-containment/vr3100/"
+  },
+  {
+   "id": "v7",
+   "title": "Tripp Lite SR42UBWD product PDF (assets.tripplite.com)",
+   "url": "https://assets.tripplite.com/product-pdfs/en/sr42ubwd.pdf"
+  },
+  {
+   "id": "v8",
+   "title": "Eaton SR42UBWD SKU page",
+   "url": "https://www.eaton.com/us/en-us/skuPage.SR42UBWD.html"
+  },
+  {
+   "id": "v9",
+   "title": "Tripp Lite SR42UBWD datasheet copy on Mouser (older values)",
+   "url": "https://www.mouser.com/datasheet/2/411/SR42UBWD-585659.pdf"
+  },
+  {
+   "id": "v10",
+   "title": "Tate ConCore 1000 HPL data sheet 24in",
+   "url": "https://www.tateglobal.com/media/qk4fjzjz/tate-concore-1000-panel-hpl-data-sheet-24in-en-us.pdf"
+  },
+  {
+   "id": "v11",
+   "title": "Tate ConCore 1250 datasheet 24in",
+   "url": "https://www.tateglobal.com/media/yuopkfw0/tate-concore-1250-datasheet-24in-en-us.pdf"
+  },
+  {
+   "id": "v12",
+   "title": "Tate ConCore 1500 HPL panel data sheet 24in",
+   "url": "https://www.tateglobal.com/media/hlbhkbur/tate-concore-1500-panel-hpl-data-sheet-24in-en-us.pdf"
+  },
+  {
+   "id": "v13",
+   "title": "Tate ConCore 1500 datasheet 24in (bare panel)",
+   "url": "https://www.tateglobal.com/media/ks0bofdd/tate-concore-1500-datasheet-24in-en-us.pdf"
+  },
+  {
+   "id": "v14",
+   "title": "Tate All Steel 1250 PosiLock specification 24in",
+   "url": "https://www.tateglobal.com/media/jbbnfc53/tate-all-steel-1250-posilock-specification-24in-en-us.pdf"
+  },
+  {
+   "id": "v15",
+   "title": "Tate flooring product brochure (US)",
+   "url": "https://www.tateglobal.com/media/e3npfdoy/tate-flooring-product-brochure-rs-en-us.pdf"
+  },
+  {
+   "id": "v16",
+   "title": "Tate airflow options brochure (hosted by Access Floor Systems)",
+   "url": "https://www.accessfloorsystems.com/media/productfileupload/1600368648tate-air-flow-afs-var-brochure.pdf"
+  },
+  {
+   "id": "v17",
+   "title": "Tate DirectPerf 25% data sheet (hosted by Access Floor Systems)",
+   "url": "https://www.accessfloorsystems.com/media/aw_pd/files/d/i/direct-perf-25-dperf25.pdf"
+  },
+  {
+   "id": "v19",
+   "title": "Tate GrateAire product page",
+   "url": "https://www.tateglobal.com/amer/products/airflow-panels-controls/grateaire/"
+  },
+  {
+   "id": "v20",
+   "title": "Tate DirectAire product page",
+   "url": "https://www.tateglobal.com/amer/products/airflow-panels-controls/directaire/"
+  }
+ ],
+ "eia310": {
+  "u": 1.75,
+  "hole_pattern": [
+   0.5,
+   0.625,
+   0.625
+  ],
+  "opening_min": 17.72,
+  "hole_centers": 18.312,
+  "panel_width": 19.0,
+  "src": [
+   "v1"
+  ]
+ },
+ "rack_cabinet": {
+  "standard": "19-inch rack cabinets (makers' datasheets; rails EIA-310)",
+  "sizes": [
+   {
+    "size": "AR3100 42U",
+    "maker": "APC",
+    "series": "NetShelter SX",
+    "model": "AR3100",
+    "u": 42,
+    "H": 78.39,
+    "W": 23.62,
+    "D": 42.13,
+    "H_mm": 1991,
+    "W_mm": 600,
+    "D_mm": 1070,
+    "static_lb": 3750,
+    "dynamic_lb": 2250,
+    "weight_lb": 275.78,
+    "src": [
+     "v2"
+    ]
+   },
+   {
+    "size": "AR3300 42U",
+    "maker": "APC",
+    "series": "NetShelter SX",
+    "model": "AR3300",
+    "u": 42,
+    "H": 78.39,
+    "W": 23.62,
+    "D": 47.24,
+    "H_mm": 1991,
+    "W_mm": 600,
+    "D_mm": 1200,
+    "static_lb": 3750,
+    "dynamic_lb": 2250,
+    "weight_lb": 295.62,
+    "src": [
+     "v3"
+    ]
+   },
+   {
+    "size": "AR3350 42U",
+    "maker": "APC",
+    "series": "NetShelter SX",
+    "model": "AR3350",
+    "u": 42,
+    "H": 78.39,
+    "W": 29.53,
+    "D": 47.24,
+    "H_mm": 1991,
+    "W_mm": 750,
+    "D_mm": 1200,
+    "static_lb": 3750,
+    "dynamic_lb": 2250,
+    "weight_lb": 355.74,
+    "src": [
+     "v4"
+    ]
+   },
+   {
+    "size": "AR3357 48U",
+    "maker": "APC",
+    "series": "NetShelter SX",
+    "model": "AR3357",
+    "u": 48,
+    "H": 88.9,
+    "W": 29.53,
+    "D": 47.24,
+    "H_mm": 2258,
+    "W_mm": 750,
+    "D_mm": 1200,
+    "static_lb": 3750,
+    "dynamic_lb": 2250,
+    "weight_lb": 408.85,
+    "src": [
+     "v5"
+    ]
+   },
+   {
+    "size": "VR3100 42U",
+    "maker": "Vertiv",
+    "series": "VR Rack",
+    "model": "VR3100",
+    "u": 42,
+    "H": 78.6,
+    "W": 23.6,
+    "D": 43.3,
+    "H_mm": 2000,
+    "W_mm": 600,
+    "D_mm": 1100,
+    "static_lb": 3000,
+    "dynamic_lb": 2250,
+    "weight_lb": 279,
+    "src": [
+     "v6"
+    ],
+    "door_open_pct": 77,
+    "verify": true
+   },
+   {
+    "size": "SR42UBWD 42U",
+    "maker": "Tripp Lite",
+    "series": "SmartRack",
+    "model": "SR42UBWD",
+    "u": 42,
+    "H": 78.5,
+    "W": 29.63,
+    "D": 43.0,
+    "H_mm": 1994,
+    "W_mm": 750,
+    "D_mm": 1092,
+    "static_lb": 3500,
+    "dynamic_lb": 2250,
+    "weight_lb": 315,
+    "src": [
+     "v7",
+     "v8",
+     "v9"
+    ],
+    "door_open_pct": 65,
+    "verify": true
+   }
+  ]
+ },
+ "floor_panel": {
+  "standard": "Raised access floor panels (Tate datasheets)",
+  "sizes": [
+   {
+    "size": "ConCore 1000",
+    "maker": "Tate",
+    "S": 24,
+    "t": 1.375,
+    "corner_h": 1.625,
+    "design_lb": 1000,
+    "ultimate_lb": 2000,
+    "open_pct": 0,
+    "src": [
+     "v10",
+     "v15"
+    ]
+   },
+   {
+    "size": "ConCore 1250",
+    "maker": "Tate",
+    "S": 24,
+    "t": 1.375,
+    "corner_h": 1.625,
+    "design_lb": 1250,
+    "ultimate_lb": 2500,
+    "open_pct": 0,
+    "src": [
+     "v11",
+     "v15",
+     "v14"
+    ]
+   },
+   {
+    "size": "ConCore 1500",
+    "maker": "Tate",
+    "S": 24,
+    "t": 1.375,
+    "corner_h": 1.625,
+    "design_lb": 1500,
+    "ultimate_lb": 3000,
+    "open_pct": 0,
+    "src": [
+     "v12",
+     "v13",
+     "v15"
+    ],
+    "verify": true
+   },
+   {
+    "size": "DirectPerf 25%",
+    "maker": "Tate",
+    "S": 24,
+    "t": 1.375,
+    "design_lb": 1250,
+    "ultimate_lb": 2500,
+    "open_pct": 25,
+    "src": [
+     "v16",
+     "v17"
+    ],
+    "weight_psf": 6.85
+   },
+   {
+    "size": "GrateAire 56%",
+    "maker": "Tate",
+    "S": 24,
+    "t": 1.6875,
+    "design_lb": 1000,
+    "open_pct": 56,
+    "src": [
+     "v16",
+     "v15",
+     "v19"
+    ]
+   },
+   {
+    "size": "DirectAire 68%",
+    "maker": "Tate",
+    "S": 23.985,
+    "t": 2.0,
+    "design_lb": 2500,
+    "open_pct": 68,
+    "src": [
+     "v16",
+     "v15",
+     "v20"
+    ],
+    "S_range": [
+     23.975,
+     23.995
+    ]
+   }
+  ]
+ },
+ "notes": [
+  "APC NetShelter SX AR3100, AR3300, AR3350, AR3357: 3750 lb static / 2250 lb dynamic and the net weights on the Schneider datasheets (a reseller page printed 3000 lb and other weights).",
+  "Vertiv VR3100: the table prints 2250 lb dynamic, the text 2,500 lb.",
+  "Tripp Lite SR42UBWD: 29.63 in wide and 3500 lb static (maker PDF, Eaton page); an older copy prints 29.53 in and 3000 lb.",
+  "Tate ConCore 1500: the bare-panel sheet appears to swap 1-5/8 and 1-3/8 against the HPL sheet.",
+  "Tate DirectAire is 23.975 to 23.995 in square; the other panels are printed as 24 in.",
+  "Tate GrateAire and DirectAire numbers are from Tate's brochure: their datasheets had no readable text."
+ ]
+}

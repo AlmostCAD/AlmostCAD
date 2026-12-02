@@ -1,0 +1,117 @@
+{
+  "_comment": "JDcad SHOP workspace: the GENERIC machines' build sizes (inches, US tons) - a typical shop of each kind, so the shop floor has something to show before the shop's own machines are entered. NOT the shop's machines: Preferences > Shop Machines (prefs.fab) holds those and overrides these per machine. Display and simulation sizes only; no cut, bend or forming number lives here (forming.json, fab/rules.json).",
+  "verify": true,
+  "machines": {
+    "plasma": {
+      "bedX": 120,
+      "bedY": 60,
+      "tableZ": 30,
+      "cutHeight": 0.0625
+    },
+    "laser": {
+      "bedX": 240,
+      "bedY": 60,
+      "tableZ": 34,
+      "coilDia": 48,
+      "coilWidth": 60
+    },
+    "shear": {
+      "length": 120,
+      "bedZ": 34
+    },
+    "brake": {
+      "length": 144,
+      "tons": 120,
+      "dieV": 0.5,
+      "dieTop": 38,
+      "open": 6
+    },
+    "tdc": {
+      "length": 168,
+      "stations": 14,
+      "passZ": 36,
+      "passY": -6
+    },
+    "pittsburgh": {
+      "length": 110,
+      "stations": 11,
+      "passZ": 36,
+      "passY": -6
+    },
+    "edger": {
+      "length": 66,
+      "stations": 6,
+      "passZ": 36,
+      "passY": -6
+    },
+    "beader": {
+      "length": 60,
+      "stations": 2,
+      "passZ": 36,
+      "passY": 0,
+      "throat": 24
+    },
+    "rolls": {
+      "rollLength": 48,
+      "topDia": 3,
+      "bottomDia": 3,
+      "backDia": 2.5,
+      "pinchZ": 36
+    },
+    "weldTable": {
+      "topX": 72,
+      "topY": 40,
+      "topZ": 35
+    },
+    "spotWelder": {
+      "throat": 18,
+      "tipZ": 38
+    },
+    "pinSpotter": {
+      "tableX": 60,
+      "tableY": 48,
+      "tableZ": 34
+    }
+  },
+  "layout": {
+    "_comment": "How the generic shop floor is arranged before the shop moves its machines: rows of cutting, forming and joining machines with aisles between them (inches); maxFloor = the farthest a machine may stand from the floor's front-left corner (a typing slip, not a shop). Display only.",
+    "rows": [
+      [
+        "laser",
+        "plasma",
+        "shear"
+      ],
+      [
+        "tdc",
+        "pittsburgh",
+        "edger",
+        "beader",
+        "rolls",
+        "brake"
+      ],
+      [
+        "pinSpotter",
+        "spotWelder",
+        "weldTable"
+      ]
+    ],
+    "aisle": 48,
+    "rowGap": 96,
+    "margin": 72,
+    "grid": 48,
+    "maxFloor": 3600
+  },
+  "speeds": {
+    "_comment": "Generic speeds the simulations play at until the shop enters its own in Preferences > Shop Machines (in/min; pierce in seconds). Display only, never a cut number.",
+    "rapid": 1200,
+    "pierce": 0.5,
+    "rollFeed": 600,
+    "rollsFeed": 300,
+    "weld": 15
+  },
+  "post": {
+    "_comment": "How JDcad writes a demonstration cutting program from the design's flat parts for the Toolpath Check (inches, in/min): the gap between nested parts and the feed it writes. Display only - the shop's real programs come from AlmostCAM or your CNC software.",
+    "gap": 0.5,
+    "cutFeed": 150
+  }
+}

@@ -1,0 +1,655 @@
+{
+ "format": "jdcad",
+ "version": 1,
+ "id": "doc_lanif001tu",
+ "name": "Timeline solids 0.102",
+ "created": "2026-11-09T18:23:29.415Z",
+ "modified": "2026-11-09T18:23:29.415Z",
+ "settings": {
+  "units": "in",
+  "displayFormat": "fractional",
+  "denom": 64,
+  "decimals": 3,
+  "angleDecimals": 1
+ },
+ "params": {
+  "d1": {
+   "expr": "1 in",
+   "kind": "length",
+   "owner": "extrude_tl0002",
+   "comment": "Extrude distance",
+   "user": false
+  },
+  "d2": {
+   "expr": "1/2 in",
+   "kind": "length",
+   "owner": "hole_tl0004",
+   "comment": "Hole diameter",
+   "user": false
+  },
+  "d3": {
+   "expr": "1/16 in",
+   "kind": "length",
+   "owner": "fillet_tl0005",
+   "comment": "Fillet radius",
+   "user": false
+  },
+  "d4": {
+   "expr": "1/8 in",
+   "kind": "length",
+   "owner": "chamfer_tl0006",
+   "comment": "Chamfer distance",
+   "user": false
+  },
+  "d5": {
+   "expr": "1 in",
+   "kind": "length",
+   "owner": "extrude_tl0008",
+   "comment": "Extrude distance",
+   "user": false
+  },
+  "d6": {
+   "expr": "1/4 in",
+   "kind": "length",
+   "owner": "presspull_tl0009",
+   "comment": "Press pull",
+   "user": false
+  },
+  "d7": {
+   "expr": "2 in",
+   "kind": "length",
+   "owner": "extrude_tl0011",
+   "comment": "Extrude distance",
+   "user": false
+  },
+  "d8": {
+   "expr": "1/8 in",
+   "kind": "length",
+   "owner": "shell_tl0012",
+   "comment": "Shell thickness",
+   "user": false
+  },
+  "d9": {
+   "expr": "3",
+   "kind": "count",
+   "owner": "pattern_tl0013",
+   "comment": "Quantity",
+   "user": false
+  },
+  "d10": {
+   "expr": "1 1/2 in",
+   "kind": "length",
+   "owner": "pattern_tl0013",
+   "comment": "Distance",
+   "user": false
+  }
+ },
+ "paramSeq": 10,
+ "features": [
+  {
+   "id": "sketch_tl0001",
+   "type": "sketch",
+   "name": "Sketch1",
+   "plane": {
+    "kind": "origin",
+    "name": "XY"
+   },
+   "sk": {
+    "ents": {
+     "_o": {
+      "t": "point",
+      "x": 0,
+      "y": 0,
+      "fixed": true,
+      "origin": true
+     },
+     "p1": {
+      "t": "point",
+      "x": 0,
+      "y": 0
+     },
+     "p2": {
+      "t": "point",
+      "x": 8,
+      "y": 0
+     },
+     "p3": {
+      "t": "point",
+      "x": 8,
+      "y": 4
+     },
+     "p4": {
+      "t": "point",
+      "x": 0,
+      "y": 4
+     },
+     "l5": {
+      "t": "line",
+      "p1": "p1",
+      "p2": "p2",
+      "cons": false
+     },
+     "l6": {
+      "t": "line",
+      "p1": "p2",
+      "p2": "p3",
+      "cons": false
+     },
+     "l7": {
+      "t": "line",
+      "p1": "p3",
+      "p2": "p4",
+      "cons": false
+     },
+     "l8": {
+      "t": "line",
+      "p1": "p4",
+      "p2": "p1",
+      "cons": false
+     }
+    },
+    "cons": [],
+    "dims": [],
+    "proj": [],
+    "seq": 8
+   }
+  },
+  {
+   "id": "extrude_tl0002",
+   "type": "extrude",
+   "name": "Extrude1",
+   "profiles": [
+    {
+     "sketch": "sketch_tl0001",
+     "key": "l5+,l6+,l7+,l8+",
+     "sample": [
+      4,
+      2
+     ]
+    }
+   ],
+   "mode": "one",
+   "ext1": "distance",
+   "op": "new",
+   "d1Param": "d1"
+  },
+  {
+   "id": "sketch_tl0003",
+   "type": "sketch",
+   "name": "Sketch2",
+   "plane": {
+    "kind": "face",
+    "ref": {
+     "kind": "face",
+     "body": "extrude_tl0002",
+     "sig": {
+      "t": "PLANE",
+      "c": [
+       4,
+       2,
+       1
+      ],
+      "a": 32,
+      "n": [
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   },
+   "sk": {
+    "ents": {
+     "_o": {
+      "t": "point",
+      "x": 0,
+      "y": 0,
+      "fixed": true,
+      "origin": true
+     },
+     "p1": {
+      "t": "point",
+      "x": 2,
+      "y": 2
+     },
+     "p2": {
+      "t": "point",
+      "x": 6,
+      "y": 2
+     }
+    },
+    "cons": [],
+    "dims": [],
+    "proj": [],
+    "seq": 2
+   }
+  },
+  {
+   "id": "hole_tl0004",
+   "type": "hole",
+   "name": "Hole1",
+   "points": [
+    {
+     "kind": "sketchPoint",
+     "sketch": "sketch_tl0003",
+     "id": "p1"
+    },
+    {
+     "kind": "sketchPoint",
+     "sketch": "sketch_tl0003",
+     "id": "p2"
+    }
+   ],
+   "kind": "simple",
+   "through": true,
+   "flip": false,
+   "diaParam": "d2"
+  },
+  {
+   "id": "fillet_tl0005",
+   "type": "fillet",
+   "name": "Fillet1",
+   "edges": [
+    {
+     "kind": "edge",
+     "body": "extrude_tl0002",
+     "sig": {
+      "t": "CIRCLE",
+      "s": [
+       5.75,
+       2,
+       1
+      ],
+      "e": [
+       5.75,
+       2,
+       1
+      ],
+      "m": [
+       6.25,
+       2,
+       1
+      ],
+      "l": 1.570796,
+      "d": [
+       0,
+       1,
+       0
+      ],
+      "cc": [
+       6,
+       2,
+       1
+      ],
+      "r": 0.25,
+      "ax": [
+       0,
+       0,
+       1
+      ],
+      "f": [
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         0,
+         1
+        ]
+       },
+       {
+        "t": "CYLINDRE"
+       }
+      ]
+     }
+    }
+   ],
+   "rParam": "d3"
+  },
+  {
+   "id": "chamfer_tl0006",
+   "type": "chamfer",
+   "name": "Chamfer1",
+   "edges": [
+    {
+     "kind": "edge",
+     "body": "extrude_tl0002",
+     "sig": {
+      "t": "LINE",
+      "s": [
+       0,
+       0,
+       1
+      ],
+      "e": [
+       8,
+       0,
+       1
+      ],
+      "m": [
+       4,
+       0,
+       1
+      ],
+      "l": 8,
+      "d": [
+       1,
+       0,
+       0
+      ],
+      "f": [
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         0,
+         1
+        ]
+       },
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         -1,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "dParam": "d4"
+  },
+  {
+   "id": "sketch_tl0007",
+   "type": "sketch",
+   "name": "Sketch3",
+   "plane": {
+    "kind": "origin",
+    "name": "XY"
+   },
+   "sk": {
+    "ents": {
+     "_o": {
+      "t": "point",
+      "x": 0,
+      "y": 0,
+      "fixed": true,
+      "origin": true
+     },
+     "p1": {
+      "t": "point",
+      "x": 4,
+      "y": 6
+     },
+     "p2": {
+      "t": "point",
+      "x": 4.5,
+      "y": 6
+     },
+     "c3": {
+      "t": "circle",
+      "c": "p1",
+      "r": 0.5,
+      "cons": false
+     }
+    },
+    "cons": [],
+    "dims": [],
+    "proj": [],
+    "seq": 3
+   }
+  },
+  {
+   "id": "extrude_tl0008",
+   "type": "extrude",
+   "name": "Extrude2",
+   "profiles": [
+    {
+     "sketch": "sketch_tl0007",
+     "key": "c3+",
+     "sample": [
+      4,
+      5.916666666666667
+     ]
+    }
+   ],
+   "mode": "one",
+   "ext1": "to",
+   "to1": {
+    "kind": "face",
+    "body": "extrude_tl0002",
+    "sig": {
+     "t": "PLANE",
+     "c": [
+      3.992757,
+      2.063531,
+      1
+     ],
+     "a": 30.496854,
+     "n": [
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "op": "new",
+   "d1Param": "d5"
+  },
+  {
+   "id": "presspull_tl0009",
+   "type": "presspull",
+   "name": "PressPull1",
+   "face": {
+    "kind": "face",
+    "body": "extrude_tl0008",
+    "sig": {
+     "t": "PLANE",
+     "c": [
+      4,
+      6,
+      1
+     ],
+     "a": 0.785398,
+     "n": [
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "dParam": "d6"
+  },
+  {
+   "id": "sketch_tl0010",
+   "type": "sketch",
+   "name": "Sketch4",
+   "plane": {
+    "kind": "origin",
+    "name": "XY"
+   },
+   "sk": {
+    "ents": {
+     "_o": {
+      "t": "point",
+      "x": 0,
+      "y": 0,
+      "fixed": true,
+      "origin": true
+     },
+     "p1": {
+      "t": "point",
+      "x": 10,
+      "y": 0
+     },
+     "p2": {
+      "t": "point",
+      "x": 14,
+      "y": 0
+     },
+     "p3": {
+      "t": "point",
+      "x": 14,
+      "y": 4
+     },
+     "p4": {
+      "t": "point",
+      "x": 10,
+      "y": 4
+     },
+     "l5": {
+      "t": "line",
+      "p1": "p1",
+      "p2": "p2",
+      "cons": false
+     },
+     "l6": {
+      "t": "line",
+      "p1": "p2",
+      "p2": "p3",
+      "cons": false
+     },
+     "l7": {
+      "t": "line",
+      "p1": "p3",
+      "p2": "p4",
+      "cons": false
+     },
+     "l8": {
+      "t": "line",
+      "p1": "p4",
+      "p2": "p1",
+      "cons": false
+     }
+    },
+    "cons": [],
+    "dims": [],
+    "proj": [],
+    "seq": 8
+   }
+  },
+  {
+   "id": "extrude_tl0011",
+   "type": "extrude",
+   "name": "Extrude3",
+   "profiles": [
+    {
+     "sketch": "sketch_tl0010",
+     "key": "l5+,l6+,l7+,l8+",
+     "sample": [
+      12,
+      2
+     ]
+    }
+   ],
+   "mode": "one",
+   "ext1": "distance",
+   "op": "new",
+   "d1Param": "d7"
+  },
+  {
+   "id": "shell_tl0012",
+   "type": "shell",
+   "name": "Shell1",
+   "faces": [
+    {
+     "kind": "face",
+     "body": "extrude_tl0011",
+     "sig": {
+      "t": "PLANE",
+      "c": [
+       12,
+       2,
+       2
+      ],
+      "a": 16,
+      "n": [
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   ],
+   "bodies": [],
+   "direction": "inside",
+   "tParam": "d8"
+  },
+  {
+   "id": "pattern_tl0013",
+   "type": "pattern",
+   "name": "RectangularPattern1",
+   "kind": "rect",
+   "bodies": [
+    "extrude_tl0008"
+   ],
+   "dir1": {
+    "kind": "edge",
+    "ref": {
+     "kind": "edge",
+     "body": "extrude_tl0002",
+     "sig": {
+      "t": "LINE",
+      "s": [
+       0,
+       0,
+       0
+      ],
+      "e": [
+       8,
+       0,
+       0
+      ],
+      "m": [
+       4,
+       0,
+       0
+      ],
+      "l": 8,
+      "d": [
+       1,
+       0,
+       0
+      ],
+      "f": [
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         -1,
+         0
+        ]
+       },
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "extent1": false,
+   "join": false,
+   "n1Param": "d9",
+   "s1Param": "d10"
+  }
+ ],
+ "marker": 13,
+ "bodies": {},
+ "comps": {},
+ "sketchVis": {},
+ "planeVis": {},
+ "originVisible": false,
+ "counters": {},
+ "sheetRules": null,
+ "activeSheetRule": null,
+ "ductStandards": null,
+ "namedViews": [],
+ "selSets": [],
+ "drawings": [],
+ "home": null
+}

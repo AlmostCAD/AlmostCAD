@@ -1,0 +1,70 @@
+{
+  "id": "walk-set-to-cam",
+  "title": "From a drawing set to AlmostCAM",
+  "program": "suite",
+  "summary": "Read a drawing set in AlmostTakeoff, review it, build the duct in AlmostCAD, and send the fittings to AlmostCAM.",
+  "order": 5,
+  "keywords": ["whole job", "set to cam", "drawing set to fittings", "takeoff to cam", "start to finish", "pdf to patterns", "end to end"],
+  "related": ["tk-getting-started", "tk-guide-review", "tk-guide-send", "cad-guide-takeoff-open", "cad-guide-takeoff-build", "cad-guide-takeoff-send", "cam-getting-started", "suite-getting-started"],
+  "steps": [
+    {
+      "text": "Open the drawing set. In AlmostTakeoff, click Open Drawing Set… and pick the PDF, for example Sample Set.pdf.",
+      "program": "takeoff",
+      "show": "open",
+      "done": { "cmd": "open" },
+      "more": "You can also drop the PDF on the page, or pick it under Recent. A box follows the reading. See [Reading a drawing set](help:tk-guide-reading)."
+    },
+    {
+      "text": "Wait for the message that says what was found, for example: Read 12 sheets: 3 schedules, 2 plan views, 14 to check. Then click Next to Check.",
+      "program": "takeoff",
+      "show": "next",
+      "done": { "cmd": "next" },
+      "more": "Next to Check ({{key:N}}) picks the next row marked ! and shows it on its sheet."
+    },
+    {
+      "text": "Look at the row and the outlined spot on the sheet. If it is right, click Accept. If it is wrong, click Edit… and fix it. Keep going with Next to Check until nothing is left.",
+      "program": "takeoff",
+      "show": "accept",
+      "more": "Duct runs are the ones to look at closely: their sizes and system. See [Duct runs and what \"to check\" means](help:tk-guide-duct-runs). The message \"Nothing left to check: every row was read right or checked\" means you are done."
+    },
+    {
+      "text": "Send it to AlmostCAD. Click To AlmostCAD TAKEOFF. If the set has more than one sheet with a plan on it, pick the one you want.",
+      "program": "takeoff",
+      "show": "to-jdcad",
+      "done": { "cmd": "to-jdcad" },
+      "more": "AlmostCAD comes to the front with the takeoff. If a dialog is open in AlmostCAD, close it and send again. See [Sending the takeoff](help:tk-guide-send)."
+    },
+    {
+      "text": "In AlmostCAD, look at the TAKEOFF workspace. The sheet and the duct show on screen.",
+      "program": "jdcad",
+      "done": { "ws": "TAKEOFF" },
+      "more": "If you need to line up the sheet, see [Line Up the Sheet](help:cad-guide-takeoff-lineup)."
+    },
+    {
+      "text": "Click Build All. The takeoff is built, piece by piece, and checked.",
+      "program": "jdcad",
+      "show": "takeoff.all",
+      "done": { "cmd": "takeoff.all" },
+      "more": "Play and Step build it slowly. Build All does it at once. See [Build the takeoff](help:cad-guide-takeoff-build)."
+    },
+    {
+      "text": "Correct what the checks found. Click Next Problem to go to each one, then fix it. See the next walkthrough for how.",
+      "program": "jdcad",
+      "show": "takeoff.next",
+      "more": "Open [Fix a takeoff](help:walk-correct-takeoff) for the steps. Press Check Now afterward to look again."
+    },
+    {
+      "text": "Click Send to AlmostCAM. Only what is built is sent.",
+      "program": "jdcad",
+      "show": "takeoff.jductcam",
+      "done": { "cmd": "takeoff.jductcam" },
+      "more": "A message says, for example: Sent to AlmostCAM as job \"Sample Set M-101\": 38 of 40 pieces read, 2 to look at there. See [Send to AlmostCAM, Save Takeoff and the takeoff list](help:cad-guide-takeoff-send)."
+    },
+    {
+      "text": "In AlmostCAM, look at the pieces it marks, then generate the job.",
+      "program": "jductcam",
+      "done": { "program": "jductcam" },
+      "more": "See [AlmostCAM first steps](help:cam-getting-started)."
+    }
+  ]
+}

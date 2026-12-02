@@ -1,0 +1,50 @@
+{
+  "id": "walk-correct-takeoff",
+  "title": "Find and fix a problem in a takeoff",
+  "program": "suite",
+  "summary": "Go to each problem the checks found in TAKEOFF, fix it, and check again.",
+  "order": 5,
+  "keywords": ["fix takeoff", "correct duct", "problems", "open end", "wrong system", "flex", "disconnect", "fix mistakes", "engine errors"],
+  "related": ["cad-guide-takeoff-checks", "cad-guide-takeoff-pick", "cad-guide-takeoff-connectors", "cad-guide-takeoff-properties", "cad-guide-takeoff-corrections", "cad-guide-takeoff-disconnect-delete"],
+  "steps": [
+    {
+      "text": "Open a takeoff and click Build All, so the checks have something to look at.",
+      "program": "jdcad",
+      "show": "takeoff.all",
+      "done": { "cmd": "takeoff.all" },
+      "more": "Most checks wait until everything is built. See [Checks and problems](help:cad-guide-takeoff-checks)."
+    },
+    {
+      "text": "Click Next Problem. The piece with the problem is picked and shown.",
+      "program": "jdcad",
+      "show": "takeoff.next",
+      "done": { "cmd": "takeoff.next" },
+      "more": "Error, warning and note counts show in the panel as problems, to check and notes. Next Problem skips notes unless only notes are left."
+    },
+    {
+      "text": "Pick the piece to fix. Click it. Press Tab with the pointer over it to pick the whole duct line, and Tab again for everything hanging on it.",
+      "program": "jdcad",
+      "more": "Ctrl+click adds to what is picked. Shift+Tab goes back a level. See [Pick and drag](help:cad-guide-takeoff-pick)."
+    },
+    {
+      "text": "Fix it. Drag the piece or its end to move it. Click Disconnect to part it from what it is connected to. Click Flex to feed a diffuser from another duct. Or change the size, the system or the heights in the PROPERTIES panel.",
+      "program": "jdcad",
+      "show": "takeoff.disconnect",
+      "more": "To connect a loose end, drag its orange ring onto a duct, a box or a diffuser. A branch you join to a main takes the main's system. See [Connectors](help:cad-guide-takeoff-connectors), [The PROPERTIES panel](help:cad-guide-takeoff-properties) and [Two systems joining](help:cad-guide-takeoff-two-systems)."
+    },
+    {
+      "text": "Click Check Now to look again.",
+      "program": "jdcad",
+      "show": "takeoff.check",
+      "done": { "cmd": "takeoff.check" },
+      "more": "Go back to Next Problem until no problem is left, or you are happy with the ones that remain."
+    },
+    {
+      "text": "Click Engine Corrections… to save what you changed, as a file to train the engine with.",
+      "program": "jdcad",
+      "show": "takeoff.corrections",
+      "done": { "cmd": "takeoff.corrections" },
+      "more": "A message counts what was found, for example \"3 lines deleted, 12 connections, 5 sizes\". See [Your corrections and Engine Corrections](help:cad-guide-takeoff-corrections)."
+    }
+  ]
+}

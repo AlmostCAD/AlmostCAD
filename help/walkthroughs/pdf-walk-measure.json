@@ -1,0 +1,41 @@
+{
+  "id": "pdf-walk-measure",
+  "title": "Measure a duct run on a drawing",
+  "program": "jdpdf",
+  "summary": "Open a drawing set in AlmostPDF, set the sheet's scale from a dimension you know, and measure a run in feet and inches.",
+  "order": 1,
+  "keywords": ["measure", "scale", "calibrate", "length", "takeoff by hand", "linear feet", "how long"],
+  "related": ["pdf-guide-measuring", "pdf-getting-started"],
+  "steps": [
+    {
+      "text": "Click **Open…** and pick the drawing set (a .pdf). Go to the sheet you want to measure.",
+      "program": "jdpdf",
+      "show": "open",
+      "done": { "cmd": "open" },
+      "more": "A set opened before is under Open Recent on the File menu."
+    },
+    {
+      "text": "Click **Calibrate** on the MEASURE tab.",
+      "program": "jdpdf",
+      "show": "calibrate",
+      "done": { "cmd": "calibrate" },
+      "more": "If the sheet's printed scale is right, [Set Scale](cmd:set-scale) is quicker: pick the scale from the list."
+    },
+    {
+      "text": "Click the two ends of a dimension you know, type its **Real distance** (like 20'-0\"), and click **Set Scale**.",
+      "program": "jdpdf",
+      "more": "Pick the longest known dimension you can: a long one gives a more exact scale."
+    },
+    {
+      "text": "Click **Length** (or press {{key:M}}).",
+      "program": "jdpdf",
+      "show": "m-length",
+      "done": { "cmd": "m-length" }
+    },
+    {
+      "text": "Click the start and the end of the run. The length shows in feet and inches beside it.",
+      "program": "jdpdf",
+      "more": "For a run with turns, use [Polylength](cmd:m-polylength). Give measurements a Subject in Properties and the Measurements list totals them."
+    }
+  ]
+}

@@ -1,0 +1,2091 @@
+{
+ "sources": [
+  {
+   "id": "s1",
+   "title": "80/20 Inc. 1010 profile page (8020.net spec table: 0.0424 lb/in, IX/IY 0.0442, area 0.437, 6063-T6)",
+   "url": "https://8020.net/1010.html"
+  },
+  {
+   "id": "s2",
+   "title": "80/20 Inc. 1020 profile page (8020.net spec table)",
+   "url": "https://8020.net/1020.html"
+  },
+  {
+   "id": "s3",
+   "title": "80/20 Inc. 1030 profile page (8020.net spec table)",
+   "url": "https://8020.net/1030.html"
+  },
+  {
+   "id": "s4",
+   "title": "80/20 Inc. 1515 profile page (8020.net spec table)",
+   "url": "https://8020.net/1515.html"
+  },
+  {
+   "id": "s5",
+   "title": "80/20 Inc. 1530 profile page (8020.net spec table)",
+   "url": "https://8020.net/1530.html"
+  },
+  {
+   "id": "s6",
+   "title": "80/20 Inc. 1545 profile page (8020.net spec table)",
+   "url": "https://8020.net/1545.html"
+  },
+  {
+   "id": "s7",
+   "title": "80/20 catalog page copy: 1010 Profile (end-view drawing callouts, table, 6105-T5)",
+   "url": "https://airinc.net/wp-content/uploads/2021/09/1010-Profile.pdf"
+  },
+  {
+   "id": "s8",
+   "title": "80/20 catalog page copy: 1010-S Profile (smooth)",
+   "url": "https://airinc.net/wp-content/uploads/2021/09/1010-S-Profile.pdf"
+  },
+  {
+   "id": "s9",
+   "title": "80/20 catalog page copy: 1020 Profile",
+   "url": "https://airinc.net/wp-content/uploads/2021/09/1020-Profile.pdf"
+  },
+  {
+   "id": "s10",
+   "title": "80/20 catalog page copy: 1020-S Profile (smooth)",
+   "url": "https://airinc.net/wp-content/uploads/2021/09/1020-S-Profile.pdf"
+  },
+  {
+   "id": "s11",
+   "title": "80/20 catalog page copy: 1030 Profile",
+   "url": "https://airinc.net/wp-content/uploads/2021/09/1030-Profile.pdf"
+  },
+  {
+   "id": "s12",
+   "title": "80/20 catalog page copy: 1030-S Profile (smooth)",
+   "url": "https://airinc.net/wp-content/uploads/2021/09/1030-S-Profile.pdf"
+  },
+  {
+   "id": "s13",
+   "title": "80/20 catalog page copy: 1515 Profile",
+   "url": "https://airinc.net/wp-content/uploads/2021/09/1515-Profile.pdf"
+  },
+  {
+   "id": "s14",
+   "title": "80/20 catalog page copy: 1515-S Profile (smooth)",
+   "url": "https://airinc.net/wp-content/uploads/2021/09/1515-S-Profile.pdf"
+  },
+  {
+   "id": "s15",
+   "title": "80/20 catalog page copy: 1530 Profile",
+   "url": "https://airinc.net/wp-content/uploads/2021/09/1530-Profile.pdf"
+  },
+  {
+   "id": "s16",
+   "title": "80/20 catalog page copy: 1530-S Profile (smooth)",
+   "url": "https://airinc.net/wp-content/uploads/2021/09/1530-S-Profile.pdf"
+  },
+  {
+   "id": "s17",
+   "title": "80/20 catalog page copy: 1545 Profile",
+   "url": "https://airinc.net/wp-content/uploads/2021/09/1545-Profile.pdf"
+  },
+  {
+   "id": "s18",
+   "title": "80/20 catalog page copy: 1545-S Profile (smooth)",
+   "url": "https://airinc.net/wp-content/uploads/2021/09/1545-S-Profile.pdf"
+  },
+  {
+   "id": "s19",
+   "title": "80/20 catalog p.2-16 (1010/1010-S) as hosted by RS Components (6005A-T61 edition, same drawing callouts)",
+   "url": "https://assets.rs-online.com/v1691207229/Datasheets/4f46794a2dd82157e98593622819e88e.pdf"
+  },
+  {
+   "id": "s20",
+   "title": "80/20 catalog p.2-34 (1515/1515-S) as hosted by RS Components (6005A-T61 edition, same drawing callouts)",
+   "url": "https://assets.rs-online.com/v1691204144/Datasheets/08e3ca9585712804c11fb7dcbd9c158f.pdf"
+  },
+  {
+   "id": "s21",
+   "title": "80/20 Catalog 23 Machining Services (Tap Profile End: 1/2/3-hole end taps per profile)",
+   "url": "https://airinc.net/wp-content/uploads/2019/12/80-20-Inc.-Catalog-23-MachiningServices.pdf"
+  },
+  {
+   "id": "s22",
+   "title": "T-Slots LLC / AluFab fractional T-slot extrusion catalog (TS10-xx, TS15-xx; slot .255 / .322; drawing callouts)",
+   "url": "https://www.alufabinc.com/wp-content/uploads/2017/01/Tslot_Fractional_Aluminum_Extrusions.pdf"
+  },
+  {
+   "id": "s23",
+   "title": "TNutz EX-1010 product page (T-Slots LLC 1010-S equivalent: 0.548 lb/ft, 0.457 in2, Ix 0.046)",
+   "url": "https://www.tnutz.com/product/ex-1010/"
+  },
+  {
+   "id": "s24",
+   "title": "TNutz EX-1515 product page (1.438 lb/ft, 1.198 in2, Ix 0.266)",
+   "url": "https://www.tnutz.com/product/ex-1515/"
+  },
+  {
+   "id": "s25",
+   "title": "Faztek catalog 2008 (15EX1515/1530/1545 specs and drawing callouts: .320, .839/.810, .315, .160, .531, .257 dia)",
+   "url": "https://galileo.phys.virginia.edu/research/groups/hep/aag/nova/cable_trays/Faztek_catalog_2008.pdf"
+  },
+  {
+   "id": "s26",
+   "title": "80/20 Inc. 1010-S profile page (8020.net)",
+   "url": "https://8020.net/1010-s.html"
+  },
+  {
+   "id": "s27",
+   "title": "DigiKey 80/20 1010-72 listing (alloy 6005A-T61)",
+   "url": "https://www.digikey.com.au/en/products/detail/80-20-llc/1010-72/21783470"
+  },
+  {
+   "id": "s30",
+   "title": "Unistrut catalog page P1000/P1001 (via Elliott Electric): thickness .105, wt 1.90 / 3.80 lb/ft, section props, drawing labels",
+   "url": "https://elliottelectric.com/Media/P100010PG-USR"
+  },
+  {
+   "id": "s31",
+   "title": "Unistrut catalog page P4100/P4101 (via Elliott Electric): 14 ga .075, wt .97 lb/ft, section props, drawing labels",
+   "url": "https://elliottelectric.com/Media/P4100T10GR-USR"
+  },
+  {
+   "id": "s32",
+   "title": "Unistrut catalog page P1000T slotted (via Elliott Electric): 9/16 x 1-1/8 slots 2 in o.c., 185 lb/100 ft",
+   "url": "https://elliottelectric.com/Media/P1000T10PG-USR"
+  },
+  {
+   "id": "s33",
+   "title": "Atkore Unistrut (Unistrut Ohio) P1000 page: Elements of Section",
+   "url": "https://unistrutohio.com/p1000"
+  },
+  {
+   "id": "s34",
+   "title": "Atkore Unistrut (Unistrut Ohio) P1001 page: Elements of Section",
+   "url": "https://unistrutohio.com/products/p1001"
+  },
+  {
+   "id": "s35",
+   "title": "Atkore Unistrut (Unistrut Ohio) P3300 page: 1-5/8 x 7/8, 12 ga, Elements of Section",
+   "url": "https://unistrutohio.com/products/p3300"
+  },
+  {
+   "id": "s36",
+   "title": "Atkore Unistrut (Unistrut Ohio) P5500 page: 1-5/8 x 2-7/16, 12 ga, Elements of Section",
+   "url": "https://unistrutohio.com/products/p5500"
+  },
+  {
+   "id": "s37",
+   "title": "Atkore Unistrut (Unistrut Ohio) P5000 page: 1-5/8 x 3-1/4, 12 ga, Elements of Section",
+   "url": "https://unistrutohio.com/products/p5000"
+  },
+  {
+   "id": "s38",
+   "title": "Atkore Unistrut (Unistrut Ohio) P4100 page: 1-5/8 x 13/16, 14 ga, Elements of Section",
+   "url": "https://unistrutohio.com/products/p4100"
+  },
+  {
+   "id": "s39",
+   "title": "Atkore Unistrut (Unistrut Ohio) P4000 page: 1-5/8 x 13/16, 16 gauge (no section table)",
+   "url": "https://unistrutohio.com/products/p4000"
+  },
+  {
+   "id": "s40",
+   "title": "Atkore Unistrut (Unistrut Ohio) P1100 page: 1-5/8 x 1-5/8, 14 ga, Elements of Section",
+   "url": "https://unistrutohio.com/products/p1100"
+  },
+  {
+   "id": "s41",
+   "title": "Unistrut channel selection chart (P1000 12 ga, P1100 14 ga, P2000 16 ga, P3000, P3300 12 ga 7/8, P4000 16 ga, P4100 14 ga, P4520 12 ga, P5000, P5500)",
+   "url": "https://unistrutohio.com/unistrut-channel-sizes"
+  },
+  {
+   "id": "s42",
+   "title": "Unistrut P1000 submittal (weight 1.89 lb/ft PG, ASTM A653 SS Gr 33 G90)",
+   "url": "https://cdn.shopify.com/s/files/1/0614/5546/6701/files/P1000.pdf?v=1685748707"
+  },
+  {
+   "id": "s43",
+   "title": "Unistrut P1000SL submittal (13/32 x 3 long slots, 4 in o.c.)",
+   "url": "https://cdn.shopify.com/s/files/1/0614/5546/6701/files/P1000SL.pdf?v=1685744468"
+  },
+  {
+   "id": "s44",
+   "title": "Unistrut P1000KO submittal (7/8 in knockouts, 6 in o.c.)",
+   "url": "https://cdn.shopify.com/s/files/1/0614/5546/6701/files/P1000KO.pdf?v=1685744752"
+  },
+  {
+   "id": "s45",
+   "title": "Unistrut P1000DS page (double slot 7/8 x 2-3/4, 3-1/2 in o.c.)",
+   "url": "https://unistrutohio.com/products/p1000ds"
+  },
+  {
+   "id": "s46",
+   "title": "Unistrut P3000HS submittal (9/16 dia holes, 1-7/8 in o.c., back)",
+   "url": "https://cdn.shopify.com/s/files/1/0614/5546/6701/files/P3000HS.pdf?v=1685125765"
+  },
+  {
+   "id": "s47",
+   "title": "Eaton B-Line B22/B22A specification sheet (via Elliott Electric): section properties",
+   "url": "https://www.elliottelectric.com/Media/B22120GLV-BLI-2-2-SpecificationSheet.pdf"
+  },
+  {
+   "id": "s48",
+   "title": "Eaton B-Line channel and combinations catalog section (B11, B12, B22, B24, B32, B42, B52 properties and drawing labels)",
+   "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/strut-systems-&-accessories/b-line-series-strut-channel/channel-and-combinations-catalog-section.pdf"
+  },
+  {
+   "id": "s49",
+   "title": "Eaton B-Line strut system catalog 2018 (selection chart, S/H/KO patterns)",
+   "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/strut-systems-&-accessories/strut-system-catalog-2018.pdf"
+  },
+  {
+   "id": "s50",
+   "title": "Eaton B22-120GLV product page (19.1 lb per 10 ft)",
+   "url": "https://www.eaton.com/us/en-us/skuPage.B22-120GLV.html"
+  },
+  {
+   "id": "s51",
+   "title": "Power-Strut PS-200 (1.89 lb/ft) via Crescent Electric",
+   "url": "https://crescentelectric.com/raceway-and-strut/strut-channels/power-strut-channel-12ga-1-58x-1-58-solid-hg"
+  },
+  {
+   "id": "s52",
+   "title": "Power-Strut PS200-2T3 back-to-back (3.78 lb/ft) via Sy Distributing",
+   "url": "https://www.sydist.com/Catalog/Conduit-Strut-And-Fittings/Strut-And-Fittings-DEEP/ALLI-PS200-2T3-10-PG-2506068"
+  },
+  {
+   "id": "s53",
+   "title": "Atkore Unistrut (Unistrut Ohio) P3000 page: 1-5/8 x 1-3/8, 12 ga",
+   "url": "https://unistrutohio.com/products/p3000"
+  },
+  {
+   "id": "s54",
+   "title": "Unistrut General Engineering Catalog No. 17A (Allied Tube & Conduit / Atkore, 2024): 1-5/8\" channel pages 21-59 (drawings, elements of section, weights)",
+   "url": "https://www.unistruthawaii.com/files/pdf/General%20Engineering%20Catalog%20Unistrut.pdf"
+  },
+  {
+   "id": "s55",
+   "title": "Eaton B-Line series Strut Systems Full Line Catalog SS-18 (2025 update): channel pages 48-71 (drawings, section properties, weights)",
+   "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/strut-systems-&-accessories/strut-system-catalog-2018.pdf"
+  }
+ ],
+ "tslot": {
+  "material": "6105-T5 aluminum",
+  "density_lb_in3": 0.0975,
+  "material_note": "80/20 catalog (2021) says 6105-T5 or comparable; 2023 catalog copies + DigiKey say 6005A-T61; current 8020.net pages say 6063-T6. Density 0.0975 lb/in3 is what weight/area gives in all editions.",
+  "series": [
+   {
+    "series": "10",
+    "module": 1.0,
+    "slot_opening": 0.256,
+    "slot_depth": 0.323,
+    "lip_t": 0.087,
+    "cavity_w": 0.584,
+    "center_bore": 0.205,
+    "corner_r": null,
+    "core_w": 0.356,
+    "cavity_h": 0.23,
+    "drop_lock_deg": 2,
+    "tap_thread": "1/4-20",
+    "verify": true,
+    "verify_fields": [
+     "slot_depth",
+     "lip_t",
+     "cavity_w",
+     "core_w",
+     "cavity_h"
+    ],
+    "verify_note": "numbers are exact 80/20 drawing callouts; the role of each callout is inferred (no leader lines in text). slot_opening and center_bore are explicit (TYP / dia THRU) and cross-checked by T-Slots .255 / .20. corner_r not published.",
+    "src": [
+     "s7",
+     "s8",
+     "s19",
+     "s9",
+     "s11",
+     "s21",
+     "s22"
+    ],
+    "wall_depth": 0.157,
+    "floor_w": 0.252,
+    "derived_fields": [
+     "wall_depth",
+     "floor_w"
+    ],
+    "derived_note": "wall_depth (face to the end of the straight cavity wall) and floor_w (flat cavity floor at slot_depth) are back-fit, not published: straight walls cavity_w wide from the lip underside to wall_depth, then 45-degree chamfers to the floor. This reproduces the published -S areas (1010-S .437, 1515-S 1.138) and diagonal webs of about .072 / .117; multi-module profiles (1020, 1030, 1530, 1545) model their unpublished centre cavities as two lipless T cavities back to back, which runs 4-6% above the published area (weights still come from the catalog)."
+   },
+   {
+    "series": "15",
+    "module": 1.5,
+    "slot_opening": 0.32,
+    "slot_depth": 0.484,
+    "lip_t": 0.16,
+    "cavity_w": 0.81,
+    "center_bore": 0.262,
+    "corner_r": null,
+    "core_w": 0.531,
+    "cavity_h": 0.315,
+    "drop_lock_deg": 2,
+    "tap_thread": "5/16-18",
+    "verify": true,
+    "verify_fields": [
+     "slot_depth",
+     "lip_t",
+     "cavity_w",
+     "core_w",
+     "cavity_h"
+    ],
+    "verify_note": "numbers are exact 80/20 drawing callouts; role inferred. slot_opening .320 / bore .262 explicit and cross-checked by Faztek (.320 / .257) and T-Slots (.322 / .262). cavity_w .810 cross-checked by Faztek 15EX1545L (.810; 15EX1515/1530 print .839) and T-Slots (.81). lip .160 cross-checked by Faztek and T-Slots (.16). corner_r not published.",
+    "src": [
+     "s13",
+     "s14",
+     "s20",
+     "s15",
+     "s17",
+     "s21",
+     "s22",
+     "s25"
+    ],
+    "wall_depth": 0.262,
+    "floor_w": 0.367,
+    "derived_fields": [
+     "wall_depth",
+     "floor_w"
+    ],
+    "derived_note": "wall_depth (face to the end of the straight cavity wall) and floor_w (flat cavity floor at slot_depth) are back-fit, not published: straight walls cavity_w wide from the lip underside to wall_depth, then 45-degree chamfers to the floor. This reproduces the published -S areas (1010-S .437, 1515-S 1.138) and diagonal webs of about .072 / .117; multi-module profiles (1020, 1030, 1530, 1545) model their unpublished centre cavities as two lipless T cavities back to back, which runs 4-6% above the published area (weights still come from the catalog)."
+   }
+  ],
+  "profiles": [
+   {
+    "name": "1010",
+    "series": "10",
+    "w": 1.0,
+    "h": 1.0,
+    "slots": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "weight_lb_ft": 0.5088,
+    "area_in2": 0.435,
+    "Ix_in4": 0.0442,
+    "Iy_in4": 0.0442,
+    "bores": [
+     [
+      0,
+      0
+     ]
+    ],
+    "src": [
+     "s7",
+     "s19",
+     "s1",
+     "s21"
+    ],
+    "verify": true,
+    "verify_fields": [
+     "area_in2"
+    ],
+    "verify_note": "catalog 0.435 (consistent with 0.0424 lb/in at 0.0975 lb/in3); 8020.net page shows 0.437 (= the 1010-S value)",
+    "alt": [
+     {
+      "maker": "T-Slots LLC / TNutz / AluFab TS10-10 (different extrusion)",
+      "weight_lb_ft": 0.548,
+      "area_in2": 0.457,
+      "Ix_in4": 0.046,
+      "Iy_in4": 0.046,
+      "src": [
+       "s22",
+       "s23"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "1020",
+    "series": "10",
+    "w": 1.0,
+    "h": 2.0,
+    "slots": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "weight_lb_ft": 0.9216,
+    "area_in2": 0.787,
+    "Ix_in4": 0.3078,
+    "Iy_in4": 0.0833,
+    "bores": [
+     [
+      0,
+      0.5
+     ],
+     [
+      0,
+      -0.5
+     ]
+    ],
+    "src": [
+     "s9",
+     "s2",
+     "s21"
+    ],
+    "verify": true,
+    "verify_fields": [
+     "bores"
+    ],
+    "verify_note": "two-hole end tap (s21) => bores on module centres; centre cavity outline not published as text",
+    "alt": [
+     {
+      "maker": "T-Slots LLC TS10-20 (different extrusion; axes labelled the other way)",
+      "weight_lb_ft": 0.989,
+      "area_in2": 0.824,
+      "Ix_in4": 0.321,
+      "Iy_in4": 0.087,
+      "src": [
+       "s22"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "1030",
+    "series": "10",
+    "w": 1.0,
+    "h": 3.0,
+    "slots": {
+     "top": 1,
+     "bottom": 1,
+     "left": 3,
+     "right": 3
+    },
+    "weight_lb_ft": 1.3344,
+    "area_in2": 1.14,
+    "Ix_in4": 0.9711,
+    "Iy_in4": 0.1238,
+    "bores": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1.0
+     ],
+     [
+      0,
+      -1.0
+     ]
+    ],
+    "src": [
+     "s11",
+     "s3",
+     "s21"
+    ],
+    "verify": true,
+    "verify_fields": [
+     "bores"
+    ],
+    "verify_note": "three-hole end tap (s21) => bores on module centres; centre cavities not published as text",
+    "alt": [
+     {
+      "maker": "T-Slots LLC TS10-30 (different extrusion; axes labelled the other way)",
+      "weight_lb_ft": 1.403,
+      "area_in2": 1.169,
+      "Ix_in4": 0.986,
+      "Iy_in4": 0.125,
+      "src": [
+       "s22"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "1515",
+    "series": "15",
+    "w": 1.5,
+    "h": 1.5,
+    "slots": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "weight_lb_ft": 1.3476,
+    "area_in2": 1.152,
+    "Ix_in4": 0.2542,
+    "Iy_in4": 0.2542,
+    "bores": [
+     [
+      0,
+      0
+     ]
+    ],
+    "src": [
+     "s13",
+     "s20",
+     "s4",
+     "s21"
+    ],
+    "alt": [
+     {
+      "maker": "T-Slots LLC / TNutz TS15-15 (different extrusion)",
+      "weight_lb_ft": 1.438,
+      "area_in2": 1.198,
+      "Ix_in4": 0.266,
+      "Iy_in4": 0.266,
+      "src": [
+       "s22",
+       "s24"
+      ]
+     },
+     {
+      "maker": "Faztek 15EX1515 (different extrusion)",
+      "weight_lb_ft": 1.356,
+      "area_in2": 1.13,
+      "Ix_in4": 0.2511,
+      "Iy_in4": 0.2511,
+      "src": [
+       "s25"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "1530",
+    "series": "15",
+    "w": 1.5,
+    "h": 3.0,
+    "slots": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "weight_lb_ft": 2.43,
+    "area_in2": 2.077,
+    "Ix_in4": 1.8042,
+    "Iy_in4": 0.4824,
+    "bores": [
+     [
+      0,
+      0.75
+     ],
+     [
+      0,
+      -0.75
+     ]
+    ],
+    "src": [
+     "s15",
+     "s5",
+     "s21"
+    ],
+    "verify": true,
+    "verify_fields": [
+     "bores"
+    ],
+    "verify_note": "two-hole end tap (s21) => bores on module centres; centre cavity outline not published as text",
+    "alt": [
+     {
+      "maker": "T-Slots LLC TS15-30 (different extrusion; axes labelled the other way)",
+      "weight_lb_ft": 2.586,
+      "area_in2": 2.155,
+      "Ix_in4": 1.877,
+      "Iy_in4": 0.502,
+      "src": [
+       "s22"
+      ]
+     },
+     {
+      "maker": "Faztek 15EX1530 (different extrusion; axes labelled the other way)",
+      "weight_lb_ft": 2.386,
+      "area_in2": 1.987,
+      "Ix_in4": 1.8532,
+      "Iy_in4": 0.4816,
+      "src": [
+       "s25"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "1545",
+    "series": "15",
+    "w": 1.5,
+    "h": 4.5,
+    "slots": {
+     "top": 1,
+     "bottom": 1,
+     "left": 3,
+     "right": 3
+    },
+    "weight_lb_ft": 3.5124,
+    "area_in2": 3.002,
+    "Ix_in4": 5.6929,
+    "Iy_in4": 0.7097,
+    "bores": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1.5
+     ],
+     [
+      0,
+      -1.5
+     ]
+    ],
+    "src": [
+     "s17",
+     "s6",
+     "s21"
+    ],
+    "verify": true,
+    "verify_fields": [
+     "bores"
+    ],
+    "verify_note": "three-hole end tap (s21) => bores on module centres; centre cavities not published as text",
+    "alt": [
+     {
+      "maker": "T-Slots LLC TS15-45 (different extrusion; axes labelled the other way)",
+      "weight_lb_ft": 3.74,
+      "area_in2": 3.113,
+      "Ix_in4": 5.913,
+      "Iy_in4": 0.739,
+      "src": [
+       "s22"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "1010-S",
+    "series": "10",
+    "w": 1.0,
+    "h": 1.0,
+    "slots": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "weight_lb_ft": 0.5088,
+    "area_in2": 0.437,
+    "Ix_in4": 0.0463,
+    "Iy_in4": 0.0463,
+    "bores": [
+     [
+      0,
+      0
+     ]
+    ],
+    "src": [
+     "s8",
+     "s19",
+     "s26"
+    ],
+    "smooth": true,
+    "verify": true,
+    "verify_fields": [
+     "weight_lb_ft"
+    ],
+    "verify_note": "catalog prints 0.0424 lb/in for both 1010 and 1010-S; 0.437 x 0.0975 = 0.0426"
+   },
+   {
+    "name": "1020-S",
+    "series": "10",
+    "w": 1.0,
+    "h": 2.0,
+    "slots": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "weight_lb_ft": 0.9156,
+    "area_in2": 0.786,
+    "Ix_in4": 0.3084,
+    "Iy_in4": 0.0863,
+    "bores": [
+     [
+      0,
+      0.5
+     ],
+     [
+      0,
+      -0.5
+     ]
+    ],
+    "src": [
+     "s10",
+     "s21"
+    ],
+    "smooth": true,
+    "verify": true,
+    "verify_fields": [
+     "Ix_in4",
+     "Iy_in4",
+     "weight_lb_ft",
+     "bores"
+    ],
+    "verify_note": "catalog prints IX=.0863 IY=.3084 (2.0 side horizontal); re-mapped to w=1,h=2. weight/area ratio 0.0971 vs 0.0975"
+   },
+   {
+    "name": "1030-S",
+    "series": "10",
+    "w": 1.0,
+    "h": 3.0,
+    "slots": {
+     "top": 1,
+     "bottom": 1,
+     "left": 3,
+     "right": 3
+    },
+    "weight_lb_ft": 1.3212,
+    "area_in2": 1.135,
+    "Ix_in4": 0.9599,
+    "Iy_in4": 0.1262,
+    "bores": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1.0
+     ],
+     [
+      0,
+      -1.0
+     ]
+    ],
+    "src": [
+     "s12",
+     "s21"
+    ],
+    "smooth": true,
+    "verify": true,
+    "verify_fields": [
+     "Ix_in4",
+     "Iy_in4",
+     "bores"
+    ],
+    "verify_note": "catalog prints IX=.1262 IY=.9599 (3.0 side horizontal); re-mapped to w=1,h=3"
+   },
+   {
+    "name": "1515-S",
+    "series": "15",
+    "w": 1.5,
+    "h": 1.5,
+    "slots": {
+     "top": 1,
+     "bottom": 1,
+     "left": 1,
+     "right": 1
+    },
+    "weight_lb_ft": 1.3308,
+    "area_in2": 1.138,
+    "Ix_in4": 0.2631,
+    "Iy_in4": 0.2631,
+    "bores": [
+     [
+      0,
+      0
+     ]
+    ],
+    "src": [
+     "s14",
+     "s20",
+     "s21"
+    ],
+    "smooth": true
+   },
+   {
+    "name": "1530-S",
+    "series": "15",
+    "w": 1.5,
+    "h": 3.0,
+    "slots": {
+     "top": 1,
+     "bottom": 1,
+     "left": 2,
+     "right": 2
+    },
+    "weight_lb_ft": 2.382,
+    "area_in2": 2.036,
+    "Ix_in4": 1.8127,
+    "Iy_in4": 0.4957,
+    "bores": [
+     [
+      0,
+      0.75
+     ],
+     [
+      0,
+      -0.75
+     ]
+    ],
+    "src": [
+     "s16",
+     "s21"
+    ],
+    "smooth": true,
+    "verify": true,
+    "verify_fields": [
+     "bores"
+    ]
+   },
+   {
+    "name": "1545-S",
+    "series": "15",
+    "w": 1.5,
+    "h": 4.5,
+    "slots": {
+     "top": 1,
+     "bottom": 1,
+     "left": 3,
+     "right": 3
+    },
+    "weight_lb_ft": 3.4344,
+    "area_in2": 2.935,
+    "Ix_in4": 5.6675,
+    "Iy_in4": 0.7282,
+    "bores": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1.5
+     ],
+     [
+      0,
+      -1.5
+     ]
+    ],
+    "src": [
+     "s18",
+     "s21"
+    ],
+    "smooth": true,
+    "verify": true,
+    "verify_fields": [
+     "bores"
+    ]
+   }
+  ],
+  "notes": "Dimension callouts are the exact end-view drawing labels in 80/20 catalog pages (2021 edition copies on airinc.net; same labels in the 2023 pages copied by RS). 10 series: 1.000 module, .500 centre, dia .205 THRU centre bore (1/4-20 tap), .256 slot opening, .584 T-cavity width, .323 face-to-cavity-floor depth, .356 core width between opposite cavity floors (= 1.000 - 2 x .322), .230 T-nut chamber height at the cavity wall (.087 + .230 + 2-degree slope = .323), .087 lip thickness (.087 is printed twice). 15 series: 1.500, .750, dia .262 THRU (5/16-18 tap), .320, .810, .484, .531 (= 1.500 - 2 x .4845), .315 (.160 + .315 + 2-degree slope = .484), .160 (printed twice). The PDF text layer carries no leader lines, so the ROLE of each callout is inferred from the arithmetic above; corroborated by T-Slots/AluFab drawings (10 series .26 opening / .60 cavity / .20 bore; 15 series .32 / .81 / .16 / .48 / dia .262) and Faztek 15EX (.320 / .839 or .810 / .160 / .315 / .531 / dia .257). NOT published as text: outside corner radius, diagonal web thickness, align-a-groove shape, and the centre cavity shape of 1020/1030/1530/1545 (80/20 says these centre cavities can be pressurized to 150 psi). 'Drop lock 2 deg' is a 2-degree bearing slope inside the T cavity. Suggested outline (DERIVED by back-fit, verify): per slot = opening (slot_opening x lip_t) + cavity cavity_w wide with vertical walls from the lip underside down to depth 0.157 (10) / 0.262 (15), then 45-degree chamfers to a flat floor 0.252 (10) / 0.367 (15) wide at slot_depth; solid outside corners; diagonal webs about 0.072 (10) / 0.117 (15) thick; round centre bore. That model reproduces the smooth 1010-S / 1515-S published area (fitted) and Ix within +1% / +2%; the grooved 1010/1515 (align-a-grooves, not modelled) publish Ix 4-6% lower. Bore positions: 80/20 Tap Profile End services are 1-hole (1010, 1515), 2-hole (1020, 1530), 3-hole (1030, 1545) with the same tap size as the single profile, so bores sit on the 1.0 / 1.5 in module centres along the long axis. Ix is about the horizontal x axis with h the long side (strong axis for 1020/1030/1530/1545, matching 80/20's 1020, 1030, 1530, 1545 pages). The -S (smooth) 1020-S and 1030-S catalog pages print IX/IY the other way round (IX weak); they are re-mapped here to the w x h orientation. Material: 80/20 2021 catalog = 6105-T5 (yield 35 ksi, E 10.2e6 psi); 2023 catalog page copies and DigiKey = 6005A-T61; current 8020.net product pages = 6063-T6 (25 ksi, 10.0e6 psi); weight/area in every edition gives 0.0975 lb/in3. Other makers (not the same extrusion): T-Slots LLC / TNutz / AluFab fractional: slot .255 / .322, 1010 0.548 lb/ft area .457 Ix .046, 1515 1.438 lb/ft area 1.198 Ix .266; Faztek 15EX1515 1.356 lb/ft area 1.130 Ix .2511 slot .320. These run 3-5% heavier/lighter than 80/20 so use 80/20 figures for 80/20-compatible parts."
+ },
+ "strut": {
+  "material": "pre-galvanized steel (ASTM A653 SS Gr 33, G90) or plain / hot-dip (ASTM A1011 base, A123 HDG)",
+  "density_lb_in3": 0.2836,
+  "profiles": [
+   {
+    "name": "P1000",
+    "label": "Strut 1-5/8 x 1-5/8 12 ga",
+    "w": 1.625,
+    "h": 1.625,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 1.89,
+    "area_in2": 0.555,
+    "Ix_in4": 0.185,
+    "Iy_in4": 0.236,
+    "Sx_in3": 0.202,
+    "Sy_in3": 0.29,
+    "back_to_back": false,
+    "cg_from_back": 0.71,
+    "src": [
+     "s30",
+     "s33",
+     "s42",
+     "s48",
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      24,
+      25,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "note": "older Unistrut catalog (s30) area .556; submittal/Power-Strut PS-200 weight 1.89",
+      "weight_lb_ft": 1.89,
+      "area_in2": 0.556,
+      "src": [
+       "s30",
+       "s42",
+       "s51"
+      ]
+     },
+     {
+      "part": "B-Line B22",
+      "weight_lb_ft": 1.91,
+      "area_in2": 0.562,
+      "Ix_in4": 0.1912,
+      "Iy_in4": 0.2399,
+      "Sx_in3": 0.2125,
+      "Sy_in3": 0.2953,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       49,
+       54,
+       56
+      ]
+     }
+    ]
+   },
+   {
+    "name": "P1001",
+    "label": "Strut 1-5/8 x 3-1/4 12 ga back-to-back",
+    "w": 1.625,
+    "h": 3.25,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 3.78,
+    "area_in2": 1.111,
+    "Ix_in4": 0.928,
+    "Iy_in4": 0.471,
+    "Sx_in3": 0.571,
+    "Sy_in3": 0.58,
+    "back_to_back": true,
+    "cg_from_back": 1.625,
+    "src": [
+     "s30",
+     "s34",
+     "s48",
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      24,
+      25,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "note": "older Unistrut catalog (s30): area 1.112, Ix .930, Iy .472",
+      "weight_lb_ft": 3.8,
+      "area_in2": 1.112,
+      "Ix_in4": 0.93,
+      "Iy_in4": 0.472,
+      "src": [
+       "s30"
+      ]
+     },
+     {
+      "part": "Power-Strut PS 200 2T3",
+      "weight_lb_ft": 3.78,
+      "src": [
+       "s52"
+      ]
+     },
+     {
+      "part": "B-Line B22A",
+      "weight_lb_ft": 3.8,
+      "area_in2": 1.124,
+      "Ix_in4": 0.9732,
+      "Iy_in4": 0.4798,
+      "Sx_in3": 0.5989,
+      "Sy_in3": 0.5905,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       54,
+       56
+      ]
+     }
+    ]
+   },
+   {
+    "name": "P1100",
+    "label": "Strut 1-5/8 x 1-5/8 14 ga",
+    "w": 1.625,
+    "h": 1.625,
+    "t": 0.075,
+    "gauge": 14,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 1.42,
+    "area_in2": 0.418,
+    "Ix_in4": 0.145,
+    "Iy_in4": 0.176,
+    "Sx_in3": 0.162,
+    "Sy_in3": 0.217,
+    "back_to_back": false,
+    "cg_from_back": 0.725,
+    "src": [
+     "s40",
+     "s41",
+     "s48",
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      30,
+      31,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B24",
+      "weight_lb_ft": 1.442,
+      "area_in2": 0.424,
+      "Ix_in4": 0.1494,
+      "Iy_in4": 0.1857,
+      "Sx_in3": 0.167,
+      "Sy_in3": 0.2286,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       49,
+       58,
+       59
+      ]
+     }
+    ]
+   },
+   {
+    "name": "P1101",
+    "label": "Strut 1-5/8 x 3-1/4 14 ga back-to-back",
+    "w": 1.625,
+    "h": 3.25,
+    "t": 0.075,
+    "gauge": 14,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 2.84,
+    "area_in2": 0.835,
+    "Ix_in4": 0.733,
+    "Iy_in4": 0.353,
+    "Sx_in3": 0.451,
+    "Sy_in3": 0.434,
+    "back_to_back": true,
+    "cg_from_back": 1.625,
+    "src": [
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      30,
+      31,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B24A",
+      "weight_lb_ft": 2.8,
+      "area_in2": 0.848,
+      "Ix_in4": 0.7514,
+      "Iy_in4": 0.3713,
+      "Sx_in3": 0.4624,
+      "Sy_in3": 0.457,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       58,
+       59
+      ]
+     }
+    ]
+   },
+   {
+    "name": "P2000",
+    "label": "Strut 1-5/8 x 1-5/8 16 ga",
+    "w": 1.625,
+    "h": 1.625,
+    "t": 0.06,
+    "gauge": 16,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 1.16,
+    "area_in2": 0.342,
+    "Ix_in4": 0.125,
+    "Iy_in4": 0.151,
+    "Sx_in3": 0.14,
+    "Sy_in3": 0.186,
+    "back_to_back": false,
+    "cg_from_back": 0.735,
+    "src": [
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      33,
+      34,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B26",
+      "weight_lb_ft": 1.234,
+      "area_in2": 0.363,
+      "Ix_in4": 0.1337,
+      "Iy_in4": 0.1564,
+      "Sx_in3": 0.1581,
+      "Sy_in3": 0.1925,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       49,
+       60,
+       61
+      ],
+      "note": "marked DISCONTINUED in the B-Line catalog"
+     }
+    ]
+   },
+   {
+    "name": "P2001",
+    "label": "Strut 1-5/8 x 3-1/4 16 ga back-to-back",
+    "w": 1.625,
+    "h": 3.25,
+    "t": 0.06,
+    "gauge": 16,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 2.32,
+    "area_in2": 0.684,
+    "Ix_in4": 0.618,
+    "Iy_in4": 0.302,
+    "Sx_in3": 0.381,
+    "Sy_in3": 0.372,
+    "back_to_back": true,
+    "cg_from_back": 1.625,
+    "src": [
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      33,
+      34,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B26A",
+      "weight_lb_ft": 2.24,
+      "area_in2": 0.726,
+      "Ix_in4": 0.7086,
+      "Iy_in4": 0.3128,
+      "Sx_in3": 0.4361,
+      "Sy_in3": 0.385,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       60,
+       61
+      ],
+      "note": "marked DISCONTINUED in the B-Line catalog"
+     }
+    ]
+   },
+   {
+    "name": "P3000",
+    "label": "Strut 1-5/8 x 1-3/8 12 ga",
+    "w": 1.625,
+    "h": 1.375,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 1.7,
+    "area_in2": 0.5,
+    "Ix_in4": 0.12,
+    "Iy_in4": 0.203,
+    "Sx_in3": 0.153,
+    "Sy_in3": 0.25,
+    "back_to_back": false,
+    "cg_from_back": 0.591,
+    "src": [
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      36,
+      37,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B32",
+      "weight_lb_ft": 1.733,
+      "area_in2": 0.51,
+      "Ix_in4": 0.1252,
+      "Iy_in4": 0.2098,
+      "Sx_in3": 0.1626,
+      "Sy_in3": 0.2582,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       49,
+       62,
+       63
+      ]
+     }
+    ]
+   },
+   {
+    "name": "P3001",
+    "label": "Strut 1-5/8 x 2-3/4 12 ga back-to-back",
+    "w": 1.625,
+    "h": 2.75,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 3.4,
+    "area_in2": 1.0,
+    "Ix_in4": 0.591,
+    "Iy_in4": 0.407,
+    "Sx_in3": 0.43,
+    "Sy_in3": 0.501,
+    "back_to_back": true,
+    "cg_from_back": 1.375,
+    "src": [
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      36,
+      37,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B32A",
+      "weight_lb_ft": 3.4,
+      "area_in2": 1.02,
+      "Ix_in4": 0.6238,
+      "Iy_in4": 0.4195,
+      "Sx_in3": 0.4537,
+      "Sy_in3": 0.5163,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       62,
+       63
+      ]
+     }
+    ]
+   },
+   {
+    "name": "P3300",
+    "label": "Strut 1-5/8 x 7/8 12 ga",
+    "w": 1.625,
+    "h": 0.875,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 1.34,
+    "area_in2": 0.395,
+    "Ix_in4": 0.037,
+    "Iy_in4": 0.143,
+    "Sx_in3": 0.072,
+    "Sy_in3": 0.176,
+    "back_to_back": false,
+    "cg_from_back": 0.36,
+    "src": [
+     "s35",
+     "s41",
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      39,
+      40,
+      62
+     ]
+    }
+   },
+   {
+    "name": "P3301",
+    "label": "Strut 1-5/8 x 1-3/4 12 ga back-to-back",
+    "w": 1.625,
+    "h": 1.75,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 2.69,
+    "area_in2": 0.79,
+    "Ix_in4": 0.176,
+    "Iy_in4": 0.285,
+    "Sx_in3": 0.201,
+    "Sy_in3": 0.351,
+    "back_to_back": true,
+    "cg_from_back": 0.875,
+    "src": [
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      39,
+      40,
+      62
+     ]
+    }
+   },
+   {
+    "name": "P4000",
+    "label": "Strut 1-5/8 x 13/16 16 ga",
+    "w": 1.625,
+    "h": 0.8125,
+    "t": 0.06,
+    "gauge": 16,
+    "slot_opening": 0.875,
+    "lip_depth": 0.25,
+    "inside_r": null,
+    "weight_lb_ft": 0.83,
+    "area_in2": 0.244,
+    "Ix_in4": 0.023,
+    "Iy_in4": 0.092,
+    "Sx_in3": 0.049,
+    "Sy_in3": 0.113,
+    "back_to_back": false,
+    "cg_from_back": 0.343,
+    "src": [
+     "s39",
+     "s41",
+     "s48",
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      42,
+      43,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B56",
+      "weight_lb_ft": 0.894,
+      "area_in2": 0.263,
+      "Ix_in4": 0.0241,
+      "Iy_in4": 0.0966,
+      "Sx_in3": 0.0546,
+      "Sy_in3": 0.1189,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       49,
+       70,
+       71
+      ],
+      "note": "marked DISCONTINUED in the B-Line catalog"
+     }
+    ]
+   },
+   {
+    "name": "P4001",
+    "label": "Strut 1-5/8 x 1-5/8 16 ga back-to-back (two 13/16)",
+    "w": 1.625,
+    "h": 1.625,
+    "t": 0.06,
+    "gauge": 16,
+    "slot_opening": 0.875,
+    "lip_depth": 0.25,
+    "inside_r": null,
+    "weight_lb_ft": 1.66,
+    "area_in2": 0.487,
+    "Ix_in4": 0.104,
+    "Iy_in4": 0.183,
+    "Sx_in3": 0.128,
+    "Sy_in3": 0.225,
+    "back_to_back": true,
+    "cg_from_back": 0.8125,
+    "src": [
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      42,
+      43,
+      62
+     ]
+    },
+    "note": "Area: 0.487 on the elements-of-section table (p43), 0.478 on the selection chart (p23): 0.487 kept.",
+    "alt": [
+     {
+      "part": "B-Line B56A",
+      "weight_lb_ft": 1.7,
+      "area_in2": 0.526,
+      "Ix_in4": 0.1205,
+      "Iy_in4": 0.1931,
+      "Sx_in3": 0.1484,
+      "Sy_in3": 0.2377,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       70,
+       71
+      ],
+      "note": "marked DISCONTINUED in the B-Line catalog"
+     }
+    ]
+   },
+   {
+    "name": "P4100",
+    "label": "Strut 1-5/8 x 13/16 14 ga",
+    "w": 1.625,
+    "h": 0.8125,
+    "t": 0.075,
+    "gauge": 14,
+    "slot_opening": 0.875,
+    "lip_depth": 0.25,
+    "inside_r": null,
+    "weight_lb_ft": 0.98,
+    "area_in2": 0.29,
+    "Ix_in4": 0.026,
+    "Iy_in4": 0.107,
+    "Sx_in3": 0.054,
+    "Sy_in3": 0.132,
+    "back_to_back": false,
+    "cg_from_back": 0.336,
+    "src": [
+     "s31",
+     "s38",
+     "s41",
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      45,
+      46,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "note": "older Unistrut catalog (s31): area .287, Ix .025, S .053; Atkore Unistrut page (s38) is used above",
+      "weight_lb_ft": 0.97,
+      "area_in2": 0.287,
+      "Ix_in4": 0.025,
+      "src": [
+       "s31"
+      ]
+     },
+     {
+      "part": "B-Line B54",
+      "weight_lb_ft": 1.016,
+      "area_in2": 0.299,
+      "Ix_in4": 0.0263,
+      "Iy_in4": 0.1106,
+      "Sx_in3": 0.056,
+      "Sy_in3": 0.1361,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       49,
+       68,
+       69
+      ]
+     }
+    ]
+   },
+   {
+    "name": "P4101",
+    "label": "Strut 1-5/8 x 1-5/8 14 ga back-to-back (two 13/16)",
+    "w": 1.625,
+    "h": 1.625,
+    "t": 0.075,
+    "gauge": 14,
+    "slot_opening": 0.875,
+    "lip_depth": 0.25,
+    "inside_r": null,
+    "weight_lb_ft": 1.97,
+    "area_in2": 0.579,
+    "Ix_in4": 0.117,
+    "Iy_in4": 0.214,
+    "Sx_in3": 0.143,
+    "Sy_in3": 0.264,
+    "back_to_back": true,
+    "cg_from_back": 0.8125,
+    "src": [
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      45,
+      46,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B54A",
+      "weight_lb_ft": 1.94,
+      "area_in2": 0.598,
+      "Ix_in4": 0.1226,
+      "Iy_in4": 0.2212,
+      "Sx_in3": 0.151,
+      "Sy_in3": 0.2722,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       68,
+       69
+      ]
+     }
+    ]
+   },
+   {
+    "name": "P4400",
+    "label": "Strut 1-5/8 x 1 12 ga",
+    "w": 1.625,
+    "h": 1.0,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 1.44,
+    "area_in2": 0.424,
+    "Ix_in4": 0.053,
+    "Iy_in4": 0.161,
+    "Sx_in3": 0.092,
+    "Sy_in3": 0.198,
+    "back_to_back": false,
+    "cg_from_back": 0.404,
+    "src": [
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      48,
+      49,
+      62
+     ]
+    },
+    "note": "17A prints the lip return 9/32 with 6.4 mm beside it (9/32 is 7.1 mm); 9/32 kept, as on every other 12 ga channel and on B-Line B42. The selection chart (p23) prints 2.89 lb/ft for P4400, the drawing page (p48) 1.44: 1.44 kept (area 0.424 x steel = 1.44).",
+    "alt": [
+     {
+      "part": "B-Line B42",
+      "weight_lb_ft": 1.468,
+      "area_in2": 0.432,
+      "Ix_in4": 0.0554,
+      "Iy_in4": 0.1645,
+      "Sx_in3": 0.0968,
+      "Sy_in3": 0.2025,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       49,
+       64,
+       65
+      ]
+     }
+    ]
+   },
+   {
+    "name": "P4401",
+    "label": "Strut 1-5/8 x 2 12 ga back-to-back",
+    "w": 1.625,
+    "h": 2.0,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 2.89,
+    "area_in2": 0.849,
+    "Ix_in4": 0.255,
+    "Iy_in4": 0.322,
+    "Sx_in3": 0.255,
+    "Sy_in3": 0.396,
+    "back_to_back": true,
+    "cg_from_back": 1.0,
+    "src": [
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      48,
+      49,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B42A",
+      "weight_lb_ft": 2.88,
+      "area_in2": 0.864,
+      "Ix_in4": 0.2689,
+      "Iy_in4": 0.3292,
+      "Sx_in3": 0.2689,
+      "Sy_in3": 0.4052,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       64,
+       65
+      ]
+     }
+    ]
+   },
+   {
+    "name": "P4520",
+    "label": "Strut 1-5/8 x 13/16 12 ga",
+    "w": 1.625,
+    "h": 0.8125,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 1.31,
+    "area_in2": 0.384,
+    "Ix_in4": 0.031,
+    "Iy_in4": 0.138,
+    "Sx_in3": 0.064,
+    "Sy_in3": 0.17,
+    "back_to_back": false,
+    "cg_from_back": 0.321,
+    "src": [
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      51,
+      52,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B52",
+      "weight_lb_ft": 1.313,
+      "area_in2": 0.386,
+      "Ix_in4": 0.032,
+      "Iy_in4": 0.1404,
+      "Sx_in3": 0.0673,
+      "Sy_in3": 0.1728,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       49,
+       66,
+       67
+      ]
+     }
+    ]
+   },
+   {
+    "name": "P4521",
+    "label": "Strut 1-5/8 x 1-5/8 12 ga back-to-back (two 13/16)",
+    "w": 1.625,
+    "h": 1.625,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 2.62,
+    "area_in2": 0.77,
+    "Ix_in4": 0.146,
+    "Iy_in4": 0.277,
+    "Sx_in3": 0.18,
+    "Sy_in3": 0.34,
+    "back_to_back": true,
+    "cg_from_back": 0.8125,
+    "src": [
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      51,
+      52,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B52A",
+      "weight_lb_ft": 2.54,
+      "area_in2": 0.773,
+      "Ix_in4": 0.1517,
+      "Iy_in4": 0.2809,
+      "Sx_in3": 0.1868,
+      "Sy_in3": 0.3457,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       66,
+       67
+      ]
+     }
+    ]
+   },
+   {
+    "name": "B52",
+    "label": "B-Line B52 1-5/8 x 13/16 12 ga (Unistrut P4520 equivalent)",
+    "w": 1.625,
+    "h": 0.8125,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 1.313,
+    "area_in2": 0.386,
+    "Ix_in4": 0.032,
+    "Iy_in4": 0.1404,
+    "back_to_back": false,
+    "src": [
+     "s48",
+     "s49",
+     "s55"
+    ],
+    "cg_from_back": 0.3366,
+    "Sx_in3": 0.0673,
+    "Sy_in3": 0.1728,
+    "pages": {
+     "bline_ss18": [
+      49,
+      66,
+      67
+     ]
+    }
+   },
+   {
+    "name": "P5000",
+    "label": "Strut 1-5/8 x 3-1/4 12 ga single deep channel",
+    "w": 1.625,
+    "h": 3.25,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 3.05,
+    "area_in2": 0.897,
+    "Ix_in4": 1.098,
+    "Iy_in4": 0.433,
+    "Sx_in3": 0.627,
+    "Sy_in3": 0.533,
+    "back_to_back": false,
+    "cg_from_back": 1.5,
+    "src": [
+     "s37",
+     "s41",
+     "s48",
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      54,
+      55,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B11",
+      "weight_lb_ft": 3.059,
+      "area_in2": 0.9,
+      "Ix_in4": 1.1203,
+      "Iy_in4": 0.4357,
+      "Sx_in3": 0.6472,
+      "Sy_in3": 0.5362,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       49,
+       50
+      ]
+     }
+    ]
+   },
+   {
+    "name": "P5001",
+    "label": "Strut 1-5/8 x 6-1/2 12 ga back-to-back",
+    "w": 1.625,
+    "h": 6.5,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 6.1,
+    "area_in2": 1.793,
+    "Ix_in4": 6.227,
+    "Iy_in4": 0.866,
+    "Sx_in3": 1.916,
+    "Sy_in3": 1.066,
+    "back_to_back": true,
+    "cg_from_back": 3.25,
+    "src": [
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      54,
+      55,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B11A",
+      "weight_lb_ft": 6.1,
+      "area_in2": 1.8,
+      "Ix_in4": 6.3931,
+      "Iy_in4": 0.8714,
+      "Sx_in3": 1.9671,
+      "Sy_in3": 1.0725,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       50,
+       51
+      ]
+     }
+    ]
+   },
+   {
+    "name": "P5500",
+    "label": "Strut 1-5/8 x 2-7/16 12 ga",
+    "w": 1.625,
+    "h": 2.4375,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 2.47,
+    "area_in2": 0.726,
+    "Ix_in4": 0.522,
+    "Iy_in4": 0.334,
+    "Sx_in3": 0.39,
+    "Sy_in3": 0.411,
+    "back_to_back": false,
+    "cg_from_back": 1.102,
+    "src": [
+     "s36",
+     "s41",
+     "s48",
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      57,
+      58,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B12",
+      "weight_lb_ft": 2.484,
+      "area_in2": 0.731,
+      "Ix_in4": 0.5349,
+      "Iy_in4": 0.3377,
+      "Sx_in3": 0.4061,
+      "Sy_in3": 0.4156,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       49,
+       52,
+       53
+      ]
+     }
+    ]
+   },
+   {
+    "name": "P5501",
+    "label": "Strut 1-5/8 x 4-7/8 12 ga back-to-back",
+    "w": 1.625,
+    "h": 4.875,
+    "t": 0.105,
+    "gauge": 12,
+    "slot_opening": 0.875,
+    "lip_depth": 0.28125,
+    "inside_r": null,
+    "weight_lb_ft": 4.94,
+    "area_in2": 1.452,
+    "Ix_in4": 2.805,
+    "Iy_in4": 0.669,
+    "Sx_in3": 1.151,
+    "Sy_in3": 0.823,
+    "back_to_back": true,
+    "cg_from_back": 2.4375,
+    "src": [
+     "s54"
+    ],
+    "pages": {
+     "unistrut_17a": [
+      23,
+      57,
+      58,
+      62
+     ]
+    },
+    "alt": [
+     {
+      "part": "B-Line B12A",
+      "weight_lb_ft": 4.94,
+      "area_in2": 1.462,
+      "Ix_in4": 2.9036,
+      "Iy_in4": 0.6756,
+      "Sx_in3": 1.1915,
+      "Sy_in3": 0.8315,
+      "src": [
+       "s55"
+      ],
+      "pages": [
+       52,
+       53
+      ]
+     }
+    ]
+   }
+  ],
+  "slotted_backs": {
+   "note": "All patterns are punched in the closed back web on the channel centreline (Unistrut P1000T: beam loads x 0.85 for the T pattern). Slot long dimension runs along the channel length.",
+   "S_T_slotted": {
+    "slot_w": 0.5625,
+    "slot_l": 1.125,
+    "pitch": 2.0,
+    "face": "back",
+    "weight_note": "P1000T 1.85 lb/ft (185 lb/100 ft)",
+    "src": [
+     "s32",
+     "s48",
+     "s49"
+    ],
+    "verify": true,
+    "verify_fields": [
+     "slot_w",
+     "slot_l"
+    ],
+    "verify_note": "B-Line prints '9/16 x 1-1/8 slots on 2 in centers'; the Elliott copy of the Unistrut sheet lists the two numbers in the opposite order",
+    "published_weights": {
+     "P1000": 1.85
+    }
+   },
+   "H_round_holes": {
+    "dia": 0.5625,
+    "pitch": 1.875,
+    "face": "back",
+    "src": [
+     "s46",
+     "s48",
+     "s49"
+    ],
+    "note": "Unistrut P3000HS / B-Line H 1-7/8: 9/16 dia holes on 1-7/8 in centers (Unistrut P1000H3 = holes on three sides, spacing not stated)"
+   },
+   "SL_long_slot": {
+    "slot_w": 0.40625,
+    "slot_l": 3.0,
+    "pitch": 4.0,
+    "face": "back",
+    "src": [
+     "s43",
+     "s48"
+    ],
+    "note": "13/32 x 3 slots, 4 in on center (3/8 in rod); B-Line lists 13/32 x 3 slots too"
+   },
+   "DS_double_slot": {
+    "slot_w": 0.875,
+    "slot_l": 2.75,
+    "pitch": 3.5,
+    "face": "back (second continuous-type slot with in-turned lips)",
+    "src": [
+     "s45"
+    ],
+    "verify": true,
+    "verify_fields": [
+     "slot_w",
+     "slot_l",
+     "pitch"
+    ],
+    "verify_note": "single product-page sentence: slots 7/8 wide x 2-3/4 long with in-turned lips, 3-1/2 on center"
+   },
+   "KO_knockout": {
+    "dia": 0.875,
+    "pitch": 6.0,
+    "face": "back",
+    "src": [
+     "s44",
+     "s49"
+    ],
+    "note": "7/8 dia knockouts on 6 in centers (Unistrut P1000KO, B-Line KO6)"
+   },
+   "half_slot": null,
+   "half_slot_note": "B-Line 'SH' half-slot and the MFMA half-slot spacing could not be read from the Eaton text layer (only the 1/4 in length tolerance note). Unistrut 'HS' is NOT a half slot: it is the 9/16 dia / 1-7/8 in hole pattern. verify before modelling a half-slot back."
+  },
+  "notes": "Channel outline (validated): width 1.625, slot opening 7/8 (.875), flat face lips 3/8 each side ((1.625 - .875)/2), then the lips turn back into the channel 9/32 (.28125; B-Line labels it 'lip 9/32 (7.1 mm)', Unistrut P1000/P1001 print 9/32; P4100 prints 1/4) measured from the face plane. Nominal wall: 12 ga .105 (Unistrut 'nominal thickness of 12 gage strip steel is .105'), 14 ga .075; 16 ga ~.060 (B-Line lists 1.5 mm; verify). inside_r is NOT published anywhere I could read. A thin-wall model (t, .875 slot, 3/8 face lips, 9/32 returns, inside radius 0.05 in) reproduces the published area / Ix / Iy of P1000, P3000, P3300, P5000, P5500 within ~1% (P1100 Iy within 3%, P4100 within 1-2%); with radius 0 the model is 2.5% heavy, with 0.105 it is 3% light, so the true inside radius is about 0.05 in (derived, verify). B-Line B22 fits a sharper bend (~0.025 in). Ix = axis 1-1 (horizontal, parallel to the back, I/S gives the .915 / .710 centroid labels on the Unistrut P1000 drawing); Iy = axis 2-2 (vertical through the slot centre). cg_from_back values are the drawing labels (P1000 .710, P4100 .333, B-Line B52 .3366). Naming vs your list: Unistrut's own chart lists P4000 as 16 ga (not 12) and P3300 as 12 ga x 7/8 in deep (not 14 ga). The 14 ga shallow channel is P4100 (B-Line B54); the 12 ga 13/16 channel is B-Line B52 (Unistrut P4520, special order, no data found). 14 ga 1-5/8 deep = P1100 (B-Line B24). B-Line cross reference: B22 = P1000, B22A = P1001, B24 = P1100, B32 = P3000, B11 = P5000, B12 = P5500, B52 = 13/16 12 ga, B54 = 13/16 14 ga. Atkore Unistrut web pages and the older Unistrut catalog differ in the 3rd decimal (P1001 1.111 vs 1.112, P4100 .290 vs .287). B-Line section values run 1-3% above Unistrut for the same channel (B22 .562 / .1912 vs P1000 .555 / .185). Weights flagged verify are area x 0.2836 x 12 (published weight/area ratios are 3.38-3.43 lb/ft per in2). Power-Strut catalog itself not reachable (site needs permission); only distributor weights for PS 200 (1.89) and PS 200 2T3 (3.78) were read. MFMA-4 tables were not reachable.",
+  "bend_r_derived": 0.05,
+  "bend_r_note": "inside bend radius not published; 0.05 in reproduces the published areas / Ix / Iy within about 1% (see notes)",
+  "catalog_note": "Every channel above checked against Unistrut General Engineering Catalog 17A (s54: weights, areas, moments of inertia and section moduli from its elements-of-section tables; lips and centroids from its drawings) and the B-Line equivalents against B-Line SS-18 (s55). B-Line equivalents are the same height and gauge; B-Line prints its own numbers, kept under alt."
+ }
+}

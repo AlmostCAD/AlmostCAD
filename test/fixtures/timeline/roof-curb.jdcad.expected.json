@@ -1,0 +1,44 @@
+{
+ "made": "AlmostCAD 0.102.0 (main at 3c7c014) opening test/fixtures/timeline/roof-curb.jdcad",
+ "steps": [
+  {
+   "id": "sketch_lq9570033d",
+   "name": "Sketch1",
+   "type": "sketch",
+   "status": "ok"
+  },
+  {
+   "id": "extrude_lq9810048p",
+   "name": "Extrude1",
+   "type": "extrude",
+   "status": "ok"
+  }
+ ],
+ "bodies": [
+  {
+   "id": "extrude_lq9810048p",
+   "kind": "solid",
+   "volume": 24.999999999999993,
+   "area": 114.99999999999997,
+   "center": [
+    5,
+    2.5,
+    0.25000000000000006
+   ],
+   "bbox": {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     10,
+     5,
+     0.5
+    ]
+   },
+   "faces": 6,
+   "edges": 12
+  }
+ ]
+}

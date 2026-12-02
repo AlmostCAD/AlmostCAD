@@ -1,0 +1,55 @@
+AlmostCAD
+Copyright 2026 AlmostWorks
+
+AlmostCAD's own source code, and the help text in help/, are licensed under the Apache License, Version 2.0 (see
+LICENSE). The AlmostCAD name, logo, swirl and brand images are not covered by that license: see TRADEMARKS.md.
+
+AlmostCAD carries no standards tables. The shop types its own hanger tables, from its own book, into the program.
+
+This product includes software written by others, under their own licenses. THIRD-PARTY-NOTICES.txt (built by
+tools/notices.mjs into dist/THIRD-PARTY-NOTICES.txt and shipped with the program: Help > About > Open-source licenses)
+lists each one with its license text and, for the two libraries under the GNU Lesser General Public License, where
+their source is. The notices that the Apache License, Version 2.0, section 4(d), asks to be passed on follow.
+
+-------------------------------------------------------------------------------
+BimCraft (duct sizing and the duct network, in src/takeoff/sizing.js, network.js and pressure.js)
+-------------------------------------------------------------------------------
+BimCraft
+Copyright 2026 The Data Design Group, Inc.
+
+This product is licensed under the Apache License, Version 2.0.
+
+-------------------------------------------------------------------------------
+CadCraft (the DWG reader in src/jdtakeoff/engine/ccdwg)
+-------------------------------------------------------------------------------
+CadCraft
+Copyright 2026 The Data Design Group, Inc.
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+It uses third-party software under their own permissive licenses: see THIRD_PARTY.md.
+
+CadCraft and the names of the apps in the CadCraft family are trademarks of The Data Design Group, Inc.
+The Apache License does not grant permission to use them (section 6); a fork must use another name.
+
+-------------------------------------------------------------------------------
+MutinyBIM (the building engine in vendor/bim, and the files named in src/takeoff/losses.js and air.js)
+-------------------------------------------------------------------------------
+MutinyBIM
+Copyright 2026 PermitZIP
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The MutinyBIM name, logo, wordmark, icon and illustration are trademarks and
+artwork of their owner. They are not licensed under the Apache License.
+
+-------------------------------------------------------------------------------
+rvt-rs (the Revit file reader in vendor/rvt)
+-------------------------------------------------------------------------------
+rvt-rs
+Copyright 2026 Griffin Long
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+"Autodesk" and "Revit" are registered trademarks of Autodesk, Inc. This project is not affiliated with, endorsed by,
+or sponsored by Autodesk. All references to "Autodesk" and "Revit" in this project are nominative fair use: they
+identify the file format this reader parses.

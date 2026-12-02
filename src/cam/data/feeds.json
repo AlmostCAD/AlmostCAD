@@ -1,0 +1,50 @@
+{
+  "note": "Starting feeds and speeds by material (inches): sfm = surface feet per minute (rpm = sfm x 3.82 / diameter), chip = chip load per tooth by tool diameter ([diameter, inches per tooth], read between rows), drillIpr = drill feed per revolution by diameter, tapSfm = tapping speed, turn = lathe surface speed and feeds per revolution, doc = depth of cut. Handbook starting points for rigid machines: check with the tool maker, and save the shop's own in the Tool Library (verify: true).",
+  "verify": true,
+  "materials": {
+    "aluminum": {
+      "name": "Aluminum (6061)",
+      "sfm": { "carbide": 800, "hss": 250 },
+      "chip": [[0.0625, 0.0005], [0.125, 0.001], [0.25, 0.002], [0.5, 0.004], [0.75, 0.005], [1, 0.006], [2, 0.006]],
+      "drillSfm": { "carbide": 300, "hss": 200 },
+      "drillIpr": [[0.125, 0.002], [0.25, 0.004], [0.5, 0.007], [1, 0.012]],
+      "tapSfm": 50,
+      "turn": { "sfm": 900, "roughIpr": 0.010, "finishIpr": 0.004, "doc": 0.100, "grooveIpr": 0.002, "partIpr": 0.002 }
+    },
+    "steel": {
+      "name": "Mild steel (1018)",
+      "sfm": { "carbide": 400, "hss": 90 },
+      "chip": [[0.0625, 0.0003], [0.125, 0.0005], [0.25, 0.001], [0.5, 0.002], [0.75, 0.0025], [1, 0.003], [2, 0.004]],
+      "drillSfm": { "carbide": 250, "hss": 80 },
+      "drillIpr": [[0.125, 0.001], [0.25, 0.003], [0.5, 0.005], [1, 0.008]],
+      "tapSfm": 30,
+      "turn": { "sfm": 550, "roughIpr": 0.008, "finishIpr": 0.004, "doc": 0.080, "grooveIpr": 0.0015, "partIpr": 0.0015 }
+    },
+    "stainless": {
+      "name": "Stainless steel (304)",
+      "sfm": { "carbide": 250, "hss": 50 },
+      "chip": [[0.0625, 0.0002], [0.125, 0.0004], [0.25, 0.0008], [0.5, 0.0015], [0.75, 0.002], [1, 0.0025], [2, 0.003]],
+      "drillSfm": { "carbide": 150, "hss": 40 },
+      "drillIpr": [[0.125, 0.001], [0.25, 0.002], [0.5, 0.004], [1, 0.006]],
+      "tapSfm": 15,
+      "turn": { "sfm": 400, "roughIpr": 0.007, "finishIpr": 0.003, "doc": 0.060, "grooveIpr": 0.0012, "partIpr": 0.0012 }
+    },
+    "plastic": {
+      "name": "Plastic (acetal, HDPE)",
+      "sfm": { "carbide": 1000, "hss": 500 },
+      "chip": [[0.0625, 0.001], [0.125, 0.002], [0.25, 0.004], [0.5, 0.006], [0.75, 0.007], [1, 0.008], [2, 0.010]],
+      "drillSfm": { "carbide": 400, "hss": 300 },
+      "drillIpr": [[0.125, 0.003], [0.25, 0.005], [0.5, 0.008], [1, 0.012]],
+      "tapSfm": 60,
+      "turn": { "sfm": 1000, "roughIpr": 0.012, "finishIpr": 0.005, "doc": 0.120, "grooveIpr": 0.003, "partIpr": 0.003 }
+    }
+  },
+  "passes": {
+    "note": "Default step-overs and step-downs as fractions of the tool diameter, by operation family.",
+    "adaptive": { "load": 0.15, "stepdown": 2.0 },
+    "pocket": { "stepover": 0.45, "stepdown": 0.5 },
+    "contour": { "stepdown": 0.5 },
+    "face": { "stepover": 0.7, "stepdown": 0.1 },
+    "finish3d": { "stepover": 0.1 }
+  }
+}

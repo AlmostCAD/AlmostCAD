@@ -1,0 +1,42 @@
+{
+  "note": "The MANUFACTURE workspace's machine library: generic machines a shop starts from (inches, inches per minute, seconds). Travel is what each axis moves; a mill's spindle nose to table distance is the Z room; a lathe's X is on the radius. Starting points: check them against the machine's own manual before a program runs (verify: true).",
+  "verify": true,
+  "mills": [
+    {
+      "id": "vmc-30", "name": "3-axis VMC (30 x 16 x 20)", "kind": "mill", "post": "fanuc",
+      "travel": { "x": 30, "y": 16, "z": 20 }, "noseToTable": [4, 24], "table": { "x": 36, "y": 14 },
+      "maxRpm": 8100, "rapid": 1000, "maxFeed": 650, "toolChange": 4.5, "pockets": 20, "coolant": ["flood", "mist", "air", "off"],
+      "home": { "x": 15, "y": 8 }
+    },
+    {
+      "id": "vmc-20", "name": "3-axis VMC (20 x 16 x 20), high speed", "kind": "mill", "post": "haas",
+      "travel": { "x": 20, "y": 16, "z": 20 }, "noseToTable": [4, 24], "table": { "x": 26, "y": 14 },
+      "maxRpm": 12000, "rapid": 1400, "maxFeed": 800, "toolChange": 3.5, "pockets": 24, "coolant": ["flood", "mist", "air", "off"],
+      "home": { "x": 10, "y": 8 }
+    },
+    {
+      "id": "knee-cnc", "name": "CNC knee mill (16 x 9 x 5)", "kind": "mill", "post": "linuxcnc",
+      "travel": { "x": 16, "y": 9, "z": 5 }, "noseToTable": [2, 16], "table": { "x": 26, "y": 9 },
+      "maxRpm": 4200, "rapid": 200, "maxFeed": 100, "toolChange": 30, "pockets": 0, "coolant": ["flood", "mist", "off"],
+      "home": { "x": 8, "y": 4.5 }
+    },
+    {
+      "id": "router-24", "name": "Benchtop router (24 x 24 x 4)", "kind": "mill", "post": "grbl",
+      "travel": { "x": 24, "y": 24, "z": 4 }, "noseToTable": [1, 6], "table": { "x": 24, "y": 24 },
+      "maxRpm": 24000, "rapid": 200, "maxFeed": 150, "toolChange": 60, "pockets": 0, "coolant": ["air", "off"],
+      "home": { "x": 12, "y": 12 }
+    }
+  ],
+  "lathes": [
+    {
+      "id": "lathe-10", "name": "2-axis lathe (10\" chuck)", "kind": "turn", "post": "fanuc-lathe",
+      "travel": { "x": 8, "z": 20 }, "swing": 16, "maxRpm": 4000, "rapid": 800, "maxFeed": 200, "toolChange": 1, "stations": 12,
+      "chuck": { "od": 10, "jawLength": 1.25 }, "coolant": ["flood", "off"]
+    },
+    {
+      "id": "lathe-8", "name": "2-axis lathe (8\" chuck), small", "kind": "turn", "post": "fanuc-lathe",
+      "travel": { "x": 6, "z": 14 }, "swing": 12, "maxRpm": 5000, "rapid": 600, "maxFeed": 150, "toolChange": 1, "stations": 8,
+      "chuck": { "od": 8, "jawLength": 1 }, "coolant": ["flood", "off"]
+    }
+  ]
+}

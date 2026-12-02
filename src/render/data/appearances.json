@@ -1,0 +1,111 @@
+{
+  "schema": "jdcad.appearance/1",
+  "about": "JDcad's appearance library: how a finish looks (Appearances), apart from what a body is made of (Physical Material). Colours are sRGB hex; for metals the colour is the measured reflectance at normal incidence. Lengths in inches. Lobe fields carry glTF's names, so a record maps one to one onto three.js MeshPhysicalMaterial, the path tracer and glTF. Measured metal colours and IORs: Physically Based database (physicallybased.info, CC0 1.0). Roughness, clearcoat and anisotropy of the shop finishes are engineering estimates, tuned by eye; no published source gives them. anisotropy takes effect once bodies carry texture coordinates (Texture Map Controls).",
+  "categories": [
+    ["Metal", "Aluminum"], ["Metal", "Steel"], ["Metal", "Galvanized and Plated"], ["Metal", "Stainless"],
+    ["Metal", "Copper Alloys"], ["Metal", "Other"], ["Paint", "Powder Coat"], ["Paint", "Primer"],
+    ["Plastic"], ["Rubber"], ["Glass"], ["Other"]
+  ],
+  "appearances": [
+    { "id": "metal.aluminum.mill", "name": "Aluminum - Mill Finish", "category": ["Metal", "Aluminum"], "family": "metal", "color": "#f5f6f6", "metalness": 1, "roughness": 0.38, "anisotropy": 0.1, "source": "pb:Aluminum" },
+    { "id": "metal.aluminum.brushed", "name": "Aluminum - Brushed", "category": ["Metal", "Aluminum"], "family": "metal", "color": "#f0f1f1", "metalness": 1, "roughness": 0.32, "anisotropy": 0.6, "source": "pb:Aluminum" },
+    { "id": "metal.aluminum.satin", "name": "Aluminum - Satin", "category": ["Metal", "Aluminum"], "family": "metal", "color": "#e9ebeb", "metalness": 1, "roughness": 0.5, "source": "pb:Aluminum" },
+    { "id": "metal.aluminum.polished", "name": "Aluminum - Polished", "category": ["Metal", "Aluminum"], "family": "metal", "color": "#f5f6f6", "metalness": 1, "roughness": 0.08, "source": "pb:Aluminum" },
+    { "id": "metal.aluminum.anodized-clear", "name": "Aluminum - Anodized Clear", "category": ["Metal", "Aluminum"], "family": "metal", "color": "#dfe2e4", "metalness": 1, "roughness": 0.3, "source": "estimate" },
+    { "id": "metal.aluminum.anodized-black", "name": "Aluminum - Anodized Black", "category": ["Metal", "Aluminum"], "family": "metal", "color": "#2e3033", "metalness": 0.9, "roughness": 0.35, "source": "estimate" },
+    { "id": "metal.aluminum.anodized-red", "name": "Aluminum - Anodized Red", "category": ["Metal", "Aluminum"], "family": "metal", "color": "#cb0000", "metalness": 1, "roughness": 0.3, "source": "pb:Aluminum (Anodized Red)" },
+    { "id": "metal.aluminum.anodized-blue", "name": "Aluminum - Anodized Blue", "category": ["Metal", "Aluminum"], "family": "metal", "color": "#2457b8", "metalness": 1, "roughness": 0.3, "source": "estimate" },
+    { "id": "metal.aluminum.hardcoat", "name": "Aluminum - Hard Anodized", "category": ["Metal", "Aluminum"], "family": "metal", "color": "#4a4d51", "metalness": 0.75, "roughness": 0.5, "source": "estimate" },
+
+    { "id": "metal.steel.satin", "name": "Steel - Satin", "category": ["Metal", "Steel"], "family": "metal", "color": "#c0bebb", "metalness": 1, "roughness": 0.45, "source": "pb:Iron" },
+    { "id": "metal.steel.hot-rolled", "name": "Steel - Hot Rolled (Mill Scale)", "category": ["Metal", "Steel"], "family": "metal", "color": "#6d747c", "metalness": 0.3, "roughness": 0.62, "source": "estimate" },
+    { "id": "metal.steel.cold-rolled", "name": "Steel - Cold Rolled", "category": ["Metal", "Steel"], "family": "metal", "color": "#c0bebb", "metalness": 1, "roughness": 0.35, "source": "pb:Iron" },
+    { "id": "metal.steel.polished", "name": "Steel - Polished", "category": ["Metal", "Steel"], "family": "metal", "color": "#c0bebb", "metalness": 1, "roughness": 0.08, "source": "pb:Iron" },
+    { "id": "metal.steel.hardened", "name": "Steel - Hardened", "category": ["Metal", "Steel"], "family": "metal", "color": "#8e939a", "metalness": 1, "roughness": 0.5, "source": "estimate" },
+    { "id": "metal.steel.blued", "name": "Steel - Blued (Spring)", "category": ["Metal", "Steel"], "family": "metal", "color": "#3e4856", "metalness": 0.85, "roughness": 0.4, "source": "estimate" },
+    { "id": "metal.steel.black-oxide", "name": "Steel - Black Oxide", "category": ["Metal", "Steel"], "family": "metal", "color": "#25272a", "metalness": 0.7, "roughness": 0.45, "clearcoat": 0.2, "clearcoatRoughness": 0.3, "source": "estimate" },
+    { "id": "metal.steel.chrome", "name": "Steel - Hard Chrome", "category": ["Metal", "Steel"], "family": "metal", "color": "#d3d8da", "metalness": 1, "roughness": 0.05, "source": "pb:Chromium" },
+    { "id": "metal.steel.weld", "name": "Steel - Weld Bead", "category": ["Metal", "Steel"], "family": "metal", "color": "#8a8d90", "metalness": 1, "roughness": 0.6, "source": "estimate" },
+    { "id": "metal.cast-iron", "name": "Cast Iron - Raw", "category": ["Metal", "Steel"], "family": "metal", "color": "#6d7074", "metalness": 0.9, "roughness": 0.65, "source": "estimate" },
+
+    { "id": "metal.galvanized.regular", "name": "Galvanized - Regular Spangle", "category": ["Metal", "Galvanized and Plated"], "family": "metal", "color": "#e8edef", "metalness": 1, "roughness": 0.42, "source": "pb:Zinc" },
+    { "id": "metal.galvanized.minimized", "name": "Galvanized - Minimized Spangle", "category": ["Metal", "Galvanized and Plated"], "family": "metal", "color": "#dfe4e6", "metalness": 1, "roughness": 0.48, "source": "pb:Zinc" },
+    { "id": "metal.galvanized.paint-grip", "name": "Galvanneal (Paint Grip)", "category": ["Metal", "Galvanized and Plated"], "family": "metal", "color": "#b9bdc0", "metalness": 0.9, "roughness": 0.68, "source": "estimate" },
+    { "id": "metal.plated.zinc-clear", "name": "Zinc Plated - Clear", "category": ["Metal", "Galvanized and Plated"], "family": "metal", "color": "#dfe6ea", "metalness": 1, "roughness": 0.3, "source": "pb:Zinc" },
+    { "id": "metal.plated.zinc-yellow", "name": "Zinc Plated - Yellow", "category": ["Metal", "Galvanized and Plated"], "family": "metal", "color": "#d1b25a", "metalness": 1, "roughness": 0.3, "iridescence": 0.4, "iridescenceIOR": 1.3, "source": "estimate" },
+    { "id": "metal.plated.nickel", "name": "Nickel Plated", "category": ["Metal", "Galvanized and Plated"], "family": "metal", "color": "#d9d1c6", "metalness": 1, "roughness": 0.2, "source": "pb:Nickel" },
+
+    { "id": "metal.stainless.2b", "name": "Stainless - 2B Mill", "category": ["Metal", "Stainless"], "family": "metal", "color": "#d6d1cb", "metalness": 1, "roughness": 0.24, "source": "pb:Stainless Steel" },
+    { "id": "metal.stainless.no4", "name": "Stainless - #4 Brushed", "category": ["Metal", "Stainless"], "family": "metal", "color": "#d6d1cb", "metalness": 1, "roughness": 0.36, "anisotropy": 0.6, "source": "pb:Stainless Steel" },
+    { "id": "metal.stainless.no8", "name": "Stainless - #8 Mirror", "category": ["Metal", "Stainless"], "family": "metal", "color": "#d6d1cb", "metalness": 1, "roughness": 0.04, "source": "pb:Stainless Steel" },
+    { "id": "metal.stainless.bead", "name": "Stainless - Bead Blasted", "category": ["Metal", "Stainless"], "family": "metal", "color": "#cfcac4", "metalness": 1, "roughness": 0.55, "source": "pb:Stainless Steel" },
+
+    { "id": "metal.brass.polished", "name": "Brass - Polished", "category": ["Metal", "Copper Alloys"], "family": "metal", "color": "#f5e4ae", "metalness": 1, "roughness": 0.15, "source": "pb:Brass" },
+    { "id": "metal.brass.satin", "name": "Brass - Satin", "category": ["Metal", "Copper Alloys"], "family": "metal", "color": "#efdaa2", "metalness": 1, "roughness": 0.4, "source": "pb:Brass" },
+    { "id": "metal.bronze", "name": "Bronze - Satin", "category": ["Metal", "Copper Alloys"], "family": "metal", "color": "#d9a877", "metalness": 1, "roughness": 0.4, "source": "estimate" },
+    { "id": "metal.copper", "name": "Copper - Satin", "category": ["Metal", "Copper Alloys"], "family": "metal", "color": "#f7cfbf", "metalness": 1, "roughness": 0.35, "source": "pb:Copper" },
+    { "id": "metal.titanium", "name": "Titanium - Satin", "category": ["Metal", "Other"], "family": "metal", "color": "#b1aaa2", "metalness": 1, "roughness": 0.4, "source": "pb:Titanium" },
+
+    { "id": "paint.powder.gloss-black", "name": "Powder Coat - Gloss Black", "category": ["Paint", "Powder Coat"], "family": "paint", "color": "#151515", "metalness": 0, "roughness": 0.12, "clearcoat": 1, "clearcoatRoughness": 0.06, "source": "estimate" },
+    { "id": "paint.powder.satin-black", "name": "Powder Coat - Satin Black", "category": ["Paint", "Powder Coat"], "family": "paint", "color": "#181818", "metalness": 0, "roughness": 0.45, "clearcoat": 0.3, "clearcoatRoughness": 0.4, "source": "estimate" },
+    { "id": "paint.powder.texture-black", "name": "Powder Coat - Textured Black", "category": ["Paint", "Powder Coat"], "family": "paint", "color": "#1b1b1b", "metalness": 0, "roughness": 0.72, "source": "estimate" },
+    { "id": "paint.powder.gloss-white", "name": "Powder Coat - Gloss White", "category": ["Paint", "Powder Coat"], "family": "paint", "color": "#f1f1ee", "metalness": 0, "roughness": 0.12, "clearcoat": 1, "clearcoatRoughness": 0.06, "source": "estimate" },
+    { "id": "paint.powder.safety-yellow", "name": "Powder Coat - Safety Yellow", "category": ["Paint", "Powder Coat"], "family": "paint", "color": "#f2c200", "metalness": 0, "roughness": 0.2, "clearcoat": 0.8, "clearcoatRoughness": 0.08, "source": "estimate" },
+    { "id": "paint.powder.safety-red", "name": "Powder Coat - Safety Red", "category": ["Paint", "Powder Coat"], "family": "paint", "color": "#c4161c", "metalness": 0, "roughness": 0.2, "clearcoat": 0.8, "clearcoatRoughness": 0.08, "source": "estimate" },
+    { "id": "paint.powder.safety-orange", "name": "Powder Coat - Safety Orange", "category": ["Paint", "Powder Coat"], "family": "paint", "color": "#ee6a1a", "metalness": 0, "roughness": 0.2, "clearcoat": 0.8, "clearcoatRoughness": 0.08, "source": "estimate" },
+    { "id": "paint.powder.machine-gray", "name": "Powder Coat - Machine Gray", "category": ["Paint", "Powder Coat"], "family": "paint", "color": "#5f6872", "metalness": 0, "roughness": 0.35, "clearcoat": 0.5, "clearcoatRoughness": 0.2, "source": "estimate" },
+    { "id": "paint.powder.gloss-blue", "name": "Powder Coat - Gloss Blue", "category": ["Paint", "Powder Coat"], "family": "paint", "color": "#1d4e9c", "metalness": 0, "roughness": 0.15, "clearcoat": 1, "clearcoatRoughness": 0.06, "source": "estimate" },
+    { "id": "paint.powder.gloss-green", "name": "Powder Coat - Gloss Green", "category": ["Paint", "Powder Coat"], "family": "paint", "color": "#1f6b3a", "metalness": 0, "roughness": 0.15, "clearcoat": 1, "clearcoatRoughness": 0.06, "source": "estimate" },
+    { "id": "paint.primer.gray", "name": "Primer - Gray", "category": ["Paint", "Primer"], "family": "paint", "color": "#8c9094", "metalness": 0, "roughness": 0.8, "source": "estimate" },
+    { "id": "paint.primer.red-oxide", "name": "Primer - Red Oxide", "category": ["Paint", "Primer"], "family": "paint", "color": "#7a3324", "metalness": 0, "roughness": 0.8, "source": "estimate" },
+
+    { "id": "plastic.acetal-white", "name": "Acetal - White", "category": ["Plastic"], "family": "plastic", "color": "#ece9e0", "metalness": 0, "roughness": 0.35, "ior": 1.48, "source": "estimate" },
+    { "id": "plastic.acetal-black", "name": "Acetal - Black", "category": ["Plastic"], "family": "plastic", "color": "#1b1b1b", "metalness": 0, "roughness": 0.35, "ior": 1.48, "source": "estimate" },
+    { "id": "plastic.nylon", "name": "Nylon - Natural", "category": ["Plastic"], "family": "plastic", "color": "#efeee8", "metalness": 0, "roughness": 0.4, "source": "estimate" },
+    { "id": "plastic.uhmw", "name": "UHMW - White", "category": ["Plastic"], "family": "plastic", "color": "#f4f4f1", "metalness": 0, "roughness": 0.45, "source": "estimate" },
+    { "id": "plastic.urethane-amber", "name": "Urethane - Amber", "category": ["Plastic"], "family": "plastic", "color": "#d9922b", "metalness": 0, "roughness": 0.35, "source": "estimate" },
+    { "id": "plastic.bearing-yellow", "name": "Bearing Plastic - Yellow", "category": ["Plastic"], "family": "plastic", "color": "#e3d9b8", "metalness": 0, "roughness": 0.4, "source": "estimate" },
+    { "id": "plastic.matte-black", "name": "Plastic - Matte Black", "category": ["Plastic"], "family": "plastic", "color": "#1c1c1c", "metalness": 0, "roughness": 0.6, "source": "estimate" },
+    { "id": "plastic.vinyl-red", "name": "Vinyl - Red", "category": ["Plastic"], "family": "plastic", "color": "#c62a32", "metalness": 0, "roughness": 0.5, "source": "estimate" },
+
+    { "id": "rubber.black", "name": "Rubber - Black", "category": ["Rubber"], "family": "rubber", "color": "#2a2a2a", "metalness": 0, "roughness": 0.75, "source": "pb:Tire" },
+    { "id": "rubber.neoprene-gray", "name": "Rubber - Neoprene Gray", "category": ["Rubber"], "family": "rubber", "color": "#3b3e41", "metalness": 0, "roughness": 0.8, "source": "estimate" },
+
+    { "id": "glass.clear", "name": "Glass - Clear", "category": ["Glass"], "family": "glass", "color": "#ffffff", "metalness": 0, "roughness": 0, "transmission": 1, "ior": 1.52, "thickness": 0.25, "source": "pb:Glass (Soda-lime)" },
+    { "id": "glass.acrylic", "name": "Acrylic - Clear", "category": ["Glass"], "family": "glass", "color": "#ffffff", "metalness": 0, "roughness": 0.02, "transmission": 1, "ior": 1.4905, "thickness": 0.25, "source": "pb:Plastic (Acrylic)" },
+    { "id": "glass.polycarbonate-smoke", "name": "Polycarbonate - Smoke", "category": ["Glass"], "family": "glass", "color": "#ffffff", "metalness": 0, "roughness": 0.02, "transmission": 1, "ior": 1.5848, "thickness": 0.25, "attenuationColor": "#5a5a5a", "attenuationDistance": 0.5, "source": "pb:Plastic (PC)" },
+
+    { "id": "other.concrete", "name": "Concrete - Sealed", "category": ["Other"], "family": "other", "color": "#bdbdbd", "metalness": 0, "roughness": 0.6, "clearcoat": 0.3, "clearcoatRoughness": 0.4, "source": "pb:Concrete" },
+    { "id": "other.duct-liner", "name": "Duct Liner - Black", "category": ["Other"], "family": "other", "color": "#1a1a1a", "metalness": 0, "roughness": 0.95, "sheen": 0.5, "sheenColor": "#3a3a3a", "sheenRoughness": 0.8, "source": "estimate" },
+    { "id": "other.flex-jacket", "name": "Flex Duct Jacket - Silver", "category": ["Other"], "family": "other", "color": "#b9bdc1", "metalness": 1, "roughness": 0.32, "source": "estimate" },
+    { "id": "other.wood-pine", "name": "Wood - Pine", "category": ["Other"], "family": "other", "color": "#c49a63", "metalness": 0, "roughness": 0.7, "source": "estimate" }
+  ],
+  "defaults": {
+    "physical": {
+      "al6061": "metal.aluminum.mill", "al6061_anod": "metal.aluminum.hardcoat", "al5052": "metal.aluminum.mill", "al3003": "metal.aluminum.mill",
+      "st_plain": "metal.steel.hot-rolled", "st_zinc": "metal.plated.zinc-clear", "st1018": "metal.steel.cold-rolled", "st_a36": "metal.steel.hot-rolled", "st4130": "metal.steel.satin", "st4140": "metal.steel.satin",
+      "st4140_ht": "metal.steel.hardened", "st1045_chrome": "metal.steel.chrome", "st1075": "metal.steel.blued", "st_galv": "metal.galvanized.regular",
+      "st_black": "metal.steel.black-oxide", "music_wire": "metal.plated.zinc-yellow", "ss304": "metal.stainless.2b", "ss316": "metal.stainless.2b",
+      "bronze932": "metal.bronze", "bronze673": "metal.bronze", "brass360": "metal.brass.satin",
+      "acetal": "plastic.acetal-white", "iglide": "plastic.bearing-yellow", "nylon66": "plastic.nylon", "uhmw": "plastic.uhmw",
+      "urethane90": "plastic.urethane-amber", "rubber_black": "rubber.black", "vinyl_red": "plastic.vinyl-red"
+    },
+    "part": {
+      "steel_zinc": "metal.plated.zinc-clear", "steel_gr5": "metal.plated.zinc-clear", "steel_gr8": "metal.plated.zinc-yellow",
+      "alloy_black": "metal.steel.black-oxide", "ss18_8": "metal.stainless.2b", "ss410": "metal.stainless.2b",
+      "al_steel_mandrel": "metal.aluminum.mill", "bearing_steel": "metal.steel.polished", "cast_iron": "metal.cast-iron",
+      "motor": "paint.powder.satin-black", "steel_plain": "metal.steel.hot-rolled",
+      "f3125_a325": "metal.steel.hot-rolled", "f3125_a490": "metal.steel.hot-rolled", "a563_dh": "metal.steel.hot-rolled", "a194_2h": "metal.steel.hot-rolled", "f436": "metal.steel.hot-rolled",
+      "f3125_a325_hdg": "metal.galvanized.minimized", "a563_dh_hdg": "metal.galvanized.minimized", "f436_hdg": "metal.galvanized.minimized"
+    },
+    "partWords": [
+      ["stainless", "metal.stainless.2b"], ["black oxide", "metal.steel.black-oxide"], ["black-oxide", "metal.steel.black-oxide"],
+      ["yellow", "metal.plated.zinc-yellow"], ["zinc", "metal.plated.zinc-clear"], ["galvanized", "metal.galvanized.regular"],
+      ["aluminum", "metal.aluminum.mill"], ["brass", "metal.brass.satin"], ["bronze", "metal.bronze"], ["copper", "metal.copper"],
+      ["nylon", "plastic.nylon"], ["acetal", "plastic.acetal-white"], ["rubber", "rubber.black"], ["neoprene", "rubber.neoprene-gray"],
+      ["plastic", "plastic.matte-black"], ["steel", "metal.steel.satin"]
+    ],
+    "frameFamily": { "TSLOT": "metal.aluminum.anodized-clear", "STRUT": "metal.galvanized.minimized" },
+    "kind": { "body": "metal.steel.satin", "sheet": "metal.galvanized.regular", "duct": "metal.galvanized.regular", "frame": "metal.steel.hot-rolled", "part": "metal.plated.zinc-clear" }
+  }
+}

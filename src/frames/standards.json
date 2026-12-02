@@ -1,0 +1,10 @@
+{
+  "_comment": "JDCAD steel frame standards — NEUTRAL ship defaults. Stock (mill) lengths and saw kerf are common starting points, NOT your shop's numbers: set your own in Cut List ▸ Stock (saved to your shop settings), never in this file.",
+  "verify": true,
+  "stock": {
+    "stickLength": 240,
+    "kerf": 0.125,
+    "stickLengths": [240, 288, 480]
+  },
+  "lengthDenom": 16
+}

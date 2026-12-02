@@ -1,0 +1,8 @@
+AlmostCAD's In-canvas Render (RENDER > IN-CANVAS RENDER) is built on:
+
+- three.js (three/webgpu), MIT License, Copyright 2010-2026 three.js authors. https://github.com/mrdoob/three.js
+- three-gpu-pathtracer, MIT License, Copyright (c) 2022 Garrett Johnson. https://github.com/gkjohnson/three-gpu-pathtracer
+- three-mesh-bvh, MIT License, Copyright (c) 2019 Garrett Johnson. https://github.com/gkjohnson/three-mesh-bvh
+- oidn-webgpu (formerly oidn-web), MIT License, Copyright (c) 2024 pissang. https://github.com/pissang/oidn-webgpu
+- Intel Open Image Denoise trained weights (rt_hdr_alb_nrm.tza, rt_hdr.tza), Apache License 2.0, Copyright Intel
+  Corporation. https://github.com/RenderKit/oidn-weights (the license is LICENSE.txt in this folder).

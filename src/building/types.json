@@ -1,0 +1,34 @@
+{
+  "about": "These are AlmostCAD's starting types for a new building: ordinary US sizes in inches. They are defaults. Change them, copy them or add your own in Types... (the building's Types window); a change in a building changes only that building.",
+  "walls": [
+    { "id": "ac.type.wall_stud_3_5_8", "name": "Partition, 3 5/8\" studs, 5/8\" gypsum both sides", "thicknessIn": 4.875, "function": "PARTITIONING", "external": false, "fire": null },
+    { "id": "ac.type.wall_stud_6", "name": "Partition, 6\" studs, 5/8\" gypsum both sides", "thicknessIn": 7.25, "function": "PARTITIONING", "external": false, "fire": null },
+    { "id": "ac.type.wall_1hr", "name": "1-HR partition, 3 5/8\" studs, 5/8\" Type X both sides", "thicknessIn": 4.875, "function": "PARTITIONING", "external": false, "fire": "1 HR" },
+    { "id": "ac.type.wall_2hr", "name": "2-HR partition, 3 5/8\" studs, two layers 5/8\" Type X both sides", "thicknessIn": 6.125, "function": "PARTITIONING", "external": false, "fire": "2 HR" },
+    { "id": "ac.type.wall_cmu_8", "name": "CMU wall, 8\"", "thicknessIn": 7.625, "function": "SOLIDWALL", "external": false, "fire": null },
+    { "id": "ac.type.wall_cmu_12", "name": "CMU wall, 12\"", "thicknessIn": 11.625, "function": "SOLIDWALL", "external": false, "fire": null }
+  ],
+  "doors": [
+    { "id": "ac.type.door_2680", "name": "Door 2'-8\" x 7'-0\"", "widthIn": 32, "heightIn": 84, "operation": "SINGLE_SWING_LEFT" },
+    { "id": "ac.type.door_3070", "name": "Door 3'-0\" x 7'-0\"", "widthIn": 36, "heightIn": 84, "operation": "SINGLE_SWING_LEFT" },
+    { "id": "ac.type.door_pair_6070", "name": "Double door 6'-0\" x 7'-0\" (pair)", "widthIn": 72, "heightIn": 84, "operation": "DOUBLE_DOOR_SINGLE_SWING" }
+  ],
+  "windows": [
+    { "id": "ac.type.window_3040", "name": "Window 3'-0\" x 4'-0\"", "widthIn": 36, "heightIn": 48, "sillIn": 36 },
+    { "id": "ac.type.window_4040", "name": "Window 4'-0\" x 4'-0\"", "widthIn": 48, "heightIn": 48, "sillIn": 36 }
+  ],
+  "floors": [
+    { "id": "ac.type.floor_slab_4", "name": "Concrete slab, 4\"", "thicknessIn": 4 },
+    { "id": "ac.type.floor_slab_6", "name": "Concrete slab, 6\"", "thicknessIn": 6 }
+  ],
+  "ceilings": [
+    { "id": "ac.type.ceiling_gypsum", "name": "Gypsum ceiling, 5/8\"", "thicknessIn": 0.625 },
+    { "id": "ac.type.ceiling_2x2", "name": "Lay-in ceiling 2' x 2'", "thicknessIn": 0.625 }
+  ],
+  "roofs": [
+    { "id": "ac.type.roof_deck_8", "name": "Roof deck, 8\"", "thicknessIn": 8 }
+  ],
+  "stairs": [
+    { "id": "ac.type.stair_3_6", "name": "Stair 3'-6\" wide", "widthIn": 42 }
+  ]
+}

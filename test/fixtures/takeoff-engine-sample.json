@@ -1,0 +1,21 @@
+{
+  "_about": "A made-up takeoff in the takeoff engine's job.json v0 shape (schedules first, one size per duct run, no heights) for JDcad's takeoff tests.",
+  "version": 0,
+  "job": { "name": "Sample Clinic", "source_files": ["M-101.pdf"] },
+  "sheets": [{ "id": "M-101", "page": 3, "kind": "plan", "scale": "1/8\" = 1'-0\"" }, { "id": "M-601", "page": 9, "kind": "schedule" }],
+  "heights": { "ceiling_ft": 9, "structure_ft": 12 },
+  "equipment": [
+    { "tag": "RTU-1", "type": "RTU", "supply_cfm": 2000, "oa_cfm": 300, "serves": "Clinic", "xy": [10, 50], "source_sheet": "M-601", "confidence": "confirmed" },
+    { "tag": "VAV-1", "type": "VAV", "supply_cfm": 600, "min_cfm": 200, "inlet_in": 10, "xy": [20, 62], "source_sheet": "M-601", "confidence": "confirmed" }
+  ],
+  "rooms": [{ "number": "101", "name": "Exam", "xy": [20, 70], "area_sf": 120, "served_by": "VAV-1" }],
+  "terminals": [
+    { "tag": "A", "type": "Ceiling diffuser", "service": "SUPPLY", "count": 2, "cfm": 300, "neck": "8\"Ø", "size_face": "24x24", "xys": [[18, 70], [22, 70]], "confidence": "review" },
+    { "tag": "R", "type": "Return grille", "service": "RETURN", "count": 1, "cfm": 600, "neck": "22x22", "size_face": "24x24", "xy": [26, 70] }
+  ],
+  "duct_runs": [
+    { "id": "r1", "service": "SA", "from": "RTU-1", "to": "VAV-1", "size": "14", "shape": "round", "polyline_ft": [[10, 50], [20, 50], [20, 60]], "source_sheet": "M-101", "confidence": "review" },
+    { "id": "r2", "service": "SA", "from": "VAV-1", "to": "", "size": "12x10", "polyline_ft": [[20, 64], [20, 74]], "note": "to diffusers" }
+  ],
+  "notes": [{ "text": "Ceiling height from the reflected ceiling plan" }]
+}

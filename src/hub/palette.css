@@ -1,0 +1,24 @@
+/* The hub's command palette (Ctrl+K, src/hub/palette.js): the Toolbox's box (#toolbox in app.css) at the window's top
+   centre, its rows the shared menu rows (.menu-item, .mi-*, .menu-head). Loaded after app.css. */
+html, body { background: transparent; }
+body { overflow: hidden; }
+#palette { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--panel-solid); border: 1px solid var(--border-strong); border-radius: 8px; box-shadow: var(--shadow); padding: 8px; color: var(--text); }
+#palette .tbx-search { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+#palette .tbx-search .ico-wrap { width: 18px; height: 18px; color: var(--text-dim); flex: none; }
+#palette .tbx-search .inp { flex: 1 1 auto; min-width: 0; height: 30px; font-size: 13px; }
+#palette .pal-where { color: var(--text-dim); font-size: 11px; white-space: nowrap; flex-shrink: 0; }
+#palette .tbx-list { margin-top: 6px; overflow-y: auto; flex: 1 1 auto; min-height: 60px; }
+/* a row: the shared menu row with a second line (where it lives, or why it cannot run) */
+#palette .pal-row { align-items: center; }
+#palette .pal-row .mi-label { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+#palette .pal-row .pal-name { overflow: hidden; text-overflow: ellipsis; }
+#palette .pal-row .pal-sub { color: var(--text-dim); font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+#palette .pal-row .mi-ico svg { width: 20px; height: 20px; display: block; }
+/* what cannot run now: greyed like the family's menus, but it can be reached (its reason is the second line) */
+#palette .pal-row[aria-disabled="true"] { pointer-events: auto; opacity: 1; }
+#palette .pal-row[aria-disabled="true"] .mi-ico, #palette .pal-row[aria-disabled="true"] .pal-name, #palette .pal-row[aria-disabled="true"] .mi-key { opacity: .45; }
+#palette .pal-row[aria-disabled="true"] .pal-sub { color: var(--orange); }
+#palette .pal-empty { padding: 10px; color: var(--text-dim); }
+#palette .pal-foot { display: flex; gap: 12px; align-items: center; flex-shrink: 0; padding: 6px 2px 0; border-top: 1px solid var(--border); margin-top: 6px; color: var(--text-faint); font-size: 11px; }
+#palette .pal-foot .pal-msg { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#palette .pal-foot .pal-msg.warn { color: var(--orange); }

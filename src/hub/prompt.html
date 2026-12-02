@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AlmostCAM</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  /* window.prompt() / confirm() / alert() for the JDuctCAM tab: a message, a text box (prompt only), OK / Cancel
+     (OK alone for alert) (electron/main.cjs showPrompt). */
+  html, body { background: var(--panel-solid); }
+  .prompt-body { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; } /* = .modal-body's padding: lines up with the footer */
+  label { color: var(--text); line-height: 1.4; overflow-wrap: anywhere; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<form id="f" autocomplete="off">
+  <div class="prompt-body">
+    <label for="v" id="m"></label>
+    <input id="v" class="inp" type="text" spellcheck="false">
+  </div>
+  <div class="modal-foot"><button type="submit" class="btn primary">OK</button><button type="button" class="btn" id="c">Cancel</button></div>
+</form>
+<script src="prompt.js"></script>
+</body>
+</html>

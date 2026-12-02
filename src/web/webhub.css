@@ -1,0 +1,19 @@
+/* The web version's hub (src/web/webhub.js): the programs' frames fill the window under the tab strip (where the
+   desktop places its program views, hub.cjs viewBounds), the one showing on top; Ctrl+K's palette frame over them
+   where the desktop puts it (palette.cjs paletteBounds, set from the script). */
+#web-views { position: fixed; left: 0; right: 0; top: 34px; bottom: 0; display: none; background: var(--app-bg); z-index: 5; }
+#web-views.on { display: block; }
+#web-views > .web-view { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: none; }
+#web-views > .web-view.on { display: block; }
+.web-palette { position: fixed; border: 0; display: none; z-index: 50; background: transparent; color-scheme: normal; }
+.web-palette.on { display: block; }
+/* Help (src/help/ui in a frame, electron/helpdock.cjs's places): docked on the right beside the programs and Home, or
+   the Help Center's tab filling the area under the strip */
+.web-help { position: fixed; top: 34px; right: 0; height: calc(100vh - 34px); border: 0; display: none; z-index: 6; background: var(--panel-solid); } /* (a frame's size is its own: set, not stretched) */
+.web-help.on { display: block; }
+.web-help.panel { border-left: 1px solid var(--border); }
+.web-help.center { left: 0; width: 100vw; }
+#web-views.help-docked { right: var(--help-w, 0px); }
+/* (0.84.0) a private site's sign-in bar (src/web/webhub.js signinBar): the hub's update banner (hub.css .upd-banner)
+   over the programs, under the tab strip (34 px, as #web-views); above the frames and Help, under Ctrl+K's palette */
+.upd-banner.web-signin { position: fixed; top: calc(34px + 8px); left: 50%; transform: translateX(-50%); width: min(760px, calc(100vw - 24px)); z-index: 40; }

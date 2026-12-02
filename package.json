@@ -1,0 +1,43 @@
+{
+  "name": "jdcad",
+  "productName": "AlmostCAD",
+  "version": "0.130.0",
+  "description": "AlmostCAD - shop CAD for sheet metal, duct and steel fabrication",
+  "author": "AlmostCAD",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "serve": "node tools/serve.mjs",
+    "start": "npm run build && electron .",
+    "pack:win": "node tools/pack-win.mjs"
+  },
+  "dependencies": {
+    "@cantoo/pdf-lib": "2.11.1",
+    "@lmstudio/sdk": "2.1.0",
+    "@salusoft89/planegcs": "1.2.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "fast-xml-parser": "5.11.2",
+    "immer": "11.1.21",
+    "oidn-webgpu": "0.6.0",
+    "path-bool": "1.0.4",
+    "pdfjs-dist": "6.5.438",
+    "replicad": "1.2.1",
+    "replicad-opencascadejs": "1.2.1",
+    "tesseract.js": "^7.0.0",
+    "three": "0.187.0",
+    "three-gpu-pathtracer": "0.0.28",
+    "three-mesh-bvh": "0.9.18"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "electron": "^44.5.1",
+    "electron-builder": "26.15.3",
+    "electron-updater": "6.8.9",
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "_about": "JD Takeoff's shop numbers: what it fills in when it hands a takeoff to JDuctCAM and the plan does not say. Edit here, never in code. The JDuctCAM fitting numbers mirror the defaults JDuctCAM's own takeoff table import gives (ductlib/takeoff_import.py); JDuctCAM's standards still decide gauges, seams and connectors.",
+  "jductcam": {
+    "radiusElbowThroatIn": { "value": 4, "label": "Radius elbow throat radius (in)" },
+    "squareElbowThroatIn": { "value": 6, "label": "Square throat elbow throat legs (in)" },
+    "goreElbowThroatIn": { "value": 6, "label": "Round gored elbow throat radius (in)" },
+    "goreCount": { "value": 5, "label": "Round gored elbow gores" },
+    "collarLengthIn": { "value": 4, "label": "Round collar length (in)" },
+    "tapInsertionIn": { "value": 1, "label": "Rect tap insertion depth (in)" },
+    "doorMarginIn": { "value": 1, "label": "Metal kept round an access door's cutout (in): AlmostCAM's hole margin - the door is sized to fit the duct face with it" },
+    "tapLengthIn": { "value": 6, "label": "Rect tap length (in)" },
+    "shortestCutIn": { "value": 12, "label": "Shortest straight joint cut on its own (in): a shorter remainder shares the last full joint" },
+    "shortestRunIn": { "value": 6, "label": "Shortest duct run piece handed over (in): shorter is fitting slop and is left out" }
+  },
+  "plan": {
+    "tagReachFt": { "value": 14, "label": "Furthest an air device can be from its tag (ft)" },
+    "typReachFt": { "value": 22, "label": "Furthest a TYP device can be from the tagged one (ft)" },
+    "layInFacesIn": { "value": [[24, 24], [24, 12], [12, 12]], "label": "Air device faces looked for when the air device schedule gives no face size (lay-in modules, in)" },
+    "cfmLabelReachFt": { "value": 4, "label": "Furthest an air device can be from a CFM label that names no type (ft)" }
+  }
+}

@@ -1,0 +1,210 @@
+{
+ "made": "AlmostCAD 0.102.0 (main at 3c7c014) opening this file",
+ "steps": [
+  {
+   "id": "sketch_tl0001",
+   "name": "Sketch1",
+   "type": "sketch",
+   "status": "ok"
+  },
+  {
+   "id": "extrude_tl0002",
+   "name": "Extrude1",
+   "type": "extrude",
+   "status": "ok"
+  },
+  {
+   "id": "sketch_tl0003",
+   "name": "Sketch2",
+   "type": "sketch",
+   "status": "ok"
+  },
+  {
+   "id": "hole_tl0004",
+   "name": "Hole1",
+   "type": "hole",
+   "status": "ok"
+  },
+  {
+   "id": "fillet_tl0005",
+   "name": "Fillet1",
+   "type": "fillet",
+   "status": "ok"
+  },
+  {
+   "id": "chamfer_tl0006",
+   "name": "Chamfer1",
+   "type": "chamfer",
+   "status": "ok"
+  },
+  {
+   "id": "sketch_tl0007",
+   "name": "Sketch3",
+   "type": "sketch",
+   "status": "ok"
+  },
+  {
+   "id": "extrude_tl0008",
+   "name": "Extrude2",
+   "type": "extrude",
+   "status": "ok"
+  },
+  {
+   "id": "presspull_tl0009",
+   "name": "PressPull1",
+   "type": "presspull",
+   "status": "ok"
+  },
+  {
+   "id": "sketch_tl0010",
+   "name": "Sketch4",
+   "type": "sketch",
+   "status": "ok"
+  },
+  {
+   "id": "extrude_tl0011",
+   "name": "Extrude3",
+   "type": "extrude",
+   "status": "ok"
+  },
+  {
+   "id": "shell_tl0012",
+   "name": "Shell1",
+   "type": "shell",
+   "status": "ok"
+  },
+  {
+   "id": "pattern_tl0013",
+   "name": "RectangularPattern1",
+   "type": "pattern",
+   "status": "ok"
+  }
+ ],
+ "bodies": [
+  {
+   "id": "extrude_tl0002",
+   "kind": "solid",
+   "volume": 31.543410606293968,
+   "area": 89.7143836837656,
+   "center": [
+    3.999911847705709,
+    2.003880234603068,
+    0.4990704237468069
+   ],
+   "bbox": {
+    "min": [
+     0,
+     -2.220446049250313e-16,
+     0
+    ],
+    "max": [
+     8,
+     4,
+     1
+    ]
+   },
+   "faces": 10,
+   "edges": 23
+  },
+  {
+   "id": "extrude_tl0008",
+   "kind": "solid",
+   "volume": 0.9817477042468103,
+   "area": 5.497787143782138,
+   "center": [
+    4.000000000000001,
+    6.000000000000002,
+    0.625
+   ],
+   "bbox": {
+    "min": [
+     3.5,
+     5.5,
+     0
+    ],
+    "max": [
+     4.5,
+     6.5,
+     1.25
+    ]
+   },
+   "faces": 3,
+   "edges": 3
+  },
+  {
+   "id": "extrude_tl0011",
+   "kind": "solid",
+   "volume": 5.6328124999999964,
+   "area": 92.125,
+   "center": [
+    11.999999999999998,
+    1.9999999999999987,
+    0.7074375866851591
+   ],
+   "bbox": {
+    "min": [
+     10,
+     0,
+     0
+    ],
+    "max": [
+     14,
+     4,
+     2
+    ]
+   },
+   "faces": 11,
+   "edges": 24
+  },
+  {
+   "id": "pattern_tl0013:extrude_tl0008:1",
+   "kind": "solid",
+   "volume": 0.9817477042468103,
+   "area": 5.497787143782138,
+   "center": [
+    5.5,
+    6.000000000000002,
+    0.625
+   ],
+   "bbox": {
+    "min": [
+     5,
+     5.5,
+     0
+    ],
+    "max": [
+     6,
+     6.5,
+     1.25
+    ]
+   },
+   "faces": 3,
+   "edges": 3
+  },
+  {
+   "id": "pattern_tl0013:extrude_tl0008:2",
+   "kind": "solid",
+   "volume": 0.9817477042468103,
+   "area": 5.497787143782138,
+   "center": [
+    7.000000000000002,
+    6.000000000000002,
+    0.625
+   ],
+   "bbox": {
+    "min": [
+     6.5,
+     5.5,
+     0
+    ],
+    "max": [
+     7.5,
+     6.5,
+     1.25
+    ]
+   },
+   "faces": 3,
+   "edges": 3
+  }
+ ]
+}

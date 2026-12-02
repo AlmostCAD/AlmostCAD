@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AlmostCAD</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  /* JDcad loading screen: the AlmostCAD logo, the programs, how far the start-up is. Always the dark logo look. */
+  html, body { background: var(--hub-bg); }
+  .splash { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--hub-bg); }
+  .splash-apps { position: absolute; left: 0; right: 0; bottom: 13.5%; text-align: center; font-size: 10.5px; font-weight: 700; letter-spacing: .28em; color: var(--text-dim); }
+  .splash-foot { position: absolute; left: 11%; right: 11%; bottom: 6%; }
+  .splash-foot .boot-bar { width: 100%; margin: 0 0 8px; overflow: visible; } /* the fill's glow shows around the bar */
+  .splash-foot .boot-bar i { animation: none; width: 0; box-shadow: 0 0 8px var(--glow); transition: width .25s ease-out; }
+  .splash-line { display: flex; justify-content: space-between; gap: 12px; }
+  .splash-line .boot-msg { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .splash-ver { color: var(--text-faint); }
+  /* a small screen (the window is under 440 px): the programs line would sit on the wordmark's glow */
+  @media (max-height: 440px) { .splash-apps { display: none; } }
+</style>
+</head>
+<body>
+<img class="splash" src="brand/logo.jpg" alt="AlmostCAD">
+<div class="splash-apps">AlmostCAD · AlmostCAM · AlmostTakeoff · AlmostPDF</div>
+<div class="splash-foot">
+  <div class="boot-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  <div class="splash-line"><div class="boot-msg" id="splash-msg">Starting AlmostCAD…</div><span class="splash-ver" id="splash-ver"></span></div>
+</div>
+<script src="splash.js"></script>
+</body>
+</html>

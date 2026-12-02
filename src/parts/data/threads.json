@@ -1,0 +1,86 @@
+{
+  "sources": [
+    { "id": "t1", "title": "ASME B1.1 Unified Inch Screw Threads (UN and UNR thread form): basic major diameters, threads per inch, series and classes 1A/2A/3A, 1B/2B/3B" },
+    { "id": "t2", "title": "ISO 261 / ISO 262 ISO general purpose metric screw threads: diameters and pitches, coarse and fine series" },
+    { "id": "t3", "title": "ISO 965-1 metric tolerances: classes 6g, 4g6g, 6e (external) and 6H, 5H, 4H5H, 6G (internal)" },
+    { "id": "t4", "title": "ISO 2306 drills for use prior to tapping (about 75 to 80 percent thread for the metric coarse and fine series)" },
+    { "id": "t5", "title": "ASME B1.20.1 Pipe Threads, General Purpose (Inch): NPT outside diameter, threads per inch, E0, L1 hand-tight engagement, L2 effective thread, 1 in 16 taper on diameter" },
+    { "id": "t6", "title": "Tap drill charts for unified threads (about 75 percent thread), the same as the existing rows in inch-fasteners.json" },
+    { "id": "t7", "title": "Pipe tap drill charts: drills for NPT taps used without a taper reamer" }
+  ],
+  "hole_defaults": {
+    "note": "What a new Hole starts with (inches): a Simple hole is the normal-fit clearance drill of the screw named here (from the parts library's clearance columns, to the nearest 1/64), the counterbore and countersink sized for it, and the depths.",
+    "screw": "3/8-16", "fit": "clearance_normal", "cb_dia": "5/8", "cb_depth": "1/4", "cs_dia": "3/4", "depth": "1/2", "thread_depth": "3/8"
+  },
+  "notes": [
+    "Shop numbers for the Thread command and the Tapped / Taper Tapped hole. The UNC rows of inch-fasteners.json (unc_threads) are used as they are; this file adds what that table lacks: more unified coarse sizes, the unified fine series, the metric series and pipe threads.",
+    "Inch rows: inches. Metric rows: millimeters (d, pitch, tap_drill_dia), turned into inches by the program. Pipe rows: inches.",
+    "Rows with verify = true were written from one source only and want a second look before they are relied on for a part that matters."
+  ],
+  "unified": [
+    { "size": "#2-56", "d": 0.086, "tpi": 56, "series": "UNC", "tap_drill": "#50", "tap_drill_dia": 0.07, "src": ["t1", "t6"] },
+    { "size": "#12-24", "d": 0.216, "tpi": 24, "series": "UNC", "tap_drill": "#16", "tap_drill_dia": 0.177, "src": ["t1", "t6"] },
+    { "size": "9/16-12", "d": 0.5625, "tpi": 12, "series": "UNC", "tap_drill": "31/64", "tap_drill_dia": 0.484375, "src": ["t1", "t6"] },
+    { "size": "1-1/8-7", "d": 1.125, "tpi": 7, "series": "UNC", "tap_drill": "63/64", "tap_drill_dia": 0.984375, "src": ["t1", "t6"] },
+    { "size": "1-1/4-7", "d": 1.25, "tpi": 7, "series": "UNC", "tap_drill": "1-7/64", "tap_drill_dia": 1.109375, "src": ["t1", "t6"] },
+    { "size": "1-1/2-6", "d": 1.5, "tpi": 6, "series": "UNC", "tap_drill": "1-11/32", "tap_drill_dia": 1.34375, "src": ["t1", "t6"] },
+    { "size": "#4-48", "d": 0.112, "tpi": 48, "series": "UNF", "tap_drill": "#42", "tap_drill_dia": 0.0935, "src": ["t1", "t6"] },
+    { "size": "#6-40", "d": 0.138, "tpi": 40, "series": "UNF", "tap_drill": "#33", "tap_drill_dia": 0.113, "src": ["t1", "t6"] },
+    { "size": "#8-36", "d": 0.164, "tpi": 36, "series": "UNF", "tap_drill": "#29", "tap_drill_dia": 0.136, "src": ["t1", "t6"] },
+    { "size": "#12-28", "d": 0.216, "tpi": 28, "series": "UNF", "tap_drill": "#14", "tap_drill_dia": 0.182, "src": ["t1", "t6"] },
+    { "size": "1/4-28", "d": 0.25, "tpi": 28, "series": "UNF", "tap_drill": "#3", "tap_drill_dia": 0.213, "src": ["t1", "t6"] },
+    { "size": "5/16-24", "d": 0.3125, "tpi": 24, "series": "UNF", "tap_drill": "I", "tap_drill_dia": 0.272, "src": ["t1", "t6"] },
+    { "size": "3/8-24", "d": 0.375, "tpi": 24, "series": "UNF", "tap_drill": "Q", "tap_drill_dia": 0.332, "src": ["t1", "t6"] },
+    { "size": "7/16-20", "d": 0.4375, "tpi": 20, "series": "UNF", "tap_drill": "25/64", "tap_drill_dia": 0.390625, "src": ["t1", "t6"] },
+    { "size": "1/2-20", "d": 0.5, "tpi": 20, "series": "UNF", "tap_drill": "29/64", "tap_drill_dia": 0.453125, "src": ["t1", "t6"] },
+    { "size": "9/16-18", "d": 0.5625, "tpi": 18, "series": "UNF", "tap_drill": "33/64", "tap_drill_dia": 0.515625, "src": ["t1", "t6"] },
+    { "size": "5/8-18", "d": 0.625, "tpi": 18, "series": "UNF", "tap_drill": "37/64", "tap_drill_dia": 0.578125, "src": ["t1", "t6"] },
+    { "size": "3/4-16", "d": 0.75, "tpi": 16, "series": "UNF", "tap_drill": "11/16", "tap_drill_dia": 0.6875, "src": ["t1", "t6"] },
+    { "size": "7/8-14", "d": 0.875, "tpi": 14, "series": "UNF", "tap_drill": "13/16", "tap_drill_dia": 0.8125, "src": ["t1", "t6"] },
+    { "size": "1-12", "d": 1, "tpi": 12, "series": "UNF", "tap_drill": "59/64", "tap_drill_dia": 0.921875, "src": ["t1", "t6"] }
+  ],
+  "unified_classes": { "external": ["1A", "2A", "3A"], "internal": ["1B", "2B", "3B"], "default": { "external": "2A", "internal": "2B" } },
+  "metric": [
+    { "size": "M2", "d": 2, "pitch": 0.4, "series": "coarse", "tap_drill_dia": 1.6, "src": ["t2", "t4"] },
+    { "size": "M2.5", "d": 2.5, "pitch": 0.45, "series": "coarse", "tap_drill_dia": 2.05, "src": ["t2", "t4"] },
+    { "size": "M3", "d": 3, "pitch": 0.5, "series": "coarse", "tap_drill_dia": 2.5, "src": ["t2", "t4"] },
+    { "size": "M4", "d": 4, "pitch": 0.7, "series": "coarse", "tap_drill_dia": 3.3, "src": ["t2", "t4"] },
+    { "size": "M5", "d": 5, "pitch": 0.8, "series": "coarse", "tap_drill_dia": 4.2, "src": ["t2", "t4"] },
+    { "size": "M6", "d": 6, "pitch": 1, "series": "coarse", "tap_drill_dia": 5, "src": ["t2", "t4"] },
+    { "size": "M8", "d": 8, "pitch": 1.25, "series": "coarse", "tap_drill_dia": 6.8, "src": ["t2", "t4"] },
+    { "size": "M8", "d": 8, "pitch": 1, "series": "fine", "tap_drill_dia": 7, "src": ["t2", "t4"] },
+    { "size": "M10", "d": 10, "pitch": 1.5, "series": "coarse", "tap_drill_dia": 8.5, "src": ["t2", "t4"] },
+    { "size": "M10", "d": 10, "pitch": 1.25, "series": "fine", "tap_drill_dia": 8.8, "src": ["t2", "t4"] },
+    { "size": "M10", "d": 10, "pitch": 1, "series": "fine", "tap_drill_dia": 9, "src": ["t2", "t4"] },
+    { "size": "M12", "d": 12, "pitch": 1.75, "series": "coarse", "tap_drill_dia": 10.2, "src": ["t2", "t4"] },
+    { "size": "M12", "d": 12, "pitch": 1.5, "series": "fine", "tap_drill_dia": 10.5, "src": ["t2", "t4"] },
+    { "size": "M12", "d": 12, "pitch": 1.25, "series": "fine", "tap_drill_dia": 10.8, "src": ["t2", "t4"] },
+    { "size": "M14", "d": 14, "pitch": 2, "series": "coarse", "tap_drill_dia": 12, "src": ["t2", "t4"] },
+    { "size": "M14", "d": 14, "pitch": 1.5, "series": "fine", "tap_drill_dia": 12.5, "src": ["t2", "t4"] },
+    { "size": "M16", "d": 16, "pitch": 2, "series": "coarse", "tap_drill_dia": 14, "src": ["t2", "t4"] },
+    { "size": "M16", "d": 16, "pitch": 1.5, "series": "fine", "tap_drill_dia": 14.5, "src": ["t2", "t4"] },
+    { "size": "M20", "d": 20, "pitch": 2.5, "series": "coarse", "tap_drill_dia": 17.5, "src": ["t2", "t4"] },
+    { "size": "M20", "d": 20, "pitch": 1.5, "series": "fine", "tap_drill_dia": 18.5, "src": ["t2", "t4"] },
+    { "size": "M24", "d": 24, "pitch": 3, "series": "coarse", "tap_drill_dia": 21, "src": ["t2", "t4"] },
+    { "size": "M24", "d": 24, "pitch": 2, "series": "fine", "tap_drill_dia": 22, "src": ["t2", "t4"] }
+  ],
+  "metric_classes": { "external": ["6g", "4g6g", "6e"], "internal": ["6H", "5H", "4H5H", "6G"], "default": { "external": "6g", "internal": "6H" } },
+  "npt": [
+    { "size": "1/8", "tpi": 27, "od": 0.405, "e0": 0.36351, "l1": 0.1615, "l2": 0.2639, "tap_drill": "R", "tap_drill_dia": 0.339, "src": ["t5", "t7"], "verify": true, "verify_note": "L1 written from one table (0.1615); some charts round it to 0.180." },
+    { "size": "1/4", "tpi": 18, "od": 0.54, "e0": 0.47739, "l1": 0.2278, "l2": 0.4018, "tap_drill": "7/16", "tap_drill_dia": 0.4375, "src": ["t5", "t7"] },
+    { "size": "3/8", "tpi": 18, "od": 0.675, "e0": 0.61201, "l1": 0.24, "l2": 0.4078, "tap_drill": "37/64", "tap_drill_dia": 0.578125, "src": ["t5", "t7"] },
+    { "size": "1/2", "tpi": 14, "od": 0.84, "e0": 0.75843, "l1": 0.32, "l2": 0.5337, "tap_drill": "23/32", "tap_drill_dia": 0.71875, "src": ["t5", "t7"] },
+    { "size": "3/4", "tpi": 14, "od": 1.05, "e0": 0.96768, "l1": 0.339, "l2": 0.5457, "tap_drill": "59/64", "tap_drill_dia": 0.921875, "src": ["t5", "t7"] },
+    { "size": "1", "tpi": 11.5, "od": 1.315, "e0": 1.21363, "l1": 0.4, "l2": 0.6828, "tap_drill": "1-5/32", "tap_drill_dia": 1.15625, "src": ["t5", "t7"] },
+    { "size": "1-1/4", "tpi": 11.5, "od": 1.66, "e0": 1.55713, "l1": 0.42, "l2": 0.7068, "tap_drill": "1-1/2", "tap_drill_dia": 1.5, "src": ["t5", "t7"] },
+    { "size": "1-1/2", "tpi": 11.5, "od": 1.9, "e0": 1.79609, "l1": 0.42, "l2": 0.7235, "tap_drill": "1-47/64", "tap_drill_dia": 1.734375, "src": ["t5", "t7"] },
+    { "size": "2", "tpi": 11.5, "od": 2.375, "e0": 2.26902, "l1": 0.436, "l2": 0.7565, "tap_drill": "2-7/32", "tap_drill_dia": 2.21875, "src": ["t5", "t7"] }
+  ],
+  "npt_taper_per_inch_on_diameter": 0.0625,
+  "profile": {
+    "note": "Basic 60 degree profile (unified and metric): H = 0.866025 P; the depth from major to minor diameter is 5H/8; the crest flat at the major diameter is P/8 and at the minor diameter P/4. Pipe threads (NPT): 60 degrees, a truncated thread height of 0.8 P.",
+    "h_over_p": 0.866025,
+    "depth_over_h": 0.625,
+    "npt_height_over_p": 0.8
+  }
+}

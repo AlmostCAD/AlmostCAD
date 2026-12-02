@@ -1,0 +1,1638 @@
+{
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Timken Deep Groove Ball Bearing Catalog E10857-GB: standard 6000/6200/6300 table, miniature 600 table, thin-section 61800 table (d, D, B, Rs min, weight)",
+   "url": "https://www.timken.com/resources/10857_deep-groove-ball-brgs-catalog/"
+  },
+  {
+   "id": "s2",
+   "title": "NSK single-row deep groove ball bearing product pages: d, D, B, r min, mass (pattern /engineering/{designation}-dgbb-sr.html; miniature 623-626 and 608 use /engineering/{designation}-esm-md.html)",
+   "url": "https://www.nsk.com/engineering/6204-dgbb-sr.html"
+  },
+  {
+   "id": "s3",
+   "title": "NACHI deep groove ball bearings 6000 series table (d, D, B, r min, mass; Finer PT hosted)",
+   "url": "https://www.finerpt.com/site/DefaultSite/filesystem/documents/Finer%20Catalogue%20Files/Bearings/Ball%20Bearings/Deep%20Groove%20Ball%20Bearings/6000%20Series%20DG%20Ball%20Bearings/NACHI%20DGBB%206000.pdf"
+  },
+  {
+   "id": "s4",
+   "title": "NACHI deep groove ball bearings 6300 series table (d, D, B, r min, mass; Finer PT hosted)",
+   "url": "https://www.finerpt.com/site/DefaultSite/filesystem/documents/Finer%20Catalogue%20Files/Bearings/Ball%20Bearings/Deep%20Groove%20Ball%20Bearings/6300%20Series%20DG%20Ball%20Bearings/NACHI%20DGBB%206300.pdf"
+  },
+  {
+   "id": "s5",
+   "title": "FBJ Bearings deep groove ball bearing table, 6000/6200/6300/6800 series (d, D, width, weight)",
+   "url": "https://www.fbj-bearings.com/pdf_bearings_table/Deep%20Groove%20Ball%20Bearings.pdf"
+  },
+  {
+   "id": "s6",
+   "title": "igus ball bearing dimensions table, DIN 625 sizes (d, D, B)",
+   "url": "https://www.igus.eu/ball-bearings/wiki/ball-bearings-dimensions-table"
+  },
+  {
+   "id": "s7",
+   "title": "IDC SELECT R-series deep groove ball bearing table (bore, OD, width ZZ/2RS and open, weight)",
+   "url": "https://default.assets-stateelectric-prod.roccommercecloud.com/assets%2Ffc58ad7760a83450ac94390ea298633b/i-cr16zz.pdf"
+  },
+  {
+   "id": "s8",
+   "title": "R-series inch ball bearing table r_series.pdf (bore, OD, width, load ratings, weight)",
+   "url": "https://cdn.shopify.com/s/files/1/0263/9193/7069/files/r_series.pdf"
+  },
+  {
+   "id": "s9",
+   "title": "Dynaroll R-series standard open bearings table (bore, OD, width)",
+   "url": "https://www.dynaroll.com/rserieso.asp"
+  },
+  {
+   "id": "s10",
+   "title": "NHBB inch series radial ball bearings table (RI-series, dimensionally R8-R24; bore, OD, width, r)",
+   "url": "https://www.nhbb.com/sites/nhbb/files/pdf/ball-roller-bearing-engineering-data-tables/nhbb-inch-series-radial-ball-bearings-2010.pdf"
+  },
+  {
+   "id": "s11",
+   "title": "NSK R2 extra-small inch ball bearing page (3.175 x 9.525 x 3.967 mm)",
+   "url": "https://www.nsk.com/engineering/r2-esm-id.html"
+  },
+  {
+   "id": "s12",
+   "title": "Acorn Industrial listing of NSK R8 (12.7 x 28.575 x 6.35 mm)",
+   "url": "https://www.acorn-ind.co.uk/p/nsk/single-row-deep-groove-ball-bearings/r8-nsk/"
+  },
+  {
+   "id": "s13",
+   "title": "Dynaroll 1600-series standard open bearings table, 1601-1658 (bore, OD, width); ZZ table at /1600seriesZZ.asp has identical widths",
+   "url": "https://www.dynaroll.com/1600serieso.asp"
+  },
+  {
+   "id": "s14",
+   "title": "Boston Gear 1600-series single-bearing spec pages at Applied (1602DS, 1606DC, 1616DS, 1621DC, 1623DC, 1628DC, 1630DC, 1638DS, 1652DS, 1654DC)",
+   "url": "https://www.applied.com/c-brands/c-regal-rexnord/c-boston-gear/1628dc/1600-Series-Precision-Ground-Radial-Bearing/p/101870058"
+  },
+  {
+   "id": "s15",
+   "title": "Bailey Hydraulics radial bearing catalog pages listing 1600-series sizes (1604, 1614, 1616, 1621, 1622, 1623, 1628, 1638, 1640, 1641, 1654)",
+   "url": "https://www.baileyhydraulics.com/products/bearings-bushings/radial/?page=4"
+  },
+  {
+   "id": "s16",
+   "title": "eBay.de seller listing of 1600-series sizes (bore, OD, width; ZZ and 2RS) - secondary",
+   "url": "https://www.ebay.de/itm/185964230560"
+  },
+  {
+   "id": "s17",
+   "title": "Motion Industries 1607 listing (0.4375 x 0.9063 x 0.3125 in)",
+   "url": "https://www.motion.com/products/sku/00105991"
+  },
+  {
+   "id": "s18",
+   "title": "Timken CAD library, UCP pillow block units UCP204-UCP210 (labelled H, L, J, A, N, N1, H1, H2, L1, B, S)",
+   "url": "https://cad.timken.com/item/all-product-types/ucp-pillow-block-units/ucp205?plpver=10"
+  },
+  {
+   "id": "s19",
+   "title": "Nachi-Fujikoshi pillow block units UCP type table, shaft dia 12-60 mm (catalog pp. 399-402)",
+   "url": "https://www.nachi-fujikoshi.co.jp/eng/jik/pdf/399-402.pdf"
+  },
+  {
+   "id": "s20",
+   "title": "FYH ball bearing units catalog page 84 (Misumi hosted), UCP cylindrical bore: UCP204, UCP205 rows",
+   "url": "https://mx.c.misumi-ec.com/en/book/FYH1_SEA_01/pdf/0084.pdf"
+  },
+  {
+   "id": "s22",
+   "title": "Lily Bearing UCP200 pillow block size chart (L, J, H, bolt size)",
+   "url": "https://www.lily-bearing.com/resources/blog/pillow-block-bearing-size-chart"
+  },
+  {
+   "id": "s23",
+   "title": "Novanta IMS NEMA11 stepper datasheet (M-1112/1116/1120): inch/mm drawing callouts, lengths, masses",
+   "url": "https://novanta.com/robotics-automation/wp-content/uploads/sites/3/2026/01/Nema11_motors_2022.pdf"
+  },
+  {
+   "id": "s24",
+   "title": "Novanta IMS NEMA14 stepper datasheet (M-1410): inch/mm drawing callouts",
+   "url": "https://novanta.com/robotics-automation/wp-content/uploads/sites/3/2026/01/Nema14_motors_2022.pdf"
+  },
+  {
+   "id": "s25",
+   "title": "Novanta IMS NEMA17 stepper datasheet (M-1713/1715/1719): inch/mm drawing callouts, lengths, masses",
+   "url": "https://novanta.com/robotics-automation/wp-content/uploads/sites/3/2026/01/Nema17_motors_2022.pdf"
+  },
+  {
+   "id": "s26",
+   "title": "Novanta IMS NEMA23 stepper datasheet (M-2218/2226/2231): inch/mm drawing callouts, lengths, masses",
+   "url": "https://novanta.com/robotics-automation/wp-content/uploads/sites/3/2026/01/Nema23_motors_2022.pdf"
+  },
+  {
+   "id": "s27",
+   "title": "Novanta IMS NEMA34 stepper datasheet (M-3424/3431/3447): inch/mm drawing callouts, lengths, masses",
+   "url": "https://novanta.com/robotics-automation/wp-content/uploads/sites/3/2026/01/Nema34_motors_2022.pdf"
+  },
+  {
+   "id": "s28",
+   "title": "Schneider Electric Motion USA R060210 NEMA 17 stepper datasheet (same drawing as Novanta M-17xx)",
+   "url": "https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2017/kmv48_rp625/kmv48_rp625/kmv48_rp625/NEMA17steppermotor.pdf"
+  },
+  {
+   "id": "s29",
+   "title": "Trinamic QSH2818 manual (NEMA 11): flange, shaft diameter, axis length, motor lengths",
+   "url": "https://cdn.components.ru/media/PDF/3829466.pdf"
+  },
+  {
+   "id": "s30",
+   "title": "Trinamic QSH4218 datasheet rev1.10 (NEMA 17): flange 42.3, axis dia 5.0, axis length 24, motor lengths",
+   "url": "https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/QSH4218_datasheet_rev1.10.pdf"
+  },
+  {
+   "id": "s31",
+   "title": "Trinamic QSH5718 datasheet rev2.60 (NEMA 23): flange, axis dia 6.35, axis length 20, D-cut 15 x 0.5 mm, motor lengths",
+   "url": "https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/QSH5718_datasheet_rev2.60.pdf"
+  },
+  {
+   "id": "s32",
+   "title": "Trinamic QSH8618 manual (NEMA 34): flange, 4 x 5.5 mm holes, shaft options, motor lengths",
+   "url": "https://www.mouser.com/datasheet/2/609/QSH8618_manual-3114770.pdf"
+  },
+  {
+   "id": "s33",
+   "title": "StepperOnline 17HS19-2004S1 datasheet (NEMA 17, 4-M3 depth 4.5, pilot 22, 31 mm pattern, shaft 5 x 24, D-cut 4.5 x 15; maritex hosted)",
+   "url": "https://static.maritex.eu/file/display/5sXxpHH1SP-JwnhJEZ0lhfX-xdYKZRi3/17HS19-2004S1_Full_Datasheet.pdf"
+  },
+  {
+   "id": "s34",
+   "title": "Mclennan 23HSX / 34HSX datasheet (size 23 and 34 drawings and length tables; Farnell hosted)",
+   "url": "https://www.farnell.com/datasheets/330514.pdf"
+  },
+  {
+   "id": "s35",
+   "title": "NEMA ICS 16 Table 4 mounting flange dimensions (flange 17, 23, 34, 42: M, N, P, BD, S, T) as published by Engineers Edge",
+   "url": "https://engineersedge.com/motors/stepper_motor_size_dimensions_table_14794.htm"
+  },
+  {
+   "id": "s36",
+   "title": "Nimotion (stepper maker) NEMA frame size guide, incl. NEMA ICS 16-2001 table (pilot, pilot depth, hole, shaft dia for 17/23/34/42)",
+   "url": "https://www.nimotion.com/blog/detail/nema-frame-size-stepper-motor-selection"
+  },
+  {
+   "id": "s37",
+   "title": "Kollmorgen NEMA frame size table (flange, AJ bolt circle given as radius <= NEMA 34, TAP, AK pilot, U shaft dia, V shaft length)",
+   "url": "https://www.kollmorgen.com/en-us/developer-network/nema-frame-size"
+  },
+  {
+   "id": "s38",
+   "title": "Lin Engineering 208 series (NEMA 08): frame 0.800 in, body 1.300 / 1.690 in",
+   "url": "https://linengineering.com/products/stepper-motors/hybrid-stepper-motors/208-series/208-13-01"
+  },
+  {
+   "id": "s39",
+   "title": "Digi-Key attributes for ISL Products MOT-8HS-42-080-4 (NEMA 8: 20.00 mm square, shaft 4.00 x 10.00, hole spacing 16.00 mm)",
+   "url": "https://azcus.digikey.com/en/products/detail/isl-products-international/MOT-8HS-42-080-4/17635289"
+  },
+  {
+   "id": "s40",
+   "title": "Digi-Key attributes for Lin Engineering WO-211-20-02-RO (NEMA 11: 28.20 mm square, shaft 5.00 x 20.00, hole spacing 23.00 mm)",
+   "url": "https://azcus.digikey.com/en/products/detail/lin-engineering/WO-211-20-02-RO/11564491"
+  },
+  {
+   "id": "s41",
+   "title": "Digi-Key attributes for Same Sky NEMA17-19-07PD-AMT112S (42.40 mm square, shaft 5.00 x 24.00, hole spacing 31.00 mm)",
+   "url": "https://azcus.digikey.com/en/products/detail/same-sky-formerly-cui-devices/NEMA17-19-07PD-AMT112S/9477640"
+  },
+  {
+   "id": "s42",
+   "title": "West3D listing of StepperOnline 14HS11-1004S (NEMA 14: 35 x 35 x 28 mm, shaft 5 x 24, D-cut 15 mm)",
+   "url": "https://west3d.com/en-de/products/14hs11-1004s-nema-14-1-8-degree-1a-motor"
+  },
+  {
+   "id": "s43",
+   "title": "GHV listing of MOONS' hybrid steppers (NEMA 11: 31/40/51 mm; NEMA 14: 27.3/36/55 mm)",
+   "url": "https://www.ghv.de/en/products/electric-drive-technology/stepper-motors/hybrid-stepper-motors"
+  },
+  {
+   "id": "s44",
+   "title": "Pololu NEMA 8 stepper (via The Pihut): 20 x 30 mm, shaft 4 mm D, 15 mm long, 0.5 mm flat",
+   "url": "https://thepihut.com/products/nema-8-bipolar-stepper-motor-200-steps-rev-3-9v-0-6-a-phase"
+  },
+  {
+   "id": "s45",
+   "title": "Pololu NEMA 23 stepper 57x56 mm (via Core Electronics): 56.4 mm square, 0.25 in D shaft, 5.85 mm across flat",
+   "url": "https://core-electronics.com.au/catalog/product/view/sku/POLOLU-1474"
+  },
+  {
+   "id": "s46",
+   "title": "Pololu NEMA 17 stepper specs: 42.3 mm square x 38 mm (product 2267) and x 48 mm (product 1200), 5 mm D shaft",
+   "url": "https://www.pololu.com/product/2267/specs"
+  },
+  {
+   "id": "s47",
+   "title": "Hallikainen NEMA stepper size table (secondary compilation, says 'may or may not be right')",
+   "url": "https://pic.hallikainen.org/techref/io/stepper/nemasizes.htm"
+  },
+  {
+   "id": "s48",
+   "title": "BOSL2 nema_steppers.scad nema_motor_info() data table (open-source, secondary)",
+   "url": "https://raw.githubusercontent.com/BelfrySCAD/BOSL2/master/nema_steppers.scad"
+  },
+  {
+   "id": "s50",
+   "title": "OpenELAB NEMA 8 bracket: 16 x 16 mm hole pattern (secondary)",
+   "url": "https://openelab.io/a/s/products/nema8-20mm-stepper-motor-bracket"
+  },
+  {
+   "id": "s51",
+   "title": "RepRap wiki NEMA Motor page: NEMA 11/14/17/23 hole spacing and thread notes (secondary)",
+   "url": "https://www.reprap.org/wiki/NEMA_Motor"
+  }
+ ],
+ "ball_bearing_metric": {
+  "standard": "ISO 15 deep groove ball bearings (dimensions in mm)",
+  "unit": "mm",
+  "notes": [
+   "r = minimum single chamfer dimension (ISO 15 r min), mm. d, D, B and r agree between NSK and Timken for all 43 rows (and with NACHI for 6000/6300, FBJ and igus for d, D, B), so no row carries verify.",
+   "mass_kg = NSK 'mass (approx.)' for the open bearing. Other makers differ by up to about 10 percent (6204: NSK 0.107, NACHI and FBJ 0.110, Timken 0.100; 6003: NSK 0.041, NACHI and FBJ 0.039).",
+   "6800-6806 are the ISO thin-section 68xx series; Timken prints the same sizes as 61800-61806."
+  ],
+  "sizes": [
+   {
+    "designation": "623",
+    "d": 3,
+    "D": 10,
+    "B": 4,
+    "r": 0.15,
+    "mass_kg": 0.00165,
+    "src": [
+     "s2",
+     "s1",
+     "s6"
+    ]
+   },
+   {
+    "designation": "624",
+    "d": 4,
+    "D": 13,
+    "B": 5,
+    "r": 0.2,
+    "mass_kg": 0.00303,
+    "src": [
+     "s2",
+     "s1",
+     "s6"
+    ]
+   },
+   {
+    "designation": "625",
+    "d": 5,
+    "D": 16,
+    "B": 5,
+    "r": 0.3,
+    "mass_kg": 0.00495,
+    "src": [
+     "s2",
+     "s1",
+     "s6"
+    ]
+   },
+   {
+    "designation": "626",
+    "d": 6,
+    "D": 19,
+    "B": 6,
+    "r": 0.3,
+    "mass_kg": 0.00815,
+    "src": [
+     "s2",
+     "s1",
+     "s6"
+    ]
+   },
+   {
+    "designation": "608",
+    "d": 8,
+    "D": 22,
+    "B": 7,
+    "r": 0.3,
+    "mass_kg": 0.0121,
+    "src": [
+     "s2",
+     "s1",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6000",
+    "d": 10,
+    "D": 26,
+    "B": 8,
+    "r": 0.3,
+    "mass_kg": 0.018,
+    "src": [
+     "s2",
+     "s1",
+     "s3",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6001",
+    "d": 12,
+    "D": 28,
+    "B": 8,
+    "r": 0.3,
+    "mass_kg": 0.022,
+    "src": [
+     "s2",
+     "s1",
+     "s3",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6002",
+    "d": 15,
+    "D": 32,
+    "B": 9,
+    "r": 0.3,
+    "mass_kg": 0.031,
+    "src": [
+     "s2",
+     "s1",
+     "s3",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6003",
+    "d": 17,
+    "D": 35,
+    "B": 10,
+    "r": 0.3,
+    "mass_kg": 0.041,
+    "src": [
+     "s2",
+     "s1",
+     "s3",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6004",
+    "d": 20,
+    "D": 42,
+    "B": 12,
+    "r": 0.6,
+    "mass_kg": 0.068,
+    "src": [
+     "s2",
+     "s1",
+     "s3",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6005",
+    "d": 25,
+    "D": 47,
+    "B": 12,
+    "r": 0.6,
+    "mass_kg": 0.079,
+    "src": [
+     "s2",
+     "s1",
+     "s3",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6006",
+    "d": 30,
+    "D": 55,
+    "B": 13,
+    "r": 1.0,
+    "mass_kg": 0.116,
+    "src": [
+     "s2",
+     "s1",
+     "s3",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6007",
+    "d": 35,
+    "D": 62,
+    "B": 14,
+    "r": 1.0,
+    "mass_kg": 0.151,
+    "src": [
+     "s2",
+     "s1",
+     "s3",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6008",
+    "d": 40,
+    "D": 68,
+    "B": 15,
+    "r": 1.0,
+    "mass_kg": 0.19,
+    "src": [
+     "s2",
+     "s1",
+     "s3",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6009",
+    "d": 45,
+    "D": 75,
+    "B": 16,
+    "r": 1.0,
+    "mass_kg": 0.241,
+    "src": [
+     "s2",
+     "s1",
+     "s3",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6010",
+    "d": 50,
+    "D": 80,
+    "B": 16,
+    "r": 1.0,
+    "mass_kg": 0.261,
+    "src": [
+     "s2",
+     "s1",
+     "s3",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6200",
+    "d": 10,
+    "D": 30,
+    "B": 9,
+    "r": 0.6,
+    "mass_kg": 0.032,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6201",
+    "d": 12,
+    "D": 32,
+    "B": 10,
+    "r": 0.6,
+    "mass_kg": 0.037,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6202",
+    "d": 15,
+    "D": 35,
+    "B": 11,
+    "r": 0.6,
+    "mass_kg": 0.045,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6203",
+    "d": 17,
+    "D": 40,
+    "B": 12,
+    "r": 0.6,
+    "mass_kg": 0.067,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6204",
+    "d": 20,
+    "D": 47,
+    "B": 14,
+    "r": 1.0,
+    "mass_kg": 0.107,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6205",
+    "d": 25,
+    "D": 52,
+    "B": 15,
+    "r": 1.0,
+    "mass_kg": 0.129,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6206",
+    "d": 30,
+    "D": 62,
+    "B": 16,
+    "r": 1.0,
+    "mass_kg": 0.199,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6207",
+    "d": 35,
+    "D": 72,
+    "B": 17,
+    "r": 1.1,
+    "mass_kg": 0.284,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6208",
+    "d": 40,
+    "D": 80,
+    "B": 18,
+    "r": 1.1,
+    "mass_kg": 0.366,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6209",
+    "d": 45,
+    "D": 85,
+    "B": 19,
+    "r": 1.1,
+    "mass_kg": 0.42,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6210",
+    "d": 50,
+    "D": 90,
+    "B": 20,
+    "r": 1.1,
+    "mass_kg": 0.459,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6300",
+    "d": 10,
+    "D": 35,
+    "B": 11,
+    "r": 0.6,
+    "mass_kg": 0.052,
+    "src": [
+     "s2",
+     "s1",
+     "s4",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6301",
+    "d": 12,
+    "D": 37,
+    "B": 12,
+    "r": 1.0,
+    "mass_kg": 0.06,
+    "src": [
+     "s2",
+     "s1",
+     "s4",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6302",
+    "d": 15,
+    "D": 42,
+    "B": 13,
+    "r": 1.0,
+    "mass_kg": 0.083,
+    "src": [
+     "s2",
+     "s1",
+     "s4",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6303",
+    "d": 17,
+    "D": 47,
+    "B": 14,
+    "r": 1.0,
+    "mass_kg": 0.113,
+    "src": [
+     "s2",
+     "s1",
+     "s4",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6304",
+    "d": 20,
+    "D": 52,
+    "B": 15,
+    "r": 1.1,
+    "mass_kg": 0.145,
+    "src": [
+     "s2",
+     "s1",
+     "s4",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6305",
+    "d": 25,
+    "D": 62,
+    "B": 17,
+    "r": 1.1,
+    "mass_kg": 0.235,
+    "src": [
+     "s2",
+     "s1",
+     "s4",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6306",
+    "d": 30,
+    "D": 72,
+    "B": 19,
+    "r": 1.1,
+    "mass_kg": 0.345,
+    "src": [
+     "s2",
+     "s1",
+     "s4",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6307",
+    "d": 35,
+    "D": 80,
+    "B": 21,
+    "r": 1.5,
+    "mass_kg": 0.464,
+    "src": [
+     "s2",
+     "s1",
+     "s4",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6308",
+    "d": 40,
+    "D": 90,
+    "B": 23,
+    "r": 1.5,
+    "mass_kg": 0.636,
+    "src": [
+     "s2",
+     "s1",
+     "s4",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6800",
+    "d": 10,
+    "D": 19,
+    "B": 5,
+    "r": 0.3,
+    "mass_kg": 0.005,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6801",
+    "d": 12,
+    "D": 21,
+    "B": 5,
+    "r": 0.3,
+    "mass_kg": 0.006,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6802",
+    "d": 15,
+    "D": 24,
+    "B": 5,
+    "r": 0.3,
+    "mass_kg": 0.007,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6803",
+    "d": 17,
+    "D": 26,
+    "B": 5,
+    "r": 0.3,
+    "mass_kg": 0.007,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6804",
+    "d": 20,
+    "D": 32,
+    "B": 7,
+    "r": 0.3,
+    "mass_kg": 0.017,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6805",
+    "d": 25,
+    "D": 37,
+    "B": 7,
+    "r": 0.3,
+    "mass_kg": 0.021,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   },
+   {
+    "designation": "6806",
+    "d": 30,
+    "D": 42,
+    "B": 7,
+    "r": 0.3,
+    "mass_kg": 0.024,
+    "src": [
+     "s2",
+     "s1",
+     "s5",
+     "s6"
+    ]
+   }
+  ]
+ },
+ "ball_bearing_inch": {
+  "standard": "ABMA inch R-series (R2-R20) and 1600-series (1601-1641) deep groove ball bearings (inches); B = open-bearing width",
+  "unit": "in",
+  "notes": [
+   "B is the OPEN bearing width as printed in the R-series tables (IDC, r_series.pdf, Dynaroll all agree). Shielded/sealed (ZZ/2RS) widths are larger (IDC table): R2 .1562, R3 .1960, R4 .1960, R6 .2812, R8 .3125, R10 .3438, R12 .4375, R14 .5000, R16 .5000, R18 .5000, R20 .5000. The R8 width 0.3125 used in the task example is the R8ZZ/2RS width; the open R8 is 0.2500.",
+   "Values are as printed (4 decimals): .1562 = 5/32, .2188 = 7/32, .2812 = 9/32, .9062 = 29/32 in. NHBB lists R8-R20 under its RI-xxxx part numbers with identical sizes; NSK publishes R2 as 3.175 x 9.525 x 3.967 mm and R8 as 12.7 x 28.575 x 6.35 mm.",
+   "1600-series widths are the open/ZZ widths (Dynaroll open and ZZ tables are identical). One seller listing (eBay) shows wider -2RS widths for 1601-1604 (1601-2RS 5/16, 1603/1604-2RS 11/32) while Bailey lists 1604-2RS at .2812, so 1601 (no second source for its open width) is flagged verify. Dynaroll also lists 1652, 1654, 1657, 1658 (outside the requested range, not included)."
+  ],
+  "sizes": [
+   {
+    "designation": "R2",
+    "d": 0.125,
+    "D": 0.375,
+    "B": 0.1562,
+    "src": [
+     "s7",
+     "s8",
+     "s9",
+     "s11"
+    ]
+   },
+   {
+    "designation": "R3",
+    "d": 0.1875,
+    "D": 0.5,
+    "B": 0.1562,
+    "src": [
+     "s7",
+     "s8",
+     "s9"
+    ]
+   },
+   {
+    "designation": "R4",
+    "d": 0.25,
+    "D": 0.625,
+    "B": 0.196,
+    "src": [
+     "s7",
+     "s8",
+     "s9"
+    ]
+   },
+   {
+    "designation": "R6",
+    "d": 0.375,
+    "D": 0.875,
+    "B": 0.2188,
+    "src": [
+     "s7",
+     "s8",
+     "s9"
+    ]
+   },
+   {
+    "designation": "R8",
+    "d": 0.5,
+    "D": 1.125,
+    "B": 0.25,
+    "src": [
+     "s7",
+     "s8",
+     "s9",
+     "s10",
+     "s12"
+    ]
+   },
+   {
+    "designation": "R10",
+    "d": 0.625,
+    "D": 1.375,
+    "B": 0.2812,
+    "src": [
+     "s7",
+     "s8",
+     "s9",
+     "s10"
+    ]
+   },
+   {
+    "designation": "R12",
+    "d": 0.75,
+    "D": 1.625,
+    "B": 0.3125,
+    "src": [
+     "s7",
+     "s8",
+     "s9",
+     "s10"
+    ]
+   },
+   {
+    "designation": "R14",
+    "d": 0.875,
+    "D": 1.875,
+    "B": 0.375,
+    "src": [
+     "s7",
+     "s8",
+     "s9",
+     "s10"
+    ]
+   },
+   {
+    "designation": "R16",
+    "d": 1.0,
+    "D": 2.0,
+    "B": 0.375,
+    "src": [
+     "s7",
+     "s8",
+     "s9",
+     "s10"
+    ]
+   },
+   {
+    "designation": "R18",
+    "d": 1.125,
+    "D": 2.125,
+    "B": 0.375,
+    "src": [
+     "s7",
+     "s8",
+     "s9",
+     "s10"
+    ]
+   },
+   {
+    "designation": "R20",
+    "d": 1.25,
+    "D": 2.25,
+    "B": 0.375,
+    "src": [
+     "s7",
+     "s8",
+     "s9",
+     "s10"
+    ]
+   },
+   {
+    "designation": "1601",
+    "d": 0.1875,
+    "D": 0.6875,
+    "B": 0.25,
+    "src": [
+     "s13",
+     "s16"
+    ],
+    "verify": true
+   },
+   {
+    "designation": "1602",
+    "d": 0.25,
+    "D": 0.6875,
+    "B": 0.25,
+    "src": [
+     "s13",
+     "s14",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1603",
+    "d": 0.3125,
+    "D": 0.875,
+    "B": 0.2812,
+    "src": [
+     "s13",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1604",
+    "d": 0.375,
+    "D": 0.875,
+    "B": 0.2812,
+    "src": [
+     "s13",
+     "s15",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1605",
+    "d": 0.3125,
+    "D": 0.9062,
+    "B": 0.3125,
+    "src": [
+     "s13",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1606",
+    "d": 0.375,
+    "D": 0.9062,
+    "B": 0.3125,
+    "src": [
+     "s13",
+     "s14",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1607",
+    "d": 0.4375,
+    "D": 0.9062,
+    "B": 0.3125,
+    "src": [
+     "s13",
+     "s16",
+     "s17"
+    ]
+   },
+   {
+    "designation": "1614",
+    "d": 0.375,
+    "D": 1.125,
+    "B": 0.375,
+    "src": [
+     "s13",
+     "s15",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1615",
+    "d": 0.4375,
+    "D": 1.125,
+    "B": 0.375,
+    "src": [
+     "s13",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1616",
+    "d": 0.5,
+    "D": 1.125,
+    "B": 0.375,
+    "src": [
+     "s13",
+     "s14",
+     "s15",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1620",
+    "d": 0.4375,
+    "D": 1.375,
+    "B": 0.4375,
+    "src": [
+     "s13",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1621",
+    "d": 0.5,
+    "D": 1.375,
+    "B": 0.4375,
+    "src": [
+     "s13",
+     "s14",
+     "s15",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1622",
+    "d": 0.5625,
+    "D": 1.375,
+    "B": 0.4375,
+    "src": [
+     "s13",
+     "s15",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1623",
+    "d": 0.625,
+    "D": 1.375,
+    "B": 0.4375,
+    "src": [
+     "s13",
+     "s14",
+     "s15",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1628",
+    "d": 0.625,
+    "D": 1.625,
+    "B": 0.5,
+    "src": [
+     "s13",
+     "s14",
+     "s15",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1630",
+    "d": 0.75,
+    "D": 1.625,
+    "B": 0.5,
+    "src": [
+     "s13",
+     "s14",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1633",
+    "d": 0.625,
+    "D": 1.75,
+    "B": 0.5,
+    "src": [
+     "s13",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1635",
+    "d": 0.75,
+    "D": 1.75,
+    "B": 0.5,
+    "src": [
+     "s13",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1638",
+    "d": 0.75,
+    "D": 2.0,
+    "B": 0.5625,
+    "src": [
+     "s13",
+     "s14",
+     "s15",
+     "s16"
+    ]
+   },
+   {
+    "designation": "1640",
+    "d": 0.875,
+    "D": 2.0,
+    "B": 0.5625,
+    "src": [
+     "s13",
+     "s15"
+    ]
+   },
+   {
+    "designation": "1641",
+    "d": 1.0,
+    "D": 2.0,
+    "B": 0.5625,
+    "src": [
+     "s13",
+     "s15",
+     "s16"
+    ]
+   }
+  ]
+ },
+ "flanged_pillow_block": {
+  "standard": "UCP pillow block units (mm)",
+  "unit": "mm",
+  "legend": {
+   "d": "shaft (bore) diameter",
+   "h": "height from base mounting face to shaft centreline (Timken/Nachi/FYH letter H)",
+   "a": "mounting bolt-hole spacing, centre to centre (letter J)",
+   "e": "overall housing length (letter L); bolt-hole centre to foot end = (e - a)/2",
+   "b": "housing / base width across the feet (letter A)",
+   "s": "mounting bolt-hole width / diameter (letter N; slot length N1 not tabulated)",
+   "g": "foot (base) thickness (letter H1, Timken 'foot height')",
+   "w": "overall housing height, base to top (letter H2, Timken 'total height')"
+  },
+  "notes": [
+   "Timken CAD labelled values are used for every column. Nachi-Fujikoshi agrees on h, a, e, b, s for all 7 units; two other catalogs agree on h, a, e; FYH page 84 agrees with Timken on every column for UCP204 and UCP205.",
+   "g and w differ by 1-2 mm between Timken and Nachi (brand to brand variation), so UCP206-UCP210 carry verify. Nachi g/w: UCP204 15/65, UCP205 16/70, UCP206 18/83, UCP207 19/94, UCP208 19/100, UCP209 20/108, UCP210 22/114. Timken g/w are used.",
+   "Mounting bolt size per catalogs: UCP204/205 M10, UCP206-209 M14, UCP210 M14 (Nachi) or M16 (two other catalogs). Key name 'flanged_pillow_block' kept as specified; these are two-bolt UCP pillow blocks (no flange)."
+  ],
+  "sizes": [
+   {
+    "designation": "UCP204",
+    "d": 20,
+    "h": 33.3,
+    "a": 95,
+    "e": 127,
+    "b": 38,
+    "s": 13,
+    "g": 16,
+    "w": 65,
+    "src": [
+     "s18",
+     "s20",
+     "s19",
+     "s22"
+    ]
+   },
+   {
+    "designation": "UCP205",
+    "d": 25,
+    "h": 36.5,
+    "a": 105,
+    "e": 140,
+    "b": 38,
+    "s": 13,
+    "g": 16,
+    "w": 70,
+    "src": [
+     "s18",
+     "s20",
+     "s19",
+     "s22"
+    ]
+   },
+   {
+    "designation": "UCP206",
+    "d": 30,
+    "h": 42.9,
+    "a": 121,
+    "e": 165,
+    "b": 48,
+    "s": 17,
+    "g": 17,
+    "w": 84,
+    "src": [
+     "s18",
+     "s19",
+     "s22"
+    ],
+    "verify": true
+   },
+   {
+    "designation": "UCP207",
+    "d": 35,
+    "h": 47.6,
+    "a": 127,
+    "e": 167,
+    "b": 48,
+    "s": 17,
+    "g": 18,
+    "w": 95,
+    "src": [
+     "s18",
+     "s19",
+     "s22"
+    ],
+    "verify": true
+   },
+   {
+    "designation": "UCP208",
+    "d": 40,
+    "h": 49.2,
+    "a": 137,
+    "e": 184,
+    "b": 54,
+    "s": 17,
+    "g": 18,
+    "w": 98,
+    "src": [
+     "s18",
+     "s19",
+     "s22"
+    ],
+    "verify": true
+   },
+   {
+    "designation": "UCP209",
+    "d": 45,
+    "h": 54.0,
+    "a": 146,
+    "e": 190,
+    "b": 54,
+    "s": 17,
+    "g": 20,
+    "w": 106,
+    "src": [
+     "s18",
+     "s19",
+     "s22"
+    ],
+    "verify": true
+   },
+   {
+    "designation": "UCP210",
+    "d": 50,
+    "h": 57.2,
+    "a": 159,
+    "e": 206,
+    "b": 60,
+    "s": 20,
+    "g": 21,
+    "w": 113,
+    "src": [
+     "s18",
+     "s19",
+     "s22"
+    ],
+    "verify": true
+   }
+  ]
+ },
+ "nema_stepper": {
+  "standard": "NEMA ICS 16 hybrid stepper frame sizes (inches; body lengths are typical vendor values)",
+  "notes": [
+   "Inch values = vendor mm dimensions / 25.4 (vendors that print both agree to rounding). face_sq is the real faceplate square (NEMA 17 = 42.3 mm = 1.665 in), not the nominal frame number (1.7 in). Frames 8-14 are not in the ICS 16 flange table, so they rest on stepper-maker datasheets and catalog tables.",
+   "ICS 16 Table 4 (Engineers Edge, Nimotion): bolt circle M = 1.725 / 2.625 / 3.875 / 4.950 in for 17 / 23 / 34 / 42, so square hole spacing = M/sqrt(2) = 1.220 / 1.856 / 2.740 / 3.500 in; pilot N = 0.8661 / 1.5000 / 2.8750 / 2.1875 in; pilot depth 0.03-0.09 in (17) and 0.06-0.13 in (23, 34, 42); holes 4-40 / 8-32 / 10-32 / 1/4-20 tapped or clearance S = 0.150 / 0.205 / 0.220 / 0.280 in; shaft dia 0.1969 / 0.2500 / 0.3750 / 0.6250 in.",
+   "Stepper makers deviate from the ICS 16 holes: M3 on NEMA 14 and 17, M2.5 on 11, M2 on 8, 5.0 mm clearance on 23. Rows follow the maker datasheets. hole_dia = thread major diameter for tapped holes, clearance diameter otherwise; hole_depth = datasheet minimum tapped depth, null = through hole.",
+   "shaft_flat = D-cut depth in inches (0.5 mm = 0.0197 in) from across-flat dims (5.0 dia -> 4.5 on NEMA 11/14/17; 6.35 dia -> 5.8-5.85 on NEMA 23, Trinamic states 0.5 mm deep x 15 mm long). true = D-cut exists but depth is not published for the listed shaft size. shaft_len is measured from the faceplate (pilot face).",
+   "NEMA 17 and NEMA 23 are confirmed by three or more manufacturer datasheets (Novanta/Schneider, Trinamic, StepperOnline, Mclennan, Pololu, Digi-Key attributes) and carry no verify.",
+   "NEMA 8 (verify): pilot 15 mm (Kollmorgen, Hallikainen) vs 16 mm (BOSL2); hole spacing 16.0 mm (Kollmorgen-derived, ISL/Digi-Key, OpenELAB, Hallikainen) vs 15.4 mm (BOSL2); shaft length 10 mm (ISL/Digi-Key) vs 15 mm (Pololu) vs 13.5 mm (Kollmorgen V = 0.53 in); thread M2 depth 2.5 mm and pilot height 1.5 mm come only from secondary compilations (BOSL2, Hallikainen); flat 0.5 mm from Pololu only; body lengths Pololu 30 mm, Lin 208-13 / 208-17 = 1.300 / 1.690 in.",
+   "NEMA 11 (verify): thread depth 2.5 mm min (Novanta) vs 3.0 (BOSL2) vs about 4.5 (RepRap wiki); face 28.2 mm (Lin 211, BOSL2) vs 28.3 (Novanta) vs 28.0 max (Trinamic); shaft length 20 mm (Lin 211, Trinamic QSH2818) vs 18 mm on some imports; flat from Novanta only (4.5 across flat on 5.0 shaft, 10 mm long); body lengths Novanta 32/41/51, Trinamic 32/51, MOONS' 31/40/51 mm.",
+   "NEMA 14 (verify): thread depth 3.5 mm min (Novanta) vs 4.5 (BOSL2); flat depth from Novanta only (4.5 across flat, 15 mm long; StepperOnline confirms 15 mm D-cut); body 26 mm (Novanta M-1410), 27.3 / 36 / 55 mm (MOONS'), 28 mm (StepperOnline 14HS11). Kollmorgen's NEMA 14 bolt-circle implies about 29 mm spacing and is ignored (26.0 mm in Novanta, Hallikainen, BOSL2, RepRap).",
+   "NEMA 34 (verify): pilot height 2.0 mm (Novanta, BOSL2) vs 1.6 mm max (Mclennan, Hallikainen); holes 5.5-5.6 mm (ICS 16 0.220 in, Mclennan, Trinamic) vs 6.5 mm (Novanta, BOSL2); shaft 0.375 in (ICS 16, Mclennan, Kollmorgen) vs 12.7 mm (Trinamic QSH8618, D-cut 1.1 mm x 25 mm) vs 14 mm (Novanta); shaft length 28.5 mm (Mclennan; Kollmorgen V = 1.13 in) vs 31.75 mm (Trinamic) vs 37 mm (Novanta 14 mm shaft); body lengths Novanta 63/80/120, Trinamic 65/80/96/118/156, Mclennan 67/94/125 mm.",
+   "NEMA 42 (verify): only ICS 16 (hole spacing, pilot, holes, shaft 0.625 in) plus secondary compilations; faceplate 110 mm (BOSL2) vs 4.2 in nominal (Hallikainen); shaft 0.625 in (ICS 16) vs 16 or 19 mm (BOSL2); pilot height 1.6 mm (Hallikainen, ICS 16 range); no maker datasheet or body-length table found, so body_lengths is empty.",
+   "Published Novanta/IMS masses (g, body mm): NEMA 11 100/150/200 (32/41/51); NEMA 17 210/230/360 (34/40/48); NEMA 23 480/600/1000 (45/54/76); NEMA 34 1700/2400/4000 (63/80/120). Used to derive materials.motor density.",
+   "body_masses_g: the published Novanta/IMS masses above, aligned with body_lengths (null where no maker publishes that length); other lengths are weighed from the model volume."
+  ],
+  "sizes": [
+   {
+    "frame": "NEMA 8",
+    "face_sq": 0.8,
+    "hole_spacing": 0.63,
+    "hole": "M2 x 0.4 tapped",
+    "hole_dia": 0.0787,
+    "hole_depth": 0.0984,
+    "pilot_dia": 0.5906,
+    "pilot_h": 0.0591,
+    "shaft_dia": 0.1575,
+    "shaft_len": 0.3937,
+    "shaft_flat": 0.0197,
+    "body_lengths": [
+     1.1811,
+     1.3,
+     1.69
+    ],
+    "src": [
+     "s37",
+     "s38",
+     "s39",
+     "s44",
+     "s47",
+     "s48",
+     "s50"
+    ],
+    "verify": true
+   },
+   {
+    "frame": "NEMA 11",
+    "face_sq": 1.11,
+    "hole_spacing": 0.906,
+    "hole": "M2.5 x 0.45 tapped",
+    "hole_dia": 0.0984,
+    "hole_depth": 0.0984,
+    "pilot_dia": 0.8661,
+    "pilot_h": 0.0787,
+    "shaft_dia": 0.1969,
+    "shaft_len": 0.7874,
+    "shaft_flat": 0.0197,
+    "body_lengths": [
+     1.2598,
+     1.6142,
+     2.0079
+    ],
+    "src": [
+     "s23",
+     "s29",
+     "s40",
+     "s37",
+     "s43",
+     "s47",
+     "s48",
+     "s51"
+    ],
+    "verify": true,
+    "body_masses_g": [
+     100,
+     150,
+     200
+    ]
+   },
+   {
+    "frame": "NEMA 14",
+    "face_sq": 1.39,
+    "hole_spacing": 1.024,
+    "hole": "M3 x 0.5 tapped",
+    "hole_dia": 0.1181,
+    "hole_depth": 0.1378,
+    "pilot_dia": 0.8661,
+    "pilot_h": 0.0787,
+    "shaft_dia": 0.1969,
+    "shaft_len": 0.9449,
+    "shaft_flat": 0.0197,
+    "body_lengths": [
+     1.0748,
+     1.4173,
+     2.1654
+    ],
+    "src": [
+     "s24",
+     "s42",
+     "s37",
+     "s43",
+     "s47",
+     "s48",
+     "s51"
+    ],
+    "verify": true
+   },
+   {
+    "frame": "NEMA 17",
+    "face_sq": 1.665,
+    "hole_spacing": 1.22,
+    "hole": "M3 x 0.5 tapped",
+    "hole_dia": 0.1181,
+    "hole_depth": 0.1772,
+    "pilot_dia": 0.8661,
+    "pilot_h": 0.08,
+    "shaft_dia": 0.1969,
+    "shaft_len": 0.9449,
+    "shaft_flat": 0.0197,
+    "body_lengths": [
+     1.3386,
+     1.4961,
+     1.5748,
+     1.8898
+    ],
+    "src": [
+     "s25",
+     "s28",
+     "s30",
+     "s33",
+     "s41",
+     "s46",
+     "s35",
+     "s36",
+     "s47"
+    ],
+    "body_masses_g": [
+     210,
+     null,
+     230,
+     360
+    ]
+   },
+   {
+    "frame": "NEMA 23",
+    "face_sq": 2.22,
+    "hole_spacing": 1.856,
+    "hole": "5.0 mm clearance, through (4x)",
+    "hole_dia": 0.1969,
+    "hole_depth": null,
+    "pilot_dia": 1.5,
+    "pilot_h": 0.063,
+    "shaft_dia": 0.25,
+    "shaft_len": 0.811,
+    "shaft_flat": 0.0197,
+    "body_lengths": [
+     1.6142,
+     1.7717,
+     2.0079,
+     2.126,
+     2.2047,
+     2.9921
+    ],
+    "src": [
+     "s26",
+     "s31",
+     "s34",
+     "s35",
+     "s36",
+     "s45",
+     "s47",
+     "s48"
+    ],
+    "body_masses_g": [
+     null,
+     480,
+     null,
+     600,
+     null,
+     1000
+    ]
+   },
+   {
+    "frame": "NEMA 34",
+    "face_sq": 3.386,
+    "hole_spacing": 2.74,
+    "hole": "0.220 in (5.6 mm) clearance, through (4x)",
+    "hole_dia": 0.22,
+    "hole_depth": null,
+    "pilot_dia": 2.875,
+    "pilot_h": 0.0787,
+    "shaft_dia": 0.375,
+    "shaft_len": 1.122,
+    "shaft_flat": true,
+    "body_lengths": [
+     2.4803,
+     3.1496,
+     4.7244
+    ],
+    "src": [
+     "s27",
+     "s32",
+     "s34",
+     "s35",
+     "s36",
+     "s37",
+     "s47",
+     "s48"
+    ],
+    "verify": true,
+    "body_masses_g": [
+     1700,
+     2400,
+     4000
+    ]
+   },
+   {
+    "frame": "NEMA 42",
+    "face_sq": 4.3307,
+    "hole_spacing": 3.5,
+    "hole": "0.280 in clearance, through (4x) (ICS 16; 1/4-20 tapped alternative)",
+    "hole_dia": 0.28,
+    "hole_depth": null,
+    "pilot_dia": 2.1875,
+    "pilot_h": 0.062,
+    "shaft_dia": 0.625,
+    "shaft_len": 1.38,
+    "shaft_flat": true,
+    "body_lengths": [],
+    "src": [
+     "s35",
+     "s36",
+     "s47",
+     "s48"
+    ],
+    "verify": true
+   }
+  ]
+ },
+ "materials": [
+  {
+   "id": "bearing_steel",
+   "label": "Chrome steel (52100)",
+   "density_lb_in3": 0.283
+  },
+  {
+   "id": "motor",
+   "label": "Steel / aluminum motor body (effective density from published Novanta masses over face_sq^2 x body length, mean of 12 motors NEMA 11-34, range 0.116-0.177)",
+   "density_lb_in3": 0.143
+  }
+ ]
+}

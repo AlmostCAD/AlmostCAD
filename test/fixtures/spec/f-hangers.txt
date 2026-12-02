@@ -1,0 +1,20 @@
+SECTION 23 31 13 - METAL DUCTS
+PART 3 - EXECUTION
+3.1 DUCT INSTALLATION
+  A. Install ducts according to SMACNA's HVAC Duct Construction Standards, Metal and Flexible, unless otherwise indicated.
+  B. Install ducts with the fewest possible joints.
+3.2 HANGER AND SUPPORT INSTALLATION
+  A. Building attachments: concrete inserts, powder-actuated fasteners or structural-steel fasteners suited to the structure the hangers attach to.
+  B. Hanger spacing: rectangular duct shall be supported at intervals not exceeding 8 feet; round duct at intervals not exceeding 10 feet.
+  C. Install hangers and supports within 24 inches of each elbow and within 48 inches of each branch intersection.
+  D. Support vertical ducts with steel angles at each floor and at intervals not exceeding 16 feet.
+  E. Support flexible duct with 1-1/2 inch wide straps at intervals not exceeding 4 feet.
+3.3 SEISMIC RESTRAINT
+  A. Brace ducts as the structural engineer's details show.
+END OF SECTION 23 31 13
+SECTION 23 33 00 - AIR DUCT ACCESSORIES
+PART 3 - EXECUTION
+3.1 INSTALLATION
+  A. Hangers for duct-mounted equipment: spacing as the equipment maker requires.
+  B. Space duct hangers as SMACNA's Table 5-1 lists for the duct size.
+END OF SECTION 23 33 00

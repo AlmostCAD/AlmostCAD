@@ -1,0 +1,512 @@
+{
+ "format": "jdcad",
+ "version": 1,
+ "id": "doc_lapk4002q0",
+ "name": "Timeline sheet 0.102",
+ "created": "2026-11-09T18:23:32.068Z",
+ "modified": "2026-11-09T18:23:32.068Z",
+ "settings": {
+  "units": "in",
+  "displayFormat": "fractional",
+  "denom": 64,
+  "decimals": 3,
+  "angleDecimals": 1
+ },
+ "params": {
+  "d1": {
+   "expr": "1 in",
+   "kind": "length",
+   "owner": "smFlange_tl0016",
+   "comment": "Flange height",
+   "user": false
+  },
+  "d2": {
+   "expr": "90 deg",
+   "kind": "angle",
+   "owner": "smFlange_tl0016",
+   "comment": "Flange angle",
+   "user": false
+  },
+  "d3": {
+   "expr": "1 in",
+   "kind": "length",
+   "owner": "smFlange_tl0017",
+   "comment": "Flange height",
+   "user": false
+  },
+  "d4": {
+   "expr": "90 deg",
+   "kind": "angle",
+   "owner": "smFlange_tl0017",
+   "comment": "Flange angle",
+   "user": false
+  },
+  "d5": {
+   "expr": "1 in",
+   "kind": "length",
+   "owner": "smFlange_tl0018",
+   "comment": "Flange height",
+   "user": false
+  },
+  "d6": {
+   "expr": "90 deg",
+   "kind": "angle",
+   "owner": "smFlange_tl0018",
+   "comment": "Flange angle",
+   "user": false
+  },
+  "d7": {
+   "expr": "1/2 in",
+   "kind": "length",
+   "owner": "smHem_tl0020",
+   "comment": "Hem length",
+   "user": false
+  }
+ },
+ "paramSeq": 7,
+ "features": [
+  {
+   "id": "sketch_tl0014",
+   "type": "sketch",
+   "name": "Sketch1",
+   "plane": {
+    "kind": "origin",
+    "name": "XY"
+   },
+   "sk": {
+    "ents": {
+     "_o": {
+      "t": "point",
+      "x": 0,
+      "y": 0,
+      "fixed": true,
+      "origin": true
+     },
+     "p1": {
+      "t": "point",
+      "x": 0,
+      "y": 0
+     },
+     "p2": {
+      "t": "point",
+      "x": 6,
+      "y": 0
+     },
+     "p3": {
+      "t": "point",
+      "x": 6,
+      "y": 4
+     },
+     "p4": {
+      "t": "point",
+      "x": 0,
+      "y": 4
+     },
+     "l5": {
+      "t": "line",
+      "p1": "p1",
+      "p2": "p2",
+      "cons": false
+     },
+     "l6": {
+      "t": "line",
+      "p1": "p2",
+      "p2": "p3",
+      "cons": false
+     },
+     "l7": {
+      "t": "line",
+      "p1": "p3",
+      "p2": "p4",
+      "cons": false
+     },
+     "l8": {
+      "t": "line",
+      "p1": "p4",
+      "p2": "p1",
+      "cons": false
+     }
+    },
+    "cons": [],
+    "dims": [],
+    "proj": [],
+    "seq": 8
+   }
+  },
+  {
+   "id": "smFlange_tl0015",
+   "type": "smFlange",
+   "name": "Flange1",
+   "profiles": [
+    {
+     "sketch": "sketch_tl0014",
+     "key": "l5+,l6+,l7+,l8+",
+     "sample": [
+      3,
+      2
+     ]
+    }
+   ],
+   "side": "one",
+   "op": "new"
+  },
+  {
+   "id": "smFlange_tl0016",
+   "type": "smFlange",
+   "name": "Flange2",
+   "edges": [
+    {
+     "kind": "edge",
+     "body": "smFlange_tl0015",
+     "sig": {
+      "t": "LINE",
+      "s": [
+       0,
+       0,
+       0.0396
+      ],
+      "e": [
+       6,
+       0,
+       0.0396
+      ],
+      "m": [
+       3,
+       0,
+       0.0396
+      ],
+      "l": 6,
+      "d": [
+       1,
+       0,
+       0
+      ],
+      "f": [
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         -1,
+         0
+        ]
+       },
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         0,
+         1
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "datum": "outer",
+   "position": "inside",
+   "flip": false,
+   "extent": {
+    "type": "full"
+   },
+   "heightParam": "d1",
+   "angleParam": "d2"
+  },
+  {
+   "id": "smFlange_tl0017",
+   "type": "smFlange",
+   "name": "Flange3",
+   "edges": [
+    {
+     "kind": "edge",
+     "body": "smFlange_tl0015",
+     "sig": {
+      "t": "LINE",
+      "s": [
+       6,
+       0.0792,
+       0.0396
+      ],
+      "e": [
+       6,
+       4,
+       0.0396
+      ],
+      "m": [
+       6,
+       2.0396,
+       0.0396
+      ],
+      "l": 3.9208,
+      "d": [
+       0,
+       1,
+       0
+      ],
+      "f": [
+       {
+        "t": "PLANE",
+        "n": [
+         1,
+         0,
+         0
+        ]
+       },
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         0,
+         1
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "datum": "outer",
+   "position": "inside",
+   "flip": false,
+   "extent": {
+    "type": "full"
+   },
+   "heightParam": "d3",
+   "angleParam": "d4"
+  },
+  {
+   "id": "smFlange_tl0018",
+   "type": "smFlange",
+   "name": "Flange4",
+   "edges": [
+    {
+     "kind": "edge",
+     "body": "smFlange_tl0015",
+     "sig": {
+      "t": "LINE",
+      "s": [
+       5.9208,
+       4,
+       0.0396
+      ],
+      "e": [
+       0,
+       4,
+       0.0396
+      ],
+      "m": [
+       2.9604,
+       4,
+       0.0396
+      ],
+      "l": 5.9208,
+      "d": [
+       -1,
+       0,
+       0
+      ],
+      "f": [
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         1,
+         0
+        ]
+       },
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         0,
+         1
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "datum": "outer",
+   "position": "inside",
+   "flip": false,
+   "extent": {
+    "type": "full"
+   },
+   "heightParam": "d5",
+   "angleParam": "d6"
+  },
+  {
+   "id": "smCorner_tl0019",
+   "type": "smCorner",
+   "name": "CornerClosure1",
+   "edges": [
+    {
+     "kind": "edge",
+     "body": "smFlange_tl0015",
+     "sig": {
+      "t": "LINE",
+      "s": [
+       6,
+       0,
+       1
+      ],
+      "e": [
+       0,
+       0,
+       1
+      ],
+      "m": [
+       3,
+       0,
+       1
+      ],
+      "l": 6,
+      "d": [
+       -1,
+       0,
+       0
+      ],
+      "f": [
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         -1,
+         0
+        ]
+       },
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         0,
+         1
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "kind": "edge",
+     "body": "smFlange_tl0015",
+     "sig": {
+      "t": "LINE",
+      "s": [
+       6,
+       0.0396,
+       1
+      ],
+      "e": [
+       6,
+       0,
+       1
+      ],
+      "m": [
+       6,
+       0.0198,
+       1
+      ],
+      "l": 0.0396,
+      "d": [
+       0,
+       -1,
+       0
+      ],
+      "f": [
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         0,
+         1
+        ]
+       },
+       {
+        "t": "PLANE",
+        "n": [
+         1,
+         0,
+         0
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "alignment": "symmetric",
+   "relief": "default",
+   "extents": "align",
+   "transition": "smooth"
+  },
+  {
+   "id": "smHem_tl0020",
+   "type": "smHem",
+   "name": "Hem1",
+   "edges": [
+    {
+     "kind": "edge",
+     "body": "smFlange_tl0015",
+     "sig": {
+      "t": "LINE",
+      "s": [
+       5.8812,
+       3.9604,
+       1
+      ],
+      "e": [
+       0,
+       3.9604,
+       1
+      ],
+      "m": [
+       2.9406,
+       3.9604,
+       1
+      ],
+      "l": 5.8812,
+      "d": [
+       -1,
+       0,
+       0
+      ],
+      "f": [
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         -1,
+         0
+        ]
+       },
+       {
+        "t": "PLANE",
+        "n": [
+         0,
+         0,
+         1
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "hemType": "flat",
+   "position": "tangent",
+   "flip": false,
+   "miter": false,
+   "lengthParam": "d7"
+  }
+ ],
+ "marker": 7,
+ "bodies": {},
+ "comps": {},
+ "sketchVis": {},
+ "planeVis": {},
+ "originVisible": false,
+ "counters": {},
+ "sheetRules": [],
+ "activeSheetRule": null,
+ "ductStandards": null,
+ "namedViews": [],
+ "selSets": [],
+ "drawings": [],
+ "home": null
+}

@@ -1,0 +1,38 @@
+{
+  "id": "walk-open-building",
+  "title": "Open an architect's model and see what is in it",
+  "program": "jdcad",
+  "summary": "Open an IFC file in BUILDING, look at a level plan, click a room and check what came in.",
+  "order": 6,
+  "keywords": ["architect model", "ifc", "building", "plan", "room", "counts"],
+  "related": ["cad-guide-building-open", "cad-guide-building-plan"],
+  "steps": [
+    {
+      "text": "Click Open Building Model… and pick the architect's .ifc file.",
+      "program": "jdcad",
+      "show": "building.open",
+      "done": { "cmd": "building.open" },
+      "more": "A .rvt file works too, but it gives what the Revit reader finds in it. See [Open an architect's model](help:cad-guide-building-open)."
+    },
+    {
+      "text": "Click Plan to see a level from above, cut at the cut height.",
+      "program": "jdcad",
+      "show": "building.plan",
+      "done": { "cmd": "building.plan" },
+      "more": "The VIEW group's menu lists the levels. See [Plans and the cut height](help:cad-guide-building-plan)."
+    },
+    {
+      "text": "Click a room, a wall or a door. PROPERTIES shows what it is.",
+      "program": "jdcad",
+      "show": "building.props",
+      "more": "Click Properties to open the panel again."
+    },
+    {
+      "text": "Click Counts… to see what came in as real elements and what as shapes.",
+      "program": "jdcad",
+      "show": "building.counts",
+      "done": { "cmd": "building.counts" },
+      "more": "After a .rvt file this is where you see how much the Revit reader gave."
+    }
+  ]
+}

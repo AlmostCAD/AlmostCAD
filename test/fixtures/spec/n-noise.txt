@@ -1,0 +1,26 @@
+SECTION 22 11 16 - DOMESTIC WATER PIPING
+PART 2 - PRODUCTS
+2.1 VALVES
+  A. Ball valves: Class 125, bronze body, full port.
+END OF SECTION 22 11 16
+SECTION 23 05 19 - METERS AND GAGES FOR HVAC PIPING
+PART 2 - PRODUCTS
+2.1 PRESSURE GAGES
+  A. Dial gauges, 4-1/2 inch, 0 to 100 psi, with a 20 gauge steel case.
+END OF SECTION 23 05 19
+SECTION 26 05 33 - RACEWAYS AND BOXES
+PART 3 - EXECUTION
+3.1 INSTALLATION
+  A. Flexible metal conduit to motors: 6 feet maximum length.
+END OF SECTION 26 05 33
+SECTION 09 21 16 - GYPSUM BOARD ASSEMBLIES
+PART 2 - PRODUCTS
+2.1 FRAMING
+  A. Steel studs: 20 gauge minimum at door frames.
+END OF SECTION 09 21 16
+SECTION 23 34 16 - CENTRIFUGAL HVAC FANS
+PART 2 - PRODUCTS
+2.1 PERFORMANCE
+  A. Fan performance: total static pressure 2.5 in. wg at the scheduled airflow.
+  B. Duct hangers: 18 gauge galvanized straps.
+END OF SECTION 23 34 16

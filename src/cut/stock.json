@@ -1,0 +1,21 @@
+{
+  "_comment": "CUT workspace: the stock library's sheet sizes (inches; w = along the table's X, the sheet's length; h = across) and the starting library a shop gets before it enters its own (Stock Library...: what it has on hand, per material and thickness, saved in its settings). A coil is cut as long as the nest needs, up to maxLength (the table's nest limit), the separation cut a little past the last part. A remnant kept after a nest is offered first next time, when its material and thickness match. Sizes are the common mill sizes; nothing here is a shop's count.",
+  "verify": true,
+  "sizes": [
+    { "id": "48x96", "name": "48\" x 96\"", "kind": "sheet", "w": 96, "h": 48 },
+    { "id": "48x120", "name": "48\" x 120\"", "kind": "sheet", "w": 120, "h": 48 },
+    { "id": "60x120", "name": "60\" x 120\"", "kind": "sheet", "w": 120, "h": 60 },
+    { "id": "coil60", "name": "Coil 60\" wide", "kind": "coil", "w": 118, "h": 60, "maxLength": 118 }
+  ],
+  "library": [
+    { "size": "48x96", "material": "*", "T": null, "onHand": null },
+    { "size": "48x120", "material": "*", "T": null, "onHand": null },
+    { "size": "60x120", "material": "*", "T": null, "onHand": null },
+    { "size": "coil60", "material": "galv", "T": null, "onHand": null }
+  ],
+  "remnants": {
+    "_comment": "The least size an offcut must have along and across to be kept, and the band the parts' side is stepped in for an offcut kept in the shape the parts leave (inches).",
+    "minSize": 12,
+    "band": 2
+  }
+}

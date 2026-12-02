@@ -1,0 +1,146 @@
+{
+  "_about": "Neutral takeoff defaults (design guidance and typical catalog sizes, not shop numbers). Every value is a starting point the shop can change in Preferences > Takeoff Standards (prefs.takeoff overrides these). VERIFY before relying on any of them.",
+  "velocityFpm": {
+    "_about": "Highest air speed a duct is checked against, by where it sits. Above it the check says so (a warning, not an error).",
+    "supplyUpstream": 2500,
+    "supplyDownstream": 1200,
+    "return": 1500,
+    "exhaust": 1500,
+    "outside": 1000,
+    "runout": 900,
+    "verify": true
+  },
+  "frictionInWg": {
+    "_about": "Equal friction design rate the duct sizing check holds each duct to: inches of water lost per 100 ft (ASHRAE duct design). A duct losing more than the rate and the tolerance is called undersized for its air (a warning, with the size that carries it); one losing less than the low share is called oversized (a note). Sizes are never changed.",
+    "supplyUpstream": 0.2,
+    "supplyDownstream": 0.1,
+    "return": 0.08,
+    "exhaust": 0.08,
+    "outside": 0.08,
+    "overPct": 100,
+    "lowShare": 0.1,
+    "verify": true
+  },
+  "transitionDeg": {
+    "_about": "Steepest side of a transition (degrees off the duct's axis): getting bigger along the air, getting smaller.",
+    "diverging": 20,
+    "converging": 30,
+    "verify": true
+  },
+  "clearanceIn": {
+    "_about": "Room kept between a duct and the ceiling under it / the structure over it / another duct line it crosses.",
+    "ceiling": 2,
+    "structure": 1,
+    "between": 1,
+    "verify": true
+  },
+  "ceilingFt": { "_about": "Ceiling height above the floor when the takeoff does not say (TAKEOFF > Heights sets it per takeoff).", "value": 9, "verify": true },
+  "plenumIn": { "_about": "Ceiling to the bottom of the structure when the takeoff does not say.", "value": 36, "verify": true },
+  "offsetDeg": { "_about": "Slope of an offset (a duct going up or down to pass another): degrees off the duct's axis.", "value": 45, "verify": true },
+  "planOffset": { "_about": "A jog in plan (a line stepping off its way and back onto it over a slanted leg) is made one piece, an offset transition, when its slanted leg is no steeper than maxDeg off the line's way and no longer than maxIn along it; steeper or longer, two elbows and a straight. PROPERTIES > Type changes one.", "maxDeg": 45, "maxIn": 96, "verify": true },
+  "accessoryIn": {
+    "_about": "Length along the duct of what goes in a straight (TAKEOFF's Add Accessory and the damper / access door marks JD Takeoff reads): a manual volume damper, a fire damper's sleeve, an access door's straight, a splitter's straight, a flex connector at a fan.",
+    "damper": 12,
+    "fireDamper": 16,
+    "accessDoor": 18,
+    "splitter": 24,
+    "flexConnector": 6,
+    "verify": true
+  },
+  "fanFlex": {
+    "_about": "A flex connector where a duct meets a fan or an air handler (specifications call for flexible connections at fans and at equipment that needs vibration isolation): made in the duct at that end. A duct end's own Flex connector row says otherwise for that end.",
+    "value": true,
+    "verify": true
+  },
+  "clashIn": {
+    "_about": "Two separate duct lines that overlap: under `tight` it is the plan's own slop and not shown; under `crash` a nudge (a warning); `crash` and over, one has to go over, under or around (an error).",
+    "tight": 0.5,
+    "crash": 2,
+    "verify": true
+  },
+  "airflowTolerancePct": {
+    "_about": "How far the terminals on a box may add up away from what the schedule says before it is flagged.",
+    "value": 10,
+    "verify": true
+  },
+  "flexMaxFt": { "value": 5, "verify": true },
+  "jointIn": { "_about": "Straight duct length between joints when the job does not say.", "value": 60, "verify": true },
+  "liner": {
+    "_about": "A lined duct's liner when neither its line nor the job's spec (the drawings' notes, TAKEOFF > Duct Liner) says one, and whether the drawings' sizes are clear inside (SMACNA: a lined duct's sheet metal is bigger by its liner on every side) when the drawings do not say.",
+    "thicknessIn": 1,
+    "clearInside": true,
+    "verify": true
+  },
+  "elbowRadius": {
+    "_about": "Centerline radius of a radius elbow as a multiple of the duct's width in the turn (rectangular / flat oval) or diameter (round).",
+    "rect": 1.0,
+    "round": 1.5,
+    "verify": true
+  },
+  "roughnessMm": {
+    "_about": "Roughness of the air-side face of a lined duct (millimeters), for Pressure Drop's friction when Fittings is Formulas: a faced liner, a spray-coated one. The takeoff picks one in TAKEOFF > Duct Liner (Faced is the default). ASHRAE Fundamentals duct design lists the roughness of fibrous glass duct liner by its surface; the numbers were not checked against the book here.",
+    "linerFacedMm": 1.5,
+    "linerSprayedMm": 4.5,
+    "verify": true
+  },
+  "fittingLoss": {
+    "_about": "A loss coefficient (C, times the velocity pressure) the shop types for a kind of fitting in Preferences > Takeoff Standards > Fitting losses: it is used for every fitting of that kind instead of a calculated one. None is shipped. Kinds: elbow, transition, tee_run, tee_branch, tap_run, tap_branch.",
+    "verify": true
+  },
+  "ratedWall": {
+    "_about": "Which rated walls need a damper where a duct crosses them (CHECK > Rated walls): a wall rated for at least minMinutes (0 = every wall that has a rating; an unknown rating counts as rated and is a warning), and how far along the duct a damper may sit from the wall and still count as the wall's (reachIn, inches; 0 = the damper has to be in the wall's thickness). The jurisdiction's rules decide both: set them for the job.",
+    "minMinutes": 0,
+    "reachIn": 0,
+    "thicknessIn": 6,
+    "verify": true
+  },
+  "makeupAir": {
+    "_about": "How close a zone's make-up air has to be to its exhaust (CHECK > Make-Up Air): the difference allowed, in cfm, either way, before the check warns.",
+    "toleranceCfm": 100,
+    "verify": true
+  },
+  "tapCollarIn": { "_about": "Length of a branch's tap collar / spin-in on its main.", "value": 4, "verify": true },
+  "runoutStubIn": { "_about": "Hard duct from a spin-in to where the flex starts.", "value": 6, "verify": true },
+  "defaultDuctGapIn": { "_about": "Duct bottom above the ceiling when the takeoff gives no height.", "value": 6, "verify": true },
+  "levelHeightFt": { "_about": "Floor to floor when the job does not say (risers go up this far).", "value": 14, "verify": true },
+  "vavCasing": {
+    "_about": "Typical single-duct VAV box casing by inlet diameter (inches): [width, height, length]. Catalog sizes vary by maker.",
+    "6": [12, 10, 15],
+    "8": [12, 10, 15],
+    "10": [14, 12.5, 15],
+    "12": [16, 14, 15],
+    "14": [20, 16, 15],
+    "16": [24, 18, 18],
+    "verify": true
+  },
+  "rtuTypical": {
+    "_about": "Typical packaged rooftop unit outline by supply cfm (up to): [length, width, height] inches, on a 14 in curb.",
+    "sizes": [[2000, 74, 47, 34], [4000, 90, 59, 42], [6000, 112, 71, 50], [10000, 140, 85, 60], [20000, 220, 92, 74]],
+    "curb": 14,
+    "verify": true
+  },
+  "fanTypical": {
+    "_about": "Typical fan outlines by cfm (up to): inline [length, width, height]; roof upblast / downblast [curb, hood diameter, height].",
+    "inline": [[1000, 24, 16, 16], [3000, 32, 22, 22], [8000, 44, 30, 30]],
+    "roof": [[1000, 20, 30, 20], [3000, 26, 40, 26], [8000, 36, 54, 34]],
+    "verify": true
+  },
+  "faceIn": { "_about": "Diffuser / grille face when the schedule does not give one.", "value": 24, "verify": true },
+  "hangers": {
+    "_about": "How duct is hung (TAKEOFF > Lay Out Hangers, hangers.js). The shop's own hanger tables (TAKEOFF > Hangers > Hanger Tables…) size the hangers; these are the shop's choices: the hanger on rectangular duct (trapeze: two rods and a strut or angle under the duct; strap: a pair of straps up its sides) and on round (band: a strap band and one rod; strap), the spacing (one of the columns of the shop's rectangular table; the round table's own spacing), how far the rods stand off the duct's sides (up to the limit in the hanger tables), the strut past each rod, the rod past the strut, the strap over the top, a free end's hanger in from the end (36 in. at most), the smallest rod, strut or angle, and the word for what holds a rod up.",
+    "rectType": "trapeze",
+    "roundType": "band",
+    "rectSpacingFt": 8,
+    "roundSpacingFt": 12,
+    "flexSpacingFt": 4,
+    "rodOutIn": 2,
+    "strutPastIn": 2,
+    "rodBelowIn": 2,
+    "strapTopIn": 2,
+    "endIn": 12,
+    "minRodIn": 0.25,
+    "member": "strut",
+    "upper": "Upper attachment",
+    "verify": true
+  }
+}

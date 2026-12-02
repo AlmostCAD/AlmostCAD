@@ -1,0 +1,1387 @@
+{
+ "_about": "Mechanical properties for SIMULATION (stress and deflection of frames): modulus E, shear modulus G, Poisson nu, minimum (or typical) yield Fy and tensile Fu, in ksi as published. basis says whether a value is a specification minimum or a typical value; verify marks a row whose sources disagree or are thin (the note says how). Family defaults follow AISC Modern Steel Construction, April 2018, Are You Properly Specifying Materials? (s1): W A992, M/S A36, C/MC A992, HP A572 Gr 50, angles as M/S, tees as the shape they are cut from, rectangular HSS A500 Gr C (50 ksi), round HSS A500 Gr C (46 ksi), pipe A53 Gr B, plates and bars A36. Strut channel: A653 SS Gr 33 (pre-galvanized) with the AISI S100 E and G; T-slot: 6105-T5. Add a material here, never in code. Thermal properties (c117s) are in each grade's \"thermal\" (see notes).",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "AISC Modern Steel Construction (Apr 2018) - Are You Properly Specifying Materials?",
+   "url": "https://www.aisc.org/globalassets/modern-steel/archives/2018/04/areyouproperlyspecifyingmaterials.pdf"
+  },
+  {
+   "id": "s2",
+   "title": "ICC-ES ESR-4651P SIN Beam US Technical Guide, Sec 1.7 symbols (quotes ANSI/AISC 360-16 and AISI S100 E and G)",
+   "url": "https://icc-es.org/wp-content/uploads/report-directory/ESR-4651P_SIN_Beam-US_Technical_Guide_v01-6_Sealed.pdf"
+  },
+  {
+   "id": "s3",
+   "title": "Engineers Edge - AISC Version 13.0 properties viewer nomenclature (E 29,000 ksi, G 11,200 ksi)",
+   "url": "https://www.engineersedge.com/materials/aisc_13th_edition_ultimate_structural_shapes_properties_viewer__12929.htm"
+  },
+  {
+   "id": "s4",
+   "title": "Atlas Tube - ASTM A1085 Properties Chart (A1085 vs A500 Gr B round/rect)",
+   "url": "https://www.atlastube.com/wp-content/uploads/2018/02/ASTM-A1085-Properties-Chart-PRG.pdf"
+  },
+  {
+   "id": "s5",
+   "title": "Atlas Tube - What the Spec: Minimum Yield of ASTM A500",
+   "url": "https://www.atlastube.com/atlas-observer/what-the-spec-minimum-yields-of-astm-a500/"
+  },
+  {
+   "id": "s6",
+   "title": "Atlas Tube - Introduction of Common HSS Specifications",
+   "url": "https://www.atlastube.com/atlas-observer/introduction-of-common-hss-specifications/"
+  },
+  {
+   "id": "s7",
+   "title": "Atlas Tube - Steel Grade Comparison Flyer A53 vs A500 vs A1085",
+   "url": "https://www.atlastube.com/wp-content/uploads/2018/02/Steel-Grade-Comparison-Flyer-ASTM-A53-vs.-ASTM-A500-vs.-ASTM-A1085.pdf"
+  },
+  {
+   "id": "s8",
+   "title": "Steel Tube Institute - Understanding HSS Material Specifications (2022)",
+   "url": "https://steeltubeinstitute.org/wp-content/uploads/2022/08/HSS_Article_ASTM-080722.pdf"
+  },
+  {
+   "id": "s9",
+   "title": "Totten Tubes - Structural A500 Rectangular Tubing",
+   "url": "https://www.tottentubes.com/structural-a500-rectangular-tubing"
+  },
+  {
+   "id": "s10",
+   "title": "SSMA Technical Guide 2024 - material specification table (A653 SS Grade 33: Fy 33, Fu 45)",
+   "url": "https://ssma.com/wp-content/uploads/2024/07/24-7-SSMA-Technical-Guide.pdf"
+  },
+  {
+   "id": "s11",
+   "title": "The STEEL Network - cold formed framing technical catalog (Grade 33: 33/45 ksi)",
+   "url": "https://steelnetwork.com/wp-content/uploads/2020/12/tsn-cold-formed-steel-framing-standard-stud-technical-catalog.pdf"
+  },
+  {
+   "id": "s12",
+   "title": "Unistrut - Cold-Forming Strength Increase (A1011 SS Gr 33, virgin Fy 33 ksi, formed ~42 ksi)",
+   "url": "https://unistrut-us-live.ae-admin.com/resources/technical-documents/cold-forming-strength-increase"
+  },
+  {
+   "id": "s13",
+   "title": "Eaton B-Line strut datasheet (A1011 / A653, 33,000 psi min yield, avg 42,000 psi after cold work)",
+   "url": "https://docs.steinerelectric.com/B_Line_B22SH_120PLN_Datasheet_1.pdf"
+  },
+  {
+   "id": "s14",
+   "title": "Aluminum Association - Aluminum Design Manual errata page (6105-T5, 6063-T6 extrusion minimum Ftu/Fty)",
+   "url": "https://www.aluminum.org/sites/default/files/2021-10/ASD20XXErrataPage11-3_October112019.pdf"
+  },
+  {
+   "id": "s15",
+   "title": "PA International - Aluminium Alloy 6005/6105/6005A (6105-T5 minimums)",
+   "url": "https://www.pa-international.com.au/pa/images/stories/Aluminium_Alloy_6005_6105_6005A.pdf"
+  },
+  {
+   "id": "s16",
+   "title": "MakeItFrom - 6105-T5 Aluminum (last resort)",
+   "url": "https://www.makeitfrom.com/material-properties/6105-T5-Aluminum"
+  },
+  {
+   "id": "s17",
+   "title": "MakeItFrom - 6063-T6 Aluminum (last resort)",
+   "url": "https://www.makeitfrom.com/material-properties/6063-T6-Aluminum"
+  },
+  {
+   "id": "s18",
+   "title": "Aerospace Metals - Aluminum 6063-T6 data sheet (Aluminum Association typical)",
+   "url": "https://www.aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6063-T6.pdf"
+  },
+  {
+   "id": "s19",
+   "title": "Alliance Aluminum 6063-T6 data sheet",
+   "url": "https://www.allianceorg.com/pdfs/alumext/6063t6.pdf"
+  },
+  {
+   "id": "s20",
+   "title": "Aerospace Metals - Aluminum 6061-T6/T651 data sheet",
+   "url": "https://www.aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6061-T6-6061-T651.pdf"
+  },
+  {
+   "id": "s21",
+   "title": "MakeItFrom - 5052-H32 Aluminum (last resort)",
+   "url": "https://www.makeitfrom.com/material-properties/5052-H32-Aluminum"
+  },
+  {
+   "id": "s22",
+   "title": "KMAC Distribution - 3003-H14 aluminum data",
+   "url": "https://kmac-distribution.com/technical/3003-aluminum.htm"
+  },
+  {
+   "id": "s23",
+   "title": "Elgin / MW Components - Carbon Steel Grade 1018 data sheet (cold drawn)",
+   "url": "https://www.mwcomponents.com/uploads/Resource-Center/Elgin-Material-Sheets/Carbon-Steel-Grade-1018-Data-Sheet_Elgin.pdf"
+  },
+  {
+   "id": "s24",
+   "title": "MakeItFrom - Normalized 4130 Cr-Mo Steel (last resort)",
+   "url": "https://makeitfrom.com/material-properties/Normalized-4130-Cr-Mo-Steel"
+  },
+  {
+   "id": "s25",
+   "title": "MakeItFrom - Quenched and Tempered 4140 Cr-Mo Steel (last resort)",
+   "url": "https://www.makeitfrom.com/material-properties/Quenched-and-Tempered-4140-Cr-Mo-Steel"
+  },
+  {
+   "id": "s26",
+   "title": "voestalpine High Performance Metals - 4140 datasheet (Q&T ranges)",
+   "url": "https://www.voestalpine.com/highperformancemetals/australia/app/uploads/sites/265/2024/08/Datasheet-4140-2026-v1.pdf"
+  },
+  {
+   "id": "s27",
+   "title": "materialwelding.com - AISI 4140 material properties (condition ambiguous)",
+   "url": "https://materialwelding.com/aisi-4140-steel-uns-g41400-material-properties/"
+  },
+  {
+   "id": "s28",
+   "title": "MakeItFrom - SAE-AISI 1045 (last resort)",
+   "url": "https://www.makeitfrom.com/material-properties/SAE-AISI-1045-S45C-G10450-Carbon-Steel"
+  },
+  {
+   "id": "s29",
+   "title": "Coiling Technologies - AISI 1074/1075 carbon steel springs",
+   "url": "https://www.coilingtech.com/aisi-1074-1075-springs/"
+  },
+  {
+   "id": "s30",
+   "title": "Suppliers Online - 1075 property page",
+   "url": "https://www.suppliersonline.com/propertypages/1075.asp"
+  },
+  {
+   "id": "s31",
+   "title": "Master Spring - Properties of Materials (A228 music wire, A682 strip)",
+   "url": "https://www.masterspring.com/wp-content/uploads/2021/12/properties_of_materials.pdf"
+  },
+  {
+   "id": "s32",
+   "title": "MakeItFrom - ASTM A228 Music Wire (last resort)",
+   "url": "https://www.makeitfrom.com/material-properties/ASTM-A228-SWP-A-K08500-Music-Wire"
+  },
+  {
+   "id": "s33",
+   "title": "Rolled Alloys - 304/304L data sheet (representative properties)",
+   "url": "https://www.rolledalloys.ca/wp-content/uploads/304-304L_stainless-steel-data-sheet-rolled-alloys.pdf"
+  },
+  {
+   "id": "s34",
+   "title": "Rolled Alloys - 316/316L data sheet (min per A240 and typical)",
+   "url": "https://www.rolledalloys.ca/wp-content/uploads/316-316L_Data-Sheet-Rolled-Alloys.pdf"
+  },
+  {
+   "id": "s35",
+   "title": "Concast Metal Products - C93200 (ASTM B505 minimums, E)",
+   "url": "https://concast.com/c93200.php"
+  },
+  {
+   "id": "s36",
+   "title": "MakeItFrom - UNS C93200 Bearing Bronze (last resort)",
+   "url": "https://www.makeitfrom.com/material-properties/UNS-C93200-SAE-660-Bearing-Bronze"
+  },
+  {
+   "id": "s37",
+   "title": "National Bronze - C86300 Manganese Bronze",
+   "url": "https://nationalbronze.com/C86300_Manganese_Bronze.php"
+  },
+  {
+   "id": "s38",
+   "title": "MakeItFrom - UNS C86300 Manganese Bronze (last resort)",
+   "url": "https://www.makeitfrom.com/material-properties/UNS-C86300-Manganese-Bronze"
+  },
+  {
+   "id": "s39",
+   "title": "Copper Development Association - Free-Cutting Brass C36000 (B16 rod, spec min / typical)",
+   "url": "https://copper.org/applications/rodbar/alloy360/free_cutting.php"
+  },
+  {
+   "id": "s40",
+   "title": "MakeItFrom - Half Hard H02 C36000 Brass (last resort)",
+   "url": "https://www.makeitfrom.com/material-properties/Half-Hard-H02-C36000-Brass"
+  },
+  {
+   "id": "s41",
+   "title": "Professional Plastics - Delrin 150 data sheet (DuPont typical)",
+   "url": "https://www.plasticsintl.com/media/05oith4t/delrin-150-data-sheet.pdf"
+  },
+  {
+   "id": "s42",
+   "title": "Mitsubishi Chemical Advanced Materials (Polymershapes) - Acetron POM-H datasheet",
+   "url": "https://www.polymershapes.com/wp-content/uploads/2020/04/Polymershapes_MitsubishiChemicalAdvancedMaterials_DataSheet_Acetron-POM-H.pdf"
+  },
+  {
+   "id": "s43",
+   "title": "Mitsubishi Chemical Advanced Materials (Polymershapes) - Nylon 101 datasheet",
+   "url": "https://www.polymershapes.com/wp-content/uploads/2020/04/Polymershapes_MitsubishiChemicalAdvancedMaterials_DataSheet-Nylon-101.pdf"
+  },
+  {
+   "id": "s44",
+   "title": "MakeItFrom - Nylon 6/6 (generic; very wide range) (last resort)",
+   "url": "https://www.makeitfrom.com/material-properties/Polyamide-PA-Nylon-6-6-66-Nylon-101"
+  },
+  {
+   "id": "s45",
+   "title": "Quickparts - UHMW-PE datasheet (GEHR PE-UHMW, ISO 527)",
+   "url": "https://quickparts.com/wp-content/uploads/2024/05/UHMW-PE.pdf"
+  },
+  {
+   "id": "s46",
+   "title": "TSE Industries - Plastics Material Properties UHMW",
+   "url": "https://www.tse-industries.com/wp-content/uploads/Plastics-Material-Properties-UHMW.pdf"
+  },
+  {
+   "id": "s47",
+   "title": "MakeItFrom - UHMW-PE (last resort)",
+   "url": "https://makeitfrom.com/material-properties/Ultra-High-Molecular-Weight-Polyethylene-UHMW-PE"
+  },
+  {
+   "id": "s48",
+   "title": "Quickparts - Elastomer datasheet (90A polyurethane, ASTM D412)",
+   "url": "https://quickparts.com/wp-content/uploads/2024/05/Elastomer.pdf"
+  },
+  {
+   "id": "s49",
+   "title": "Canyon Components - PU90TY00 90 Shore A polyether polyurethane datasheet",
+   "url": "https://www.canyoncomponents.com/downloads/Pub/DtaMrk/CC/PU90TY00-Datasheet.pdf"
+  },
+  {
+   "id": "s50",
+   "title": "SpotMaterial - Natural rubber (NR) design properties",
+   "url": "https://spotmaterial.com/material/natural-rubber/rubber-nr/"
+  },
+  {
+   "id": "s51",
+   "title": "igus - iglide/iglidur G300 material data",
+   "url": "https://www.igus.com/info/iglide-material-g300"
+  },
+  {
+   "id": "s52",
+   "title": "Engineering ToolBox - Poisson's ratio table",
+   "url": "https://www.engineeringtoolbox.com/poissons-ratio-d_1224.html"
+  },
+  {
+   "id": "s53",
+   "title": "Conklin Metal - Galvanized Steel Spec Sheet (typical hot-dip CS)",
+   "url": "https://www.conklinmetal.com/wp-content/uploads/2019/08/Galvanized-Steel-Spec-Sheet.pdf"
+  },
+  {
+   "id": "s54",
+   "title": "Total Materia - A 1046 SS Grade 33 (different spec; corroboration only)",
+   "url": "https://www.totalmateria.com/en-us/material/1624925"
+  },
+  {
+   "id": "st1",
+   "title": "Typical thermal properties (conductivity, specific heat, expansion, density) as commonly published for the alloy or plastic: MatWeb property pages and ASM Handbook Vol. 1/2 tables (typical, not minimums)",
+   "url": "https://www.matweb.com/"
+  },
+  {
+   "id": "st2",
+   "title": "Engineering ToolBox: thermal conductivity, specific heat and expansion of common metals and plastics (cross-check)",
+   "url": "https://www.engineeringtoolbox.com/"
+  }
+ ],
+ "byFamily": {
+  "W": "a992",
+  "WT": "a992",
+  "M": "a36",
+  "MT": "a36",
+  "S": "a36",
+  "ST": "a36",
+  "C": "a992",
+  "MC": "a992",
+  "HP": "a572_50",
+  "L": "a36",
+  "HSSR": "a500c_rect",
+  "HSSC": "a500c_round",
+  "PIPE": "a53b",
+  "FB": "a36",
+  "SB": "a36",
+  "RB": "a36",
+  "PL": "a36",
+  "STRUT": "a653_ss33",
+  "TSLOT": "al6105_t5"
+ },
+ "byPhysical": {
+  "al6061": "al6061_t6",
+  "al6061_anod": "al6061_t6",
+  "al5052": "al5052_h32",
+  "al3003": "al3003_h14",
+  "st1018": "s1018_cr",
+  "st_a36": "a36",
+  "st4130": "s4130_n",
+  "st4140": "s4140_ann",
+  "st4140_ht": "s4140_qt",
+  "st1045_chrome": "s1045",
+  "st1075": "s1075",
+  "st_plain": "a36",
+  "st_zinc": "s1018_cr",
+  "st_galv": "galv_cs",
+  "st_black": "s1018_cr",
+  "music_wire": "music_wire_a228",
+  "ss304": "ss304_ann",
+  "ss316": "ss316_ann",
+  "bronze932": "c93200",
+  "bronze673": "c86300",
+  "brass360": "c36000",
+  "acetal": "delrin_150",
+  "iglide": "iglide_g300",
+  "nylon66": "nylon66",
+  "uhmw": "uhmw",
+  "urethane90": "urethane_90a",
+  "rubber_black": "rubber_black"
+ },
+ "grades": [
+  {
+   "key": "a992",
+   "name": "ASTM A992",
+   "use": "W shapes",
+   "E_ksi": 29000,
+   "G_ksi": 11200,
+   "nu": null,
+   "Fy_ksi": 50,
+   "Fu_ksi": 65,
+   "basis": "spec minimum",
+   "src": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "verify": false,
+   "note": "E and G: 29,000 / 11,200 ksi as quoted for ANSI/AISC 360-16 in s2 (ICC-ES doc) and s3 (Engineers Edge AISC 13.0 viewer nomenclature); aisc.org's own Specification PDF could not be fetched. nu not found on any page read (implied 0.295 from E/2G-1, derived not sourced).",
+   "thermal": {
+    "k_btu_hr_ft_F": 29.0,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.5,
+    "density_lb_in3": 0.2836,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "a36",
+   "name": "ASTM A36",
+   "use": "plates, bars, angles, channels",
+   "E_ksi": 29000,
+   "G_ksi": 11200,
+   "nu": null,
+   "Fy_ksi": 36,
+   "Fu_ksi": 58,
+   "basis": "spec minimum",
+   "src": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "verify": false,
+   "note": "Fu is the low end of the 58-80 ksi range (AISC Table 2-4 as relayed by s1). E and G: 29,000 / 11,200 ksi as quoted for ANSI/AISC 360-16 in s2 (ICC-ES doc) and s3 (Engineers Edge AISC 13.0 viewer nomenclature); aisc.org's own Specification PDF could not be fetched. nu not found on any page read (implied 0.295 from E/2G-1, derived not sourced).",
+   "thermal": {
+    "k_btu_hr_ft_F": 29.0,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.5,
+    "density_lb_in3": 0.2836,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "a572_50",
+   "name": "ASTM A572 Grade 50",
+   "use": "plates, shapes",
+   "E_ksi": 29000,
+   "G_ksi": 11200,
+   "nu": null,
+   "Fy_ksi": 50,
+   "Fu_ksi": 65,
+   "basis": "spec minimum",
+   "src": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "verify": false,
+   "note": "s1: for plates up to 4 in. E and G: 29,000 / 11,200 ksi as quoted for ANSI/AISC 360-16 in s2 (ICC-ES doc) and s3 (Engineers Edge AISC 13.0 viewer nomenclature); aisc.org's own Specification PDF could not be fetched. nu not found on any page read (implied 0.295 from E/2G-1, derived not sourced).",
+   "thermal": {
+    "k_btu_hr_ft_F": 29.0,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.5,
+    "density_lb_in3": 0.2836,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "a500b_rect",
+   "name": "ASTM A500 Grade B - rectangular/square HSS",
+   "use": "HSS rectangular",
+   "E_ksi": 29000,
+   "G_ksi": 11200,
+   "nu": null,
+   "Fy_ksi": 46,
+   "Fu_ksi": 58,
+   "basis": "spec minimum",
+   "src": [
+    "s4",
+    "s9",
+    "s2",
+    "s3"
+   ],
+   "verify": false,
+   "note": "s4 (Atlas) and s9 (Totten) agree 46/58. E and G: 29,000 / 11,200 ksi as quoted for ANSI/AISC 360-16 in s2 (ICC-ES doc) and s3 (Engineers Edge AISC 13.0 viewer nomenclature); aisc.org's own Specification PDF could not be fetched. nu not found on any page read (implied 0.295 from E/2G-1, derived not sourced).",
+   "thermal": {
+    "k_btu_hr_ft_F": 29.0,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.5,
+    "density_lb_in3": 0.2836,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "a500b_round",
+   "name": "ASTM A500 Grade B - round HSS",
+   "use": "HSS round",
+   "E_ksi": 29000,
+   "G_ksi": 11200,
+   "nu": null,
+   "Fy_ksi": 42,
+   "Fu_ksi": 58,
+   "basis": "spec minimum",
+   "src": [
+    "s4",
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "verify": false,
+   "note": "s4 gives 42/58 round; s1 mentions Fy 42 for Gr B without shape. E and G: 29,000 / 11,200 ksi as quoted for ANSI/AISC 360-16 in s2 (ICC-ES doc) and s3 (Engineers Edge AISC 13.0 viewer nomenclature); aisc.org's own Specification PDF could not be fetched. nu not found on any page read (implied 0.295 from E/2G-1, derived not sourced).",
+   "thermal": {
+    "k_btu_hr_ft_F": 29.0,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.5,
+    "density_lb_in3": 0.2836,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "a500c_rect",
+   "name": "ASTM A500 Grade C - rectangular/square HSS",
+   "use": "HSS rectangular",
+   "E_ksi": 29000,
+   "G_ksi": 11200,
+   "nu": null,
+   "Fy_ksi": 50,
+   "Fu_ksi": 62,
+   "basis": "spec minimum",
+   "src": [
+    "s1",
+    "s5",
+    "s7",
+    "s8",
+    "s9",
+    "s2",
+    "s3"
+   ],
+   "verify": false,
+   "note": "E and G: 29,000 / 11,200 ksi as quoted for ANSI/AISC 360-16 in s2 (ICC-ES doc) and s3 (Engineers Edge AISC 13.0 viewer nomenclature); aisc.org's own Specification PDF could not be fetched. nu not found on any page read (implied 0.295 from E/2G-1, derived not sourced).",
+   "thermal": {
+    "k_btu_hr_ft_F": 29.0,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.5,
+    "density_lb_in3": 0.2836,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "a500c_round",
+   "name": "ASTM A500 Grade C - round HSS",
+   "use": "HSS round",
+   "E_ksi": 29000,
+   "G_ksi": 11200,
+   "nu": null,
+   "Fy_ksi": 46,
+   "Fu_ksi": 62,
+   "basis": "spec minimum",
+   "src": [
+    "s1",
+    "s5",
+    "s6",
+    "s8",
+    "s2",
+    "s3"
+   ],
+   "verify": true,
+   "note": "CONFLICT: s1 (AISC) and s5 (Atlas) give round 46 ksi / Fu 62. s8 (Steel Tube Institute) says 50/62 'for all HSS shapes, including round'. s6 (Atlas intro) states 50 ksi for rounds and 46 for shaped, which is the reverse of s1/s5 and of s9 (rectangular 50). Using 46 (AISC + Atlas + consistent with Gr B round<rect). E and G: 29,000 / 11,200 ksi as quoted for ANSI/AISC 360-16 in s2 (ICC-ES doc) and s3 (Engineers Edge AISC 13.0 viewer nomenclature); aisc.org's own Specification PDF could not be fetched. nu not found on any page read (implied 0.295 from E/2G-1, derived not sourced).",
+   "thermal": {
+    "k_btu_hr_ft_F": 29.0,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.5,
+    "density_lb_in3": 0.2836,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "a1085",
+   "name": "ASTM A1085 HSS",
+   "use": "HSS all shapes (Gr A)",
+   "E_ksi": 29000,
+   "G_ksi": 11200,
+   "nu": null,
+   "Fy_ksi": 50,
+   "Fu_ksi": 65,
+   "basis": "spec minimum",
+   "src": [
+    "s1",
+    "s4",
+    "s7",
+    "s6",
+    "s2",
+    "s3"
+   ],
+   "verify": false,
+   "note": "Single Fy for all shapes; max Fy 70 ksi (s4, s7). E and G: 29,000 / 11,200 ksi as quoted for ANSI/AISC 360-16 in s2 (ICC-ES doc) and s3 (Engineers Edge AISC 13.0 viewer nomenclature); aisc.org's own Specification PDF could not be fetched. nu not found on any page read (implied 0.295 from E/2G-1, derived not sourced).",
+   "thermal": {
+    "k_btu_hr_ft_F": 29.0,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.5,
+    "density_lb_in3": 0.2836,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "a53b",
+   "name": "ASTM A53 Grade B pipe",
+   "use": "pipe",
+   "E_ksi": 29000,
+   "G_ksi": 11200,
+   "nu": null,
+   "Fy_ksi": 35,
+   "Fu_ksi": 60,
+   "basis": "spec minimum",
+   "src": [
+    "s1",
+    "s7",
+    "s8",
+    "s2",
+    "s3"
+   ],
+   "verify": false,
+   "note": "E and G: 29,000 / 11,200 ksi as quoted for ANSI/AISC 360-16 in s2 (ICC-ES doc) and s3 (Engineers Edge AISC 13.0 viewer nomenclature); aisc.org's own Specification PDF could not be fetched. nu not found on any page read (implied 0.295 from E/2G-1, derived not sourced).",
+   "thermal": {
+    "k_btu_hr_ft_F": 29.0,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.5,
+    "density_lb_in3": 0.2836,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "a1011_ss33",
+   "name": "ASTM A1011 SS Grade 33",
+   "use": "hot-rolled strut channel (plain)",
+   "E_ksi": 29500,
+   "G_ksi": 11300,
+   "nu": null,
+   "Fy_ksi": 33,
+   "Fu_ksi": 45,
+   "basis": "spec minimum",
+   "src": [
+    "s12",
+    "s13",
+    "s11",
+    "s2",
+    "s54"
+   ],
+   "verify": true,
+   "note": "Fy 33 min is stated for A1011 by s12/s13. Fu 45 is NOT printed for A1011 on any page read; it is taken from Grade 33 structural tables (s10, s11). E 29,500 ksi and G 11,300 ksi are the AISI S100 (cold-formed) values quoted in s2, not Unistrut/B-Line published values (neither Unistrut nor B-Line pages read give E). Fu 45 from s10/s11 (A653 SS Gr 33 / Grade 33 studs); s54 (A1046 SS33: 310 MPa = 45 ksi, 230 MPa = 33 ksi) agrees but is a different spec. Unistrut/B-Line also state cold-forming raises channel yield to ~42 ksi average (s12, s13) and publish catalog loads on 25 ksi design stress; use Fy 33 for conservative checks.",
+   "thermal": {
+    "k_btu_hr_ft_F": 29.0,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.5,
+    "density_lb_in3": 0.2836,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "a653_ss33",
+   "name": "ASTM A653 SS Grade 33",
+   "use": "pre-galvanized strut channel",
+   "E_ksi": 29500,
+   "G_ksi": 11300,
+   "nu": null,
+   "Fy_ksi": 33,
+   "Fu_ksi": 45,
+   "basis": "spec minimum",
+   "src": [
+    "s10",
+    "s13",
+    "s11",
+    "s2",
+    "s54"
+   ],
+   "verify": false,
+   "note": "E 29,500 ksi and G 11,300 ksi are the AISI S100 (cold-formed) values quoted in s2, not Unistrut/B-Line published values (neither Unistrut nor B-Line pages read give E). Fu 45 from s10/s11 (A653 SS Gr 33 / Grade 33 studs); s54 (A1046 SS33: 310 MPa = 45 ksi, 230 MPa = 33 ksi) agrees but is a different spec. Unistrut/B-Line also state cold-forming raises channel yield to ~42 ksi average (s12, s13) and publish catalog loads on 25 ksi design stress; use Fy 33 for conservative checks.",
+   "thermal": {
+    "k_btu_hr_ft_F": 29.0,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.5,
+    "density_lb_in3": 0.2836,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "al6105_t5",
+   "name": "Aluminum 6105-T5",
+   "use": "T-slot extrusions",
+   "E_ksi": 9900,
+   "G_ksi": 3700,
+   "nu": 0.33,
+   "Fy_ksi": 35,
+   "Fu_ksi": 38,
+   "basis": "spec minimum",
+   "src": [
+    "s14",
+    "s15",
+    "s16"
+   ],
+   "verify": false,
+   "note": "Fy/Fu are minimums for wall <=0.500 in (s14, s15). E, G, nu from s16 (MakeItFrom, 68 GPa / 26 GPa as 9.9e6 / 3.7e6 psi; basis not stated). s16 also lists 270 MPa (39.2 ksi) yield / 280 MPa (40.6 ksi) tensile, presumably typical. No 80/20-specific datasheet could be read.",
+   "thermal": {
+    "k_btu_hr_ft_F": 111.0,
+    "cp_btu_lb_F": 0.214,
+    "alpha_uin_in_F": 13.0,
+    "density_lb_in3": 0.0975,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "al6063_t6",
+   "name": "Aluminum 6063-T6",
+   "use": "extrusions",
+   "E_ksi": 10000,
+   "G_ksi": 3740,
+   "nu": 0.33,
+   "Fy_ksi": 25,
+   "Fu_ksi": 30,
+   "basis": "spec minimum",
+   "src": [
+    "s14",
+    "s18",
+    "s19",
+    "s17"
+   ],
+   "verify": false,
+   "note": "Min Fty 25 / Ftu 30 ksi (s14, ADM extrusion table). Typical (Aluminum Association via s18, s19): Fty 31 / Ftu 35 ksi, E 10,000 ksi, nu 0.33, G 3,740 ksi. s17 MakeItFrom: 210 MPa (30.5 ksi) yield, 240 MPa (34.8 ksi) UTS, E 68 GPa. s18 notes AA data 'NOT FOR DESIGN'.",
+   "thermal": {
+    "k_btu_hr_ft_F": 116.0,
+    "cp_btu_lb_F": 0.215,
+    "alpha_uin_in_F": 13.0,
+    "density_lb_in3": 0.0975,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "al6061_t6",
+   "name": "Aluminum 6061-T6",
+   "use": null,
+   "E_ksi": 10000,
+   "G_ksi": 3770,
+   "nu": 0.33,
+   "Fy_ksi": 40,
+   "Fu_ksi": 45,
+   "basis": "typical",
+   "src": [
+    "s20",
+    "s52"
+   ],
+   "verify": true,
+   "note": "s20 (Aluminum Association typical, 'NOT FOR DESIGN'); nu and G in s20 are estimated from similar Al alloys. s52 lists nu 0.35 for 6061-T6 (conflict, small).",
+   "thermal": {
+    "k_btu_hr_ft_F": 96.5,
+    "cp_btu_lb_F": 0.214,
+    "alpha_uin_in_F": 13.1,
+    "density_lb_in3": 0.0975,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "al5052_h32",
+   "name": "Aluminum 5052-H32",
+   "use": null,
+   "E_ksi": 9900,
+   "G_ksi": 3700,
+   "nu": 0.33,
+   "Fy_ksi": 26.1,
+   "Fu_ksi": 33.4,
+   "basis": "typical",
+   "src": [
+    "s21"
+   ],
+   "verify": false,
+   "note": "MakeItFrom (last resort); basis not stated by source; 180/230 MPa converted (printed as 26/34 ksi).",
+   "thermal": {
+    "k_btu_hr_ft_F": 79.8,
+    "cp_btu_lb_F": 0.211,
+    "alpha_uin_in_F": 13.2,
+    "density_lb_in3": 0.0968,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "al3003_h14",
+   "name": "Aluminum 3003-H14",
+   "use": null,
+   "E_ksi": 10000,
+   "G_ksi": null,
+   "nu": 0.33,
+   "Fy_ksi": 21,
+   "Fu_ksi": 22,
+   "basis": "typical",
+   "src": [
+    "s22"
+   ],
+   "verify": false,
+   "note": "Distributor sheet; source does not say typical vs minimum (treated as typical). G not given.",
+   "thermal": {
+    "k_btu_hr_ft_F": 91.9,
+    "cp_btu_lb_F": 0.214,
+    "alpha_uin_in_F": 12.9,
+    "density_lb_in3": 0.0986,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "s1018_cr",
+   "name": "Steel 1018 cold rolled/cold drawn",
+   "use": null,
+   "E_ksi": 29000,
+   "G_ksi": null,
+   "nu": 0.29,
+   "Fy_ksi": 53.7,
+   "Fu_ksi": 63.8,
+   "basis": "typical",
+   "src": [
+    "s23"
+   ],
+   "verify": false,
+   "note": "s23 is a COLD DRAWN 1018 sheet (440 MPa UTS, 370 MPa yield); no cold-rolled-specific page read. Basis not stated by source. G not given.",
+   "thermal": {
+    "k_btu_hr_ft_F": 29.9,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.7,
+    "density_lb_in3": 0.284,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "s4130_n",
+   "name": "Steel 4130 normalized",
+   "use": null,
+   "E_ksi": 27560,
+   "G_ksi": 10590,
+   "nu": 0.29,
+   "Fy_ksi": 63.8,
+   "Fu_ksi": 97.2,
+   "basis": "typical",
+   "src": [
+    "s24"
+   ],
+   "verify": false,
+   "note": "MakeItFrom (last resort), converted from 190 GPa / 73 GPa / 440 / 670 MPa. Source E of 190 GPa is lower than the usual 200 GPa quoted for steel (s23 gives 200 GPa/29,000 ksi for 1018).",
+   "thermal": {
+    "k_btu_hr_ft_F": 24.6,
+    "cp_btu_lb_F": 0.114,
+    "alpha_uin_in_F": 6.8,
+    "density_lb_in3": 0.284,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "s4140_ann",
+   "name": "Steel 4140 annealed",
+   "use": null,
+   "E_ksi": null,
+   "G_ksi": null,
+   "nu": null,
+   "Fy_ksi": 60.2,
+   "Fu_ksi": 95,
+   "basis": "typical",
+   "src": [
+    "s27"
+   ],
+   "verify": true,
+   "note": "Only s27 (materialwelding.com): 95 ksi tensile, 60.2 ksi 'minimum' yield, condition described ambiguously ('quenched and tempered steel (here annealed version)'). E/nu not given there; s26 gives no annealed values. Total Materia (page read) shows E 190-210 GPa (27,560-30,460 ksi) for 4140 generally, tied to no condition. Treat as low-confidence.",
+   "thermal": {
+    "k_btu_hr_ft_F": 24.6,
+    "cp_btu_lb_F": 0.113,
+    "alpha_uin_in_F": 6.8,
+    "density_lb_in3": 0.284,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "s4140_qt",
+   "name": "Steel 4140 hardened (quench and tempered)",
+   "use": null,
+   "E_ksi": 27560,
+   "G_ksi": 10590,
+   "nu": 0.29,
+   "Fy_ksi": 107.3,
+   "Fu_ksi": 134.9,
+   "basis": "spec minimum (yield) / range (tensile)",
+   "src": [
+    "s26",
+    "s25"
+   ],
+   "verify": true,
+   "note": "s26 (voestalpine): 10-100 mm section Rp0.2 min 740 MPa, Rm 930-1080 MPa; 101-250 mm: min 665 MPa, 850-1000 MPa. Fy_ksi/Fu_ksi hold the 10-100 mm lower bounds; ranges give full spread (Fu range top 1080 MPa). s25 MakeItFrom lists a single Q&T point: 990 MPa (143.6 ksi) yield, 1080 MPa (156.6 ksi) UTS, E 190 GPa, nu 0.29, G 73 GPa; E/G/nu taken from s25. Tempering temperature determines strength; pick the range that matches the shop's temper.",
+   "thermal": {
+    "k_btu_hr_ft_F": 24.6,
+    "cp_btu_lb_F": 0.113,
+    "alpha_uin_in_F": 6.8,
+    "density_lb_in3": 0.284,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "s1045",
+   "name": "Steel 1045",
+   "use": null,
+   "E_ksi": 27560,
+   "G_ksi": 10440,
+   "nu": 0.29,
+   "Fy_ksi": 47.9,
+   "Fu_ksi": 89.9,
+   "basis": "typical",
+   "src": [
+    "s28"
+   ],
+   "verify": true,
+   "note": "MakeItFrom ranges across three unspecified variations (hot rolled / cold drawn / etc.); low end used for Fy/Fu. Condition not stated.",
+   "thermal": {
+    "k_btu_hr_ft_F": 28.8,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.4,
+    "density_lb_in3": 0.284,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "s1075",
+   "name": "Steel 1075 spring steel",
+   "use": null,
+   "E_ksi": 29700,
+   "G_ksi": 11600,
+   "nu": 0.3,
+   "Fy_ksi": null,
+   "Fu_ksi": null,
+   "basis": "typical",
+   "src": [
+    "s29",
+    "s30",
+    "s31"
+   ],
+   "verify": false,
+   "note": "E 29.7e3 and G 11.6e3 ksi from s29 (1074/1075 table). nu 0.3 from s30 (page gives modulus without units). No yield or tensile for 1075 found; s31 gives AISI 1074 A682 strip tensile 160-320 ksi (not 1075, condition dependent) and s30 says 'no data available'. Strength depends on temper.",
+   "thermal": {
+    "k_btu_hr_ft_F": 27.2,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.1,
+    "density_lb_in3": 0.284,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": true
+   }
+  },
+  {
+   "key": "galv_cs",
+   "name": "Galvanized steel sheet (commercial steel, A653 CS Type B)",
+   "use": null,
+   "E_ksi": null,
+   "G_ksi": null,
+   "nu": null,
+   "Fy_ksi": 48,
+   "Fu_ksi": 59,
+   "basis": "typical",
+   "src": [
+    "s53"
+   ],
+   "verify": true,
+   "note": "s53 gives typical hot-dip galvanized 'commercial steel' Fy 48 / Fu 59 ksi but does not name Type B; A653 CS Type B spec yield range (25-45 ksi) was NOT found on any readable page. E, nu not given (steel E 29,000 ksi per s23 may be used but is a different page). Treat as low-confidence.",
+   "thermal": {
+    "k_btu_hr_ft_F": 29.0,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.5,
+    "density_lb_in3": 0.2836,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "music_wire_a228",
+   "name": "Music wire ASTM A228",
+   "use": null,
+   "E_ksi": 30000,
+   "G_ksi": 11500,
+   "nu": 0.29,
+   "Fy_ksi": 297.3,
+   "Fu_ksi": 355.3,
+   "basis": "typical",
+   "src": [
+    "s31",
+    "s32"
+   ],
+   "verify": true,
+   "note": "s31 (Master Spring): tensile 230-399 ksi (depends on wire diameter), E 30e6 psi, G 11.5e6 psi. s32 MakeItFrom: UTS 2450 MPa (355 ksi), yield 2050 MPa (297 ksi), E 190 GPa (27,560 ksi), G 72 GPa (10,440 ksi), nu 0.29. E/G conflict between s31 (30,000/11,500) and s32 (27,560/10,440); E/G taken from s31, nu/Fy/Fu from s32.",
+   "thermal": {
+    "k_btu_hr_ft_F": 27.0,
+    "cp_btu_lb_F": 0.116,
+    "alpha_uin_in_F": 6.6,
+    "density_lb_in3": 0.284,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": true
+   }
+  },
+  {
+   "key": "ss304_ann",
+   "name": "Stainless 304 annealed",
+   "use": null,
+   "E_ksi": 29000,
+   "G_ksi": null,
+   "nu": 0.3,
+   "Fy_ksi": 30,
+   "Fu_ksi": 75,
+   "basis": "typical",
+   "src": [
+    "s33"
+   ],
+   "verify": false,
+   "note": "s33 'Representative Tensile Properties': 75 ksi UTS, 30 ksi 0.2% yield, E 29e6 psi, nu 0.3. G not printed (derived E/2(1+nu) is about 11,150 ksi). Page does not explicitly say annealed.",
+   "thermal": {
+    "k_btu_hr_ft_F": 9.4,
+    "cp_btu_lb_F": 0.12,
+    "alpha_uin_in_F": 9.6,
+    "density_lb_in3": 0.289,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "ss316_ann",
+   "name": "Stainless 316 annealed",
+   "use": null,
+   "E_ksi": 29000,
+   "G_ksi": null,
+   "nu": 0.3,
+   "Fy_ksi": 30,
+   "Fu_ksi": 75,
+   "basis": "spec minimum",
+   "src": [
+    "s34"
+   ],
+   "verify": false,
+   "note": "s34: minimum per ASTM A240 = 75 ksi UTS, 30 ksi yield; typical at 70F = 82.4 ksi UTS, 42.2 ksi yield. E 29e6 psi dynamic, nu 0.3. G not printed.",
+   "thermal": {
+    "k_btu_hr_ft_F": 9.4,
+    "cp_btu_lb_F": 0.12,
+    "alpha_uin_in_F": 8.9,
+    "density_lb_in3": 0.289,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "c93200",
+   "name": "Bronze C93200 (932)",
+   "use": "bearing bronze",
+   "E_ksi": 14500,
+   "G_ksi": 5511.4,
+   "nu": 0.35,
+   "Fy_ksi": 20,
+   "Fu_ksi": 35,
+   "basis": "spec minimum",
+   "src": [
+    "s35",
+    "s36"
+   ],
+   "verify": true,
+   "note": "s35 (Concast, ASTM B505 minimums): 35 ksi tensile, 20 ksi yield (0.5% ext.), E 14,500 ksi. s36 MakeItFrom (as-fabricated, last resort): 240 MPa (34.8 ksi) UTS, 130 MPa (18.9 ksi) yield, E 100 GPa (14,500 ksi), nu 0.35, G 38 GPa (5,510 ksi). Yield differs 20 vs 18.9 ksi (min vs unspecified-basis).",
+   "thermal": {
+    "k_btu_hr_ft_F": 33.6,
+    "cp_btu_lb_F": 0.09,
+    "alpha_uin_in_F": 10.0,
+    "density_lb_in3": 0.322,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "c86300",
+   "name": "Manganese bronze C86300",
+   "use": "(C86300 covered; C67300 not found)",
+   "E_ksi": 15950,
+   "G_ksi": 6090,
+   "nu": 0.32,
+   "Fy_ksi": 60,
+   "Fu_ksi": 110,
+   "basis": "typical (sand cast, as labeled by source)",
+   "src": [
+    "s37",
+    "s38"
+   ],
+   "verify": true,
+   "note": "s37 (National Bronze): sand cast 110 ksi tensile / 60 ksi yield labeled typical; centrifugal and continuous cast 110/65 labeled minimum; an extra sand-cast row reads 30/14 ksi (anomalous, unexplained). s38 MakeItFrom: 850 MPa (123 ksi) UTS, 480 MPa (69.6 ksi) yield, E 110 GPa (15,950 ksi), nu 0.32, G 42 GPa; E/G/nu from s38. C67300 not searched successfully.",
+   "thermal": {
+    "k_btu_hr_ft_F": 20.5,
+    "cp_btu_lb_F": 0.09,
+    "alpha_uin_in_F": 12.0,
+    "density_lb_in3": 0.283,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "c36000",
+   "name": "Brass C36000 (360)",
+   "use": "free-cutting brass, half-hard rod",
+   "E_ksi": 14500,
+   "G_ksi": 5660,
+   "nu": 0.31,
+   "Fy_ksi": 25,
+   "Fu_ksi": 55,
+   "basis": "spec minimum (B16 half hard, 0.5-1.0 in rod)",
+   "src": [
+    "s39",
+    "s40"
+   ],
+   "verify": true,
+   "note": "s39 (CDA), half-hard H02 rod: spec min / typical by diameter: <0.5 in 25/42 yield, 57/65 tensile; 0.5-1.0 in 25/42, 55/60; 1.0-2.0 in 20/37, 50/54; >2.0 in 15/28, 45/50 ksi. Soft and hard tempers also listed in s39. s40 MakeItFrom H02: 140 MPa (20.3 ksi) yield, 360 MPa (52.2 ksi) UTS, E 100 GPa (14,500 ksi), nu 0.31, G 39 GPa; its yield disagrees with s39 typical 42 ksi. E/G/nu from s40.",
+   "thermal": {
+    "k_btu_hr_ft_F": 66.7,
+    "cp_btu_lb_F": 0.09,
+    "alpha_uin_in_F": 11.4,
+    "density_lb_in3": 0.307,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "delrin_150",
+   "name": "Acetal (Delrin 150 homopolymer)",
+   "use": null,
+   "E_ksi": 450,
+   "G_ksi": null,
+   "nu": null,
+   "Fy_ksi": 11.1,
+   "Fu_ksi": null,
+   "basis": "typical",
+   "src": [
+    "s41",
+    "s42"
+   ],
+   "verify": false,
+   "note": "s41: tensile stress at yield 11,100 psi (ASTM D638), tensile modulus 450,000 psi (labeled D639 on sheet), 73F. s42 (Acetron POM-H): 75.8 MPa (11.0 ksi) tensile strength (yield/break not stated), 3.10 GPa (450 ksi). Poisson and break strength not found in any acetal page read.",
+   "thermal": {
+    "k_btu_hr_ft_F": 0.21,
+    "cp_btu_lb_F": 0.35,
+    "alpha_uin_in_F": 68.0,
+    "density_lb_in3": 0.0513,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "nylon66",
+   "name": "Nylon 6/6 (Nylon 101 type)",
+   "use": null,
+   "E_ksi": 425,
+   "G_ksi": null,
+   "nu": null,
+   "Fy_ksi": null,
+   "Fu_ksi": 12,
+   "basis": "typical",
+   "src": [
+    "s43",
+    "s44"
+   ],
+   "verify": true,
+   "note": "s43: tensile strength 82.7 MPa (12.0 ksi), modulus 2.93 GPa (425 ksi), ASTM D638; source does not say whether the strength is yield or break nor dry vs conditioned (nylon modulus and strength drop sharply when moisture-conditioned). s44 generic PA66 range is huge (1.6-23 GPa; 60-240 MPa) and not usable as a point value. Poisson not found.",
+   "thermal": {
+    "k_btu_hr_ft_F": 0.14,
+    "cp_btu_lb_F": 0.4,
+    "alpha_uin_in_F": 44.0,
+    "density_lb_in3": 0.0412,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "uhmw",
+   "name": "UHMW polyethylene",
+   "use": null,
+   "E_ksi": 110,
+   "G_ksi": null,
+   "nu": null,
+   "Fy_ksi": 2.9,
+   "Fu_ksi": 4,
+   "basis": "typical",
+   "src": [
+    "s45",
+    "s46",
+    "s47"
+   ],
+   "verify": true,
+   "note": "s45 (GEHR PE-UHMW, ISO 527): yield 20.0 MPa (2.9 ksi), E 0.760 GPa (110 ksi). s46 (TSE): tensile 4,000-5,500 psi, modulus '80,000-100,000' (units not labeled, presumably psi). s47 MakeItFrom: E 0.8 GPa (116 ksi), UTS 49 MPa (7.1 ksi). Fu uses TSE low bound. Poisson not found.",
+   "thermal": {
+    "k_btu_hr_ft_F": 0.24,
+    "cp_btu_lb_F": 0.45,
+    "alpha_uin_in_F": 111.0,
+    "density_lb_in3": 0.0336,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": false
+   }
+  },
+  {
+   "key": "urethane_90a",
+   "name": "Urethane 90A",
+   "use": "cast polyurethane elastomer",
+   "E_ksi": 5.7,
+   "G_ksi": null,
+   "nu": null,
+   "Fy_ksi": null,
+   "Fu_ksi": 2.1,
+   "basis": "typical",
+   "src": [
+    "s48",
+    "s49"
+   ],
+   "verify": true,
+   "note": "s48: 90A elastomer tensile 2,100 psi, tensile modulus 5,700 psi (ASTM D412; appears to be a specific product, 415% elongation). s49 (Canyon PU90TY00 polyether PU, 90A+-5): tensile 2,320 psi typical, 1,450 psi spec minimum, no modulus. Elastomer: no yield. Poisson not found for urethane (rubber-like 0.5 is a general figure only).",
+   "thermal": {
+    "k_btu_hr_ft_F": 0.12,
+    "cp_btu_lb_F": 0.43,
+    "alpha_uin_in_F": 89.0,
+    "density_lb_in3": 0.0437,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": true
+   }
+  },
+  {
+   "key": "rubber_black",
+   "name": "General black rubber (natural rubber range)",
+   "use": null,
+   "E_ksi": 0.29,
+   "G_ksi": null,
+   "nu": 0.5,
+   "Fy_ksi": null,
+   "Fu_ksi": 3.6,
+   "basis": "typical",
+   "src": [
+    "s50",
+    "s52"
+   ],
+   "verify": false,
+   "note": "s50: vulcanised natural rubber, tensile 25-28 MPa, Young's modulus ~1.5-2.5 MPa (0.0015-0.0025 GPa), Poisson 0.5; E_ksi is the midpoint 2 MPa. s52 gives rubber Poisson 0.48 to ~0.5. Source does not mention carbon black or hardness; strongly dependent on compound.",
+   "thermal": {
+    "k_btu_hr_ft_F": 0.12,
+    "cp_btu_lb_F": 0.45,
+    "alpha_uin_in_F": 111.0,
+    "density_lb_in3": 0.047,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": true
+   }
+  },
+  {
+   "key": "iglide_g300",
+   "name": "igus iglide(iglidur) G300",
+   "use": "plain bearing polymer",
+   "E_ksi": 1131,
+   "G_ksi": null,
+   "nu": null,
+   "Fy_ksi": null,
+   "Fu_ksi": 30.45,
+   "basis": "typical",
+   "src": [
+    "s51"
+   ],
+   "verify": true,
+   "note": "s51: modulus of elasticity 1,131,000 psi (DIN 53457), tensile strength at 68F 30,450 psi (DIN 53452), compressive strength 11,310 psi. The 30.45 ksi tensile is far above the compressive value and may be an igus flexural-type figure; confirm on the igus datasheet. No yield or Poisson printed.",
+   "thermal": {
+    "k_btu_hr_ft_F": 0.14,
+    "cp_btu_lb_F": 0.35,
+    "alpha_uin_in_F": 50.0,
+    "density_lb_in3": 0.0527,
+    "basis": "typical",
+    "src": [
+     "st1",
+     "st2"
+    ],
+    "verify": true
+   }
+  }
+ ],
+ "notes": [
+  "Units: ksi for strengths and moduli; conversions from MPa/GPa made with 1 MPa = 0.145038 ksi, 1 GPa = 145.038 ksi and rounded; where a page printed the imperial value, that was used.",
+  "AISC E/G: values 29,000 / 11,200 ksi were read in s2 (ICC-ES doc quoting ANSI/AISC 360-16 'For A360') and s3 (Engineers Edge, AISC 13.0 nomenclature). The AISC Specification PDF on aisc.org could not be fetched, so no primary AISC page printed them. s2 also prints AISI S100 values E 29,500 / G 11,300 ksi (used for cold-formed strut channel).",
+  "Poisson's ratio is null for all structural grades: none of the pages read printed it for those specs.",
+  "A500 Grade C round conflict: AISC (s1) and Atlas (s5) say 46 ksi round / 50 ksi rectangular; Steel Tube Institute (s8) says 50/62 for all shapes; Atlas intro page (s6) reverses them. Flagged verify.",
+  "A500 Grade B and A1085 shape values come from Atlas (s4) and Totten (s9); s1's garbled table only confirms Gr B Fy 42 without shape.",
+  "MatWeb, ASTM, Unistrut/Eaton full catalogs and azom pages could not be fetched or showed no values (client errors, login walls). MakeItFrom (last resort) was used for several Part B Poisson/G and some strengths (s16,s17,s21,s24,s25,s28,s32,s36,s38,s40,s44,s47); AA-derived values are labeled 'NOT FOR DESIGN' by s18/s20.",
+  "Discarded: steelestores.com A1011 SS33 page (355 MPa / 766 MPa, physically inconsistent) and Total Materia A1046 values used only as corroboration.",
+  "Extra fields: *_range arrays hold a source-given range where one value would hide spread; Fy_ksi/Fu_ksi then hold the stated bound named in the note.",
+  "Thermal (c117s): each grade's 'thermal' holds conductivity k in BTU/(hr·ft·°F), specific heat in BTU/(lb·°F), expansion in micro-inches per inch per °F and density in lb/in³, typical values (the alloy's or the plastic's, not a minimum). Carbon and low-alloy structural steels share one set. They were entered from the published typical values named in st1 / st2 without a fresh fetch this round; verify marks the ones with the thinnest backing (high-carbon steels, urethane, rubber, iglide). Steady heat uses k only; Thermal Stress uses the expansion; vibration uses the density when the body has no physical material."
+ ]
+}

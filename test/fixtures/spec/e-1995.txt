@@ -1,0 +1,19 @@
+SECTION 15890 - DUCTWORK
+PART 2 - PRODUCTS
+2.01 LOW PRESSURE DUCTWORK
+  A. Low pressure duct (2" w.g. and under): galvanized steel, gauges by the largest side as follows:
+    1. Up to 12": 26 gauge.
+    2. 13" to 30": 24 gauge.
+    3. 31" to 54": 22 gauge.
+    4. 55" to 84": 20 gauge.
+    5. Over 84": 18 gauge.
+2.02 MEDIUM PRESSURE DUCTWORK
+  A. Medium pressure supply duct, from the air handling unit to the VAV boxes: built for 4" w.g. positive pressure class, SMACNA Seal Class A.
+PART 3 - EXECUTION
+3.01 INSTALLATION
+  A. Seal all low pressure duct to SMACNA Seal Class B.
+  B. Flexible duct runouts shall be limited to 6 feet maximum length.
+  C. Install volume dampers in all branch ducts to diffusers, registers and grilles.
+3.02 TESTING
+  A. Pressure test all medium pressure duct at 6" w.g. Leakage shall not exceed 5 percent of the system's design air flow.
+END OF SECTION 15890

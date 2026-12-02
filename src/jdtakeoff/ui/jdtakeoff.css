@@ -1,0 +1,155 @@
+/* JD Takeoff's page (app://jdcad/jdtakeoff/): JD PDF's kit styles (theme.css and jdpdf.css of the JDPDF repo, put ahead
+   of this file by build.mjs) and the few rules of its own - the page base and boot screen (as AlmostPDF's app.css), the
+   status dot (AlmostCAD's), the list's columns, the sheet view's layers, and where a few kit pieces sit. Colours are theme
+   tokens only. */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--app-bg); color: var(--text); }
+#app { position: absolute; inset: 0; }
+#app.booting { display: flex; align-items: center; justify-content: center; }
+.boot-logo { font: 700 42px/1 "Segoe UI", system-ui, sans-serif; color: var(--text); letter-spacing: .02em; }
+.boot-logo span { color: var(--accent); margin-left: 0; }
+
+/* the status dot (JDcad's .jd-dot, src/styles/app.css): green = read, yellow = to check, grey = not read for the takeoff */
+.jdpdf .jd-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--text-faint); vertical-align: 0; }
+.jdpdf .jd-dot.on { background: var(--green); }
+.jdpdf .jd-dot.off { background: var(--red); }
+.jdpdf .jd-dot.warn { background: var(--yellow); }
+.jdpdf .jd-dot.busy { background: var(--accent); animation: jdpulse 1s ease-in-out infinite; }
+@keyframes jdpulse { 50% { opacity: .35; } }
+
+/* words in the status colours (the marks' pairing: green read, yellow to check) */
+.jdtakeoff .tk-ok { color: var(--green); }
+.jdtakeoff .tk-warn { color: var(--yellow); }
+
+/* left panel: the sheets scroll on their own, what was found stays under them; section heads in line with the rows;
+   a sheet row = dot, number, title; a count row = label, count */
+.jdtakeoff .jp-mlist.tk-sheets { flex: 0 1 auto; min-height: 90px; }
+.jdtakeoff .jp-mlist.tk-found { flex: 0 0 auto; max-height: 62%; border-top: 1px solid var(--border); }
+.jdtakeoff .jp-left .jp-props-sec { padding: 0 8px; }
+.jdtakeoff .tk-sno { font-weight: 600; white-space: nowrap; }
+.jdtakeoff .tk-stitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-dim); text-align: right; }
+.jdtakeoff .jp-titem.tk-count { grid-template-columns: minmax(0, 1fr) auto; padding: 3px 8px; color: var(--text); }
+.jdtakeoff .jp-titem.tk-count > span:last-child { color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.jdtakeoff .jp-titem.tk-count.selected { background: var(--accent-soft); }
+.jdtakeoff .jp-titem.tk-count.none { color: var(--text-faint); }
+.jdtakeoff .jp-titem.tk-count.none:hover { background: none; color: var(--text-faint); }
+.jdtakeoff .jp-titem small.tk-warn { color: var(--yellow); }
+
+/* the layers of the sheet (left panel): the two switches in a tools row, a tree of rows - box, label, count - each
+   level stepped in; a hidden layer's row reads faint; the one identified by a click is picked */
+.jdtakeoff .tk-layer-tools { flex-wrap: wrap; gap: 6px 12px; }
+.jdtakeoff .jp-titem.tk-layer { grid-template-columns: minmax(0, 1fr) auto; }
+.jdtakeoff .tk-layer-name { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.jdtakeoff .tk-fold { flex: none; width: 14px; padding: 0; border: 0; background: none; color: var(--text-faint); font: inherit; cursor: pointer; text-align: center; }
+.jdtakeoff button.tk-fold:hover { color: var(--text); }
+.jdtakeoff .jp-titem.tk-layer .jp-chk { min-width: 0; color: inherit; }
+.jdtakeoff .jp-titem.tk-layer .jp-chk span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jdtakeoff .jp-titem.tk-layer.off { color: var(--text-faint); }
+.jdtakeoff .jp-titem.tk-layer.off > span:last-child { color: var(--text-faint); }
+.jdtakeoff .tk-layer-foot { flex-direction: column; align-items: flex-start; }
+.jdtakeoff .tk-layer-foot small { color: var(--text-faint); }
+
+/* right panel: the list's head (its sheets and counts under the title), its columns, the picked row's card */
+.jdtakeoff .tk-head { flex: none; }
+.jdtakeoff .jp-ml-hcell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jdtakeoff .tk-head small { display: block; overflow: hidden; text-overflow: ellipsis; font-weight: 400; color: var(--text-dim); }
+.jdtakeoff .jp-ml-head, .jdtakeoff .jp-ml-row { grid-template-columns: var(--tk-cols, minmax(0, 1fr) 20px); min-width: 0; }
+.jdtakeoff .jp-ml-row.tk-omit > span:not(.jp-sn-mark) { color: var(--text-faint); text-decoration: line-through; }
+/* (0.87.0) AI control's work: a small AI tag beside the mark of a row it checked, left out or changed, and in the lists' counts */
+.jdtakeoff .tk-ai { margin-left: 3px; padding: 0 3px; border: 1px solid var(--accent); border-radius: 3px; color: var(--accent); font-size: 9px; font-weight: 700; letter-spacing: .03em; line-height: 13px; vertical-align: 1px; }
+.jdtakeoff .jp-ml-row .jp-sn-mark { white-space: nowrap; }
+.jdtakeoff .tk-ai-tools { flex: none; gap: 6px 12px; align-items: center; }
+.jdtakeoff .jp-right > .jp-ml-table { flex: 0 1 auto; } /* the card right under the rows; a long list scrolls */
+.jdtakeoff .tk-card { flex: none; max-height: 46%; border-top: 1px solid var(--border); }
+.jdtakeoff .tk-card .jp-kv b { overflow-wrap: anywhere; user-select: text; }
+.jdtakeoff .tk-card .jp-kv b small { font-weight: 400; }
+/* why a row is to check: read in the text colour (past the kit's dim .jp-kv span); its status carries the ! mark */
+.jdtakeoff .jp-kv span.tk-why { color: var(--text); overflow-wrap: anywhere; user-select: text; }
+/* Ask AI: the picture the AI is shown, as wide as the dialog allows */
+.jdtakeoff .jp-rp-th.tk-aipic { max-width: 100%; }
+.jdtakeoff .jp-rp-th.tk-aipic canvas { max-width: 100%; max-height: 200px; }
+/* Ask AI while the model writes: its words under the label, as a thread entry shows them */
+.jdtakeoff .jp-busy-box.tk-live-box { flex-wrap: wrap; max-width: 560px; }
+.jdtakeoff .jp-busy-box .jp-reply-text.tk-live { flex: 1 0 100%; font-weight: 400; max-height: 180px; overflow-y: auto; scrollbar-width: thin; }
+.jdtakeoff .jp-busy-box .jp-reply-text.tk-live:empty { display: none; }
+
+/* the sheet: white paper on the canvas, moved and zoomed as one; the marks drawn over it at screen size */
+.jdtakeoff .tk-stage { position: absolute; inset: 0; overflow: hidden; outline: none; background: var(--canvas-bot); touch-action: none; }
+.jdtakeoff .tk-view.space-pan .tk-stage { cursor: grab; }
+.jdtakeoff .tk-view.panning .tk-stage { cursor: grabbing; }
+.jdtakeoff .tk-paper { left: 0; top: 0; transform-origin: 0 0; }
+.jdtakeoff .tk-ui { width: 100%; height: 100%; }
+.jdtakeoff .jp-sn-box.tk-runline { fill: none; } /* a run: the pick box's own stroke along its centreline */
+/* (0.68.0) Read a Duct Plan: the box being dragged, and each plan marked on the sheet (the kit's title outline, unfilled) */
+.jdtakeoff .tk-view.boxing .tk-stage { cursor: crosshair; }
+.jdtakeoff .tk-band { position: absolute; pointer-events: none; border: 2px dashed var(--accent); background: var(--accent-soft); }
+.jdtakeoff .jp-sn-box.title.tk-planbox { fill: none; stroke-dasharray: 10 5; }
+.jdtakeoff .tk-markrow { padding: 4px 8px 6px 26px; }
+.jdtakeoff .tk-planname { fill: var(--accent-strong); font: 600 12px/1 var(--font, sans-serif); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; } /* on the sheet's white paper */
+.jdtakeoff .tk-caption { top: auto; bottom: 8px; }
+/* a toast sits above the sheet's caption chip (bottom of the sheet), never over it, at any window size */
+.jdpdf.jdtakeoff .jp-toast { bottom: 72px; }
+/* a PDF over the page: JD PDF's drop look (.jdpdf.drop::after), in JD Takeoff's words */
+.jdpdf.jdtakeoff.drop::after { content: 'Drop a drawing set (PDF) to open it'; }
+
+/* your own export layouts (0.35.0, exporttemplates.js): the layout editor */
+.jdpdf .tk-lay { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); gap: 14px; height: 560px; }
+.jdpdf .tk-lay-left { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.jdpdf .tk-lay-list { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; border: 1px solid var(--border); border-radius: 4px; background: var(--input-bg); padding: 4px; display: flex; flex-direction: column; gap: 4px; }
+.jdpdf .tk-lay-sec { border: 1px solid var(--border); border-radius: 4px; padding: 4px 6px; background: var(--panel-solid); }
+.jdpdf .tk-lay-sec.off { opacity: .65; }
+.jdpdf .tk-lay-head, .jdpdf .tk-lay-col { display: flex; align-items: center; gap: 6px; }
+.jdpdf .tk-lay-what { flex: 0 0 120px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jdpdf .tk-lay-head .jp-input, .jdpdf .tk-lay-col .jp-input { flex: 1; min-width: 0; height: 24px; }
+.jdpdf .tk-lay-cols { display: flex; flex-direction: column; gap: 3px; margin: 4px 0 2px 24px; }
+.jdpdf .tk-lay-mv { width: 24px; height: 24px; padding: 0; font-size: 9px; line-height: 1; }
+.jdpdf .tk-lay-note { display: block; margin: 2px 0 2px 24px; color: var(--text-faint); }
+.jdpdf .tk-lay-cap { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; color: var(--text-dim); }
+.jdpdf .tk-lay-right { display: flex; flex-direction: column; gap: 6px; min-height: 0; min-width: 0; }
+.jdpdf .tk-lay-prev { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; border: 1px solid var(--border); border-radius: 4px; background: #fff; color: #111; padding: 6px; }
+.jdpdf .tk-lay-prev small { color: #5a6876; }
+.jdpdf .tk-csvprev { border-collapse: collapse; font-size: 11px; font-family: Arial, sans-serif; }
+.jdpdf .tk-csvprev td { border: 1px solid #d3d9df; padding: 2px 6px; white-space: nowrap; min-width: 24px; height: 18px; }
+.jdpdf .tk-csvprev td.tk-csvhead { font-weight: 700; background: #f3f4f6; }
+.jdpdf .tk-csvprev td.tk-csvgap { border-left-color: transparent; border-right-color: transparent; height: 10px; }
+
+/* AI Fill (0.36.0): a choice with nothing behind it is greyed with its words; the score's rows marked right / wrong / blank */
+.jdtakeoff .jp-chk.row.tk-off { color: var(--text-faint); }
+.jdtakeoff .jp-mrow.tk-score { grid-template-columns: 20px 1fr auto auto; }
+.jdtakeoff .jp-mrow.tk-score .tk-mark { text-align: center; font-weight: 600; }
+.jdtakeoff .jp-mrow.tk-score.right .tk-mark { color: var(--green); }
+.jdtakeoff .jp-mrow.tk-score.wrong .tk-mark { color: var(--red); }
+.jdtakeoff .jp-mrow.tk-score.blank .tk-mark { color: var(--text-dim); }
+
+/* a building model's levels (round 9: IFC / Revit) */
+.tk-model { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.tk-model th, .tk-model td { padding: 5px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+.tk-model td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tk-model th { color: var(--text-dim); font-weight: 500; font-size: 12px; }
+.tk-model-notes { margin: 6px 0 0 18px; color: var(--text-dim); font-size: 12px; }
+/* the picked level drawn from above (round 9 #82): its row, the drawing, the systems it shows */
+.tk-model tbody tr { cursor: pointer; }
+.tk-model tbody tr.selected td { background: var(--accent-soft); }
+.tk-model-plan { height: 300px; margin-top: 8px; border: 1px solid var(--border); border-radius: 4px; background: var(--input-bg); padding: 4px; }
+.tk-model-plan svg { display: block; width: 100%; height: 100%; }
+.tk-plan-duct { stroke-linecap: square; opacity: 0.9; }
+.tk-plan-duct.sa, .tk-plan-dev.sa, .tk-model-key i.sa { stroke: var(--accent); background: var(--accent); }
+.tk-plan-duct.ra, .tk-plan-dev.ra, .tk-model-key i.ra { stroke: var(--green); background: var(--green); }
+.tk-plan-duct.ea, .tk-plan-dev.ea, .tk-model-key i.ea { stroke: var(--yellow); background: var(--yellow); }
+.tk-plan-duct.other, .tk-plan-dev.other, .tk-model-key i.other { stroke: var(--text-dim); background: var(--text-dim); }
+.tk-plan-dev, .tk-plan-box, .tk-plan-unit, .tk-plan-feed { vector-effect: non-scaling-stroke; stroke-width: 1px; }
+.tk-plan-dev { fill: var(--panel-solid); }
+.tk-plan-dev.plenum { stroke-dasharray: 3 2; }
+.tk-plan-box { fill: var(--panel-solid); stroke: var(--text); }
+.tk-plan-unit { fill: var(--panel-head); stroke: var(--text-faint); }
+.tk-plan-feed { fill: none; stroke: var(--text-faint); stroke-dasharray: 3 2; }
+.tk-model-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; color: var(--text-dim); font-size: 12px; }
+.tk-model-key i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.tk-model-key i.plenum { background: none; border: 1px dashed var(--text-dim); box-sizing: border-box; }
+
+/* (0.112.0) the open drawing sets: a tab each in AlmostTakeoff's own bar (the kit's .jp-doctab), the reading under way
+   on a tab, and the reading of the set on show covering the work area only - the tabs stay in reach */
+.jdtakeoff .jp-main { position: relative; }
+.jdtakeoff .jp-busy.tk-read { position: absolute; inset: 0; z-index: 40; }
+.jdtakeoff .tk-tabspin { flex: none; width: 10px; height: 10px; border-width: 2px; }

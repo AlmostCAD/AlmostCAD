@@ -1,0 +1,659 @@
+[
+ [
+  "square to round",
+  "rectangular to round",
+  "rect to round",
+  "transition"
+ ],
+ [
+  "s and drive",
+  "s&d",
+  "s cleat",
+  "drive cleat",
+  "slip and drive"
+ ],
+ [
+  "nest",
+  "nesting",
+  "layout on the sheet"
+ ],
+ [
+  "extrude",
+  "push pull",
+  "pad",
+  "boss"
+ ],
+ [
+  "fit",
+  "zoom extents",
+  "zoom all",
+  "zoom fit"
+ ],
+ [
+  "pittsburgh",
+  "pittsburgh lock",
+  "pitt",
+  "pittsburgh seam"
+ ],
+ [
+  "tdc",
+  "tdf",
+  "ductmate"
+ ],
+ [
+  "button lock",
+  "button punch",
+  "snap lock"
+ ],
+ [
+  "spin-in",
+  "spin in",
+  "collar tap"
+ ],
+ [
+  "shoe tap",
+  "90 shoe tap"
+ ],
+ [
+  "radius elbow",
+  "radius ell",
+  "round throat elbow"
+ ],
+ [
+  "mitered elbow",
+  "square elbow",
+  "mitered ell"
+ ],
+ [
+  "turning vanes",
+  "vanes",
+  "vane rail"
+ ],
+ [
+  "gauge",
+  "ga",
+  "sheet gauge"
+ ],
+ [
+  "takeoff",
+  "quantity takeoff",
+  "material takeoff",
+  "estimate"
+ ],
+ [
+  "vav",
+  "vav box",
+  "variable air volume",
+  "terminal unit"
+ ],
+ [
+  "diffuser",
+  "ceiling diffuser",
+  "supply diffuser"
+ ],
+ [
+  "grille",
+  "return grille",
+  "exhaust grille"
+ ],
+ [
+  "flex",
+  "flex duct",
+  "flexible duct"
+ ],
+ [
+  "runout",
+  "run out",
+  "branch run"
+ ],
+ [
+  "fire damper",
+  "fd",
+  "fire smoke damper"
+ ],
+ [
+  "damper",
+  "volume damper",
+  "balancing damper"
+ ],
+ [
+  "blank",
+  "flat blank",
+  "cut piece"
+ ],
+ [
+  "remnant",
+  "drop",
+  "leftover",
+  "scrap piece"
+ ],
+ [
+  "g-code",
+  "gcode",
+  "nc file",
+  "cnc code"
+ ],
+ [
+  "plasma",
+  "plasma cutter",
+  "plasma table"
+ ],
+ [
+  "kerf",
+  "cut width",
+  "saw kerf"
+ ],
+ [
+  "hem",
+  "hemmed edge",
+  "fold edge"
+ ],
+ [
+  "flange",
+  "duct flange"
+ ],
+ [
+  "bend",
+  "fold",
+  "brake bend"
+ ],
+ [
+  "brake",
+  "press brake",
+  "bending brake"
+ ],
+ [
+  "shear",
+  "squaring shear",
+  "guillotine"
+ ],
+ [
+  "slip roll",
+  "rolls",
+  "roller"
+ ],
+ [
+  "spot weld",
+  "spot welder"
+ ],
+ [
+  "round duct",
+  "spiral duct",
+  "spiral"
+ ],
+ [
+  "rectangular duct",
+  "rect duct",
+  "square duct"
+ ],
+ [
+  "oval duct",
+  "flat oval"
+ ],
+ [
+  "lateral",
+  "wye",
+  "y fitting"
+ ],
+ [
+  "end cap",
+  "endcap",
+  "cap"
+ ],
+ [
+  "boot",
+  "register boot"
+ ],
+ [
+  "static pressure",
+  "pressure class",
+  "w.g.",
+  "inches water gauge"
+ ],
+ [
+  "cfm",
+  "airflow",
+  "cubic feet per minute"
+ ],
+ [
+  "sketch",
+  "2d sketch",
+  "profile sketch"
+ ],
+ [
+  "constraint",
+  "sketch constraint",
+  "relation"
+ ],
+ [
+  "fillet",
+  "round",
+  "rounded corner"
+ ],
+ [
+  "chamfer",
+  "bevel",
+  "edge break"
+ ],
+ [
+  "timeline",
+  "history",
+  "design history"
+ ],
+ [
+  "component",
+  "part",
+  "assembly part"
+ ],
+ [
+  "flat pattern",
+  "unfold",
+  "development",
+  "flats"
+ ],
+ [
+  "k-factor",
+  "k factor",
+  "neutral axis factor"
+ ],
+ [
+  "bend allowance",
+  "bend add"
+ ],
+ [
+  "bend relief",
+  "relief cut",
+  "relief"
+ ],
+ [
+  "revolve",
+  "lathe",
+  "spin profile"
+ ],
+ [
+  "work plane",
+  "construction plane",
+  "datum plane",
+  "offset plane"
+ ],
+ [
+  "origin",
+  "datum",
+  "zero point"
+ ],
+ [
+  "miter",
+  "mitre"
+ ],
+ [
+  "cut list",
+  "cutlist"
+ ],
+ [
+  "render",
+  "rendering",
+  "visualize"
+ ],
+ [
+  "environment",
+  "background",
+  "lighting"
+ ],
+ [
+  "workspace",
+  "mode"
+ ],
+ [
+  "ribbon",
+  "toolbar"
+ ],
+ [
+  "browser",
+  "design browser"
+ ],
+ [
+  "right click menu",
+  "marking menu",
+  "context menu"
+ ],
+ [
+  "canvas",
+  "viewport",
+  "graphics area"
+ ],
+ [
+  "viewcube",
+  "view cube",
+  "orientation cube"
+ ],
+ [
+  "orbit",
+  "tumble",
+  "rotate view"
+ ],
+ [
+  "snap",
+  "osnap",
+  "object snap"
+ ],
+ [
+  "title block",
+  "titleblock"
+ ],
+ [
+  "balloon",
+  "item number"
+ ],
+ [
+  "parts list",
+  "bill of materials",
+  "bom"
+ ],
+ [
+  "projected view",
+  "ortho view",
+  "side view"
+ ],
+ [
+  "section view",
+  "cut view",
+  "cross section"
+ ],
+ [
+  "detail view",
+  "enlarged view",
+  "zoom view"
+ ],
+ [
+  "centerline",
+  "center line"
+ ],
+ [
+  "dxf",
+  "dxf file",
+  "cad exchange"
+ ],
+ [
+  "drawing set",
+  "plan set",
+  "job set",
+  "plans"
+ ],
+ [
+  "sheet number",
+  "drawing number"
+ ],
+ [
+  "schedule",
+  "equipment schedule"
+ ],
+ [
+  "tag",
+  "equipment tag"
+ ],
+ [
+  "scale",
+  "drawing scale"
+ ],
+ [
+  "calibrate",
+  "calibration",
+  "set scale by measuring"
+ ],
+ [
+  "scale zone",
+  "scale area"
+ ],
+ [
+  "count",
+  "count tool"
+ ],
+ [
+  "polylength",
+  "polyline length",
+  "run length"
+ ],
+ [
+  "area",
+  "square feet"
+ ],
+ [
+  "markup",
+  "annotation",
+  "redline",
+  "comment"
+ ],
+ [
+  "cloud",
+  "revision cloud"
+ ],
+ [
+  "tool sets",
+  "tool set",
+  "saved markups"
+ ],
+ [
+  "compare",
+  "overlay compare",
+  "revision compare"
+ ],
+ [
+  "fdf",
+  "markup exchange"
+ ],
+ [
+  "flatten",
+  "save flat",
+  "burn in"
+ ],
+ [
+  "markups list",
+  "markups table",
+  "comment list"
+ ],
+ [
+  "snapshot",
+  "screen clip"
+ ],
+ [
+  "sheet set",
+  "page set"
+ ],
+ [
+  "page label",
+  "sheet label"
+ ],
+ [
+  "form field",
+  "fillable form"
+ ],
+ [
+  "signature",
+  "sign",
+  "initials"
+ ],
+ [
+  "highlight",
+  "highlighter"
+ ],
+ [
+  "pan",
+  "hand tool"
+ ],
+ [
+  "fit width",
+  "zoom to width"
+ ],
+ [
+  "actual size",
+  "100 percent"
+ ],
+ [
+  "print",
+  "plot"
+ ],
+ [
+  "hub",
+  "launcher",
+  "main window"
+ ],
+ [
+  "home",
+  "home screen",
+  "start screen"
+ ],
+ [
+  "command search",
+  "ctrl+k",
+  "command palette",
+  "palette"
+ ],
+ [
+  "recovery copy",
+  "autosave",
+  "auto save",
+  "backup copy"
+ ],
+ [
+  "restart and update",
+  "install update",
+  "apply update"
+ ],
+ [
+  "what's new",
+  "release notes",
+  "changelog"
+ ],
+ [
+  "update address",
+  "update feed",
+  "update url"
+ ],
+ [
+  "feed server",
+  "update server",
+  "local update server"
+ ],
+ [
+  "preferences",
+  "settings",
+  "options"
+ ],
+ [
+  "ai control",
+  "claude control",
+  "mcp",
+  "automation"
+ ],
+ [
+  "access token",
+  "bearer token",
+  "api key"
+ ],
+ [
+  "web version",
+  "browser version",
+  "online version"
+ ],
+ [
+  "did not answer",
+  "not responding",
+  "frozen",
+  "hung"
+ ],
+ [
+  "open recent",
+  "recent files",
+  "recents"
+ ],
+ [
+  "almostcam",
+  "cam",
+  "ductcam"
+ ],
+ [
+  "almosttakeoff",
+  "takeoff program"
+ ],
+ [
+  "almostpdf",
+  "pdf program"
+ ],
+ [
+  "almostcad",
+  "cad"
+ ],
+ [
+  "feed rate",
+  "feeds",
+  "cutting speed"
+ ],
+ [
+  "seam allowance",
+  "lap",
+  "seam add"
+ ],
+ [
+  "cut order",
+  "cut sequence",
+  "path order"
+ ],
+ [
+  "fabrication number",
+  "shop fitting number",
+  "fab number"
+ ],
+ [
+  "undo",
+  "step back"
+ ],
+ [
+  "shortcut",
+  "hotkey",
+  "keyboard shortcut",
+  "keys"
+ ],
+ [
+  "offset",
+  "jog"
+ ],
+ [
+  "steel frame",
+  "angle iron"
+ ],
+ [
+  "disconnect",
+  "unjoin",
+  "break link"
+ ],
+ [
+  "line up",
+  "align",
+  "snap together"
+ ],
+ [
+  "height",
+  "elevation",
+  "bottom of duct"
+ ],
+ [
+  "nested sheet",
+  "stock sheet"
+ ],
+ [
+  "architect model",
+  "architect's model",
+  "building model",
+  "architectural model"
+ ],
+ [
+  "rvt",
+  "rvt file",
+  "rvt model"
+ ],
+ [
+  "storey",
+  "story",
+  "level"
+ ]
+]

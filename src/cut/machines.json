@@ -1,0 +1,209 @@
+{
+  "_comment": "CUT workspace: the cutting machines a nest is written for. The plasma table (5' x 10') writes the compact dialect its control reads (src/shop/post.js writeNestProgram): no kerf compensation (the control offsets the torch), no lead-ins by default (the options are there, off), park at the table's far end. The laser table (5' x 20') is not running yet: its post is not chosen (post null), so it nests but writes no program until the shop sets it up. Feeds are GENERIC published-chart style starting points per material and thickness (inches, in/min), verify: true - the shop enters its own in Cut Machines (saved in its settings). The nest defaults are the shop's nesting rules (part gap, edge margin, the separation cut past the last part on coil).",
+  "verify": true,
+  "machines": {
+    "plasma": {
+      "label": "Plasma table (5' x 10')",
+      "bed": [
+        120,
+        60
+      ],
+      "post": "compact",
+      "park": [
+        120,
+        0
+      ],
+      "sepOffset": 0.125,
+      "leads": false,
+      "leadIn": 0.25,
+      "leadOut": 0.125,
+      "feed": 150,
+      "feeds": {
+        "galv": [
+          [
+            0.0157,
+            330
+          ],
+          [
+            0.0187,
+            320
+          ],
+          [
+            0.0217,
+            300
+          ],
+          [
+            0.0276,
+            280
+          ],
+          [
+            0.0336,
+            260
+          ],
+          [
+            0.0396,
+            240
+          ],
+          [
+            0.0478,
+            210
+          ],
+          [
+            0.0598,
+            175
+          ],
+          [
+            0.0747,
+            140
+          ],
+          [
+            0.1046,
+            100
+          ],
+          [
+            0.1345,
+            80
+          ]
+        ],
+        "ss": [
+          [
+            0.0156,
+            280
+          ],
+          [
+            0.0187,
+            270
+          ],
+          [
+            0.025,
+            240
+          ],
+          [
+            0.0312,
+            220
+          ],
+          [
+            0.0375,
+            200
+          ],
+          [
+            0.05,
+            170
+          ],
+          [
+            0.0625,
+            140
+          ],
+          [
+            0.0781,
+            115
+          ],
+          [
+            0.1094,
+            80
+          ],
+          [
+            0.1406,
+            60
+          ]
+        ],
+        "al": [
+          [
+            0.0201,
+            320
+          ],
+          [
+            0.0253,
+            300
+          ],
+          [
+            0.032,
+            280
+          ],
+          [
+            0.0403,
+            250
+          ],
+          [
+            0.0508,
+            220
+          ],
+          [
+            0.0641,
+            190
+          ],
+          [
+            0.08,
+            160
+          ],
+          [
+            0.09,
+            145
+          ],
+          [
+            0.125,
+            110
+          ]
+        ],
+        "cs": [
+          [
+            0.1875,
+            70
+          ],
+          [
+            0.25,
+            50
+          ],
+          [
+            0.3125,
+            40
+          ],
+          [
+            0.375,
+            32
+          ]
+        ]
+      }
+    },
+    "laser": {
+      "label": "Laser table (5' x 20')",
+      "bed": [
+        240,
+        60
+      ],
+      "post": null,
+      "park": [
+        240,
+        0
+      ],
+      "sepOffset": 0.125,
+      "leads": false,
+      "leadIn": 0.25,
+      "leadOut": 0.125,
+      "feed": 300,
+      "feeds": {}
+    }
+  },
+  "nest": {
+    "gap": 0.25,
+    "margin": 0.125,
+    "step": 90,
+    "timeLimit": 4,
+    "tries": 12
+  },
+  "labels": {
+    "_comment": "The part label sheet when no label printer format is set up: Letter, 3 across and 10 down, 2 5/8\" x 1\" labels (the common address-label sheet layout), inches.",
+    "page": [
+      8.5,
+      11
+    ],
+    "cols": 3,
+    "rows": 10,
+    "w": 2.625,
+    "h": 1,
+    "left": 0.1875,
+    "top": 0.5,
+    "gapX": 0.125,
+    "gapY": 0
+  }
+}

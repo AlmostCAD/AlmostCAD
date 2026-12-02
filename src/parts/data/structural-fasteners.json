@@ -1,0 +1,494 @@
+{
+ "standard": "ASME B18.2.6 heavy hex structural bolts, ASME B18.2.2 heavy hex nuts, ASTM F436 hardened washers",
+ "notes": [
+  "Units are inches. Fractions are written as exact decimals (25/64 = 0.390625); printed tables round them to 3 places.",
+  "Every bolt, nut and washer row was read from two independent published copies of the standard's table (checked 2026-11-24); they agreed on every value used here. The thread rows carry verify = true (see verify_note).",
+  "structural_bolt: ASME B18.2.6 Table 1 heavy hex structural bolts, the bolts of ASTM F3125 Grades A325 and A490. F = width across flats (basic), G = width across corners (max), H = head height (basic), LT = thread length (reference). A bolt shorter than LT plus a little is threaded as close to the head as it can be: the model threads min(L, LT).",
+  "structural_bolt lengths: the stock lengths Hex Cap Screw offers for the same size (1/2 to 1 in); 1-1/8 in and up take the 1 in list. These are typical availability, not part of the dimensional standard.",
+  "heavy_hex_nut: ASME B18.2.2 heavy hex nuts (the nuts for structural bolts: ASTM A563 Grade DH, ASTM A194 Grade 2H). F = width across flats (basic), G = width across corners (max), H = thickness (basic). Coarse (UNC) threads in every size.",
+  "hardened_washer: ASTM F436 Type 1 circular hardened washers (inch series). ID and OD nominal; T_min and T_max the thickness range the standard allows; the model is drawn at the middle of that range (T).",
+  "threads: UNC threads above 1 in for the larger structural sizes (ASME B1.1): d, tpi; minor_ext = d - 1.2269/TPI as in inch-fasteners.json; tap_drill = the 75 percent tap drill. ASME B18.2.8 close and normal clearance holes above 1 in were not found in a published copy: they are left out (null), and a hole bigger than the bolt reads as clear.",
+  "beveled_washer: ASTM F436 square beveled washers for American Standard beams and channels (their flanges slope 1:6). A = side (minimum), D = hole (nominal ID), T = mean thickness (5/16), slope 1:6 across the side; drawn with its sloped face against the flange (thin side toward the thicker flange)."
+ ],
+ "threads": [
+  {
+   "size": "1-1/8-7",
+   "d": 1.125,
+   "tpi": 7,
+   "series": "UNC",
+   "minor_ext": 0.9497,
+   "tap_drill": "63/64",
+   "tap_drill_dia": 0.984375,
+   "clearance_close": null,
+   "clearance_normal": null,
+   "verify": true,
+   "verify_note": "Tap drill read from one published tap chart; the clearance holes of this size are not printed in the copies found"
+  },
+  {
+   "size": "1-1/4-7",
+   "d": 1.25,
+   "tpi": 7,
+   "series": "UNC",
+   "minor_ext": 1.0747,
+   "tap_drill": "1-7/64",
+   "tap_drill_dia": 1.109375,
+   "clearance_close": null,
+   "clearance_normal": null,
+   "verify": true,
+   "verify_note": "Tap drill read from one published tap chart; the clearance holes of this size are not printed in the copies found"
+  },
+  {
+   "size": "1-3/8-6",
+   "d": 1.375,
+   "tpi": 6,
+   "series": "UNC",
+   "minor_ext": 1.1705,
+   "tap_drill": "1-7/32",
+   "tap_drill_dia": 1.21875,
+   "clearance_close": null,
+   "clearance_normal": null,
+   "verify": true,
+   "verify_note": "Tap drill read from one published tap chart; the clearance holes of this size are not printed in the copies found"
+  },
+  {
+   "size": "1-1/2-6",
+   "d": 1.5,
+   "tpi": 6,
+   "series": "UNC",
+   "minor_ext": 1.2955,
+   "tap_drill": "1-11/32",
+   "tap_drill_dia": 1.34375,
+   "clearance_close": null,
+   "clearance_normal": null,
+   "verify": true,
+   "verify_note": "Tap drill read from one published tap chart; the clearance holes of this size are not printed in the copies found"
+  }
+ ],
+ "structural_bolt": {
+  "standard": "ASME B18.2.6 heavy hex structural bolt (ASTM F3125 Grades A325, A490)",
+  "sizes": [
+   {
+    "size": "1/2-13",
+    "F": 0.875,
+    "G": 1.01,
+    "H": 0.3125,
+    "LT": 1.0,
+    "lengths": [
+     0.75,
+     1,
+     1.25,
+     1.5,
+     1.75,
+     2,
+     2.25,
+     2.5,
+     2.75,
+     3,
+     3.25,
+     3.5,
+     4,
+     4.5,
+     5,
+     5.5,
+     6,
+     6.5,
+     7,
+     7.5,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "size": "5/8-11",
+    "F": 1.0625,
+    "G": 1.227,
+    "H": 0.390625,
+    "LT": 1.25,
+    "lengths": [
+     1,
+     1.25,
+     1.5,
+     1.75,
+     2,
+     2.25,
+     2.5,
+     2.75,
+     3,
+     3.25,
+     3.5,
+     4,
+     4.5,
+     5,
+     5.5,
+     6,
+     6.5,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "size": "3/4-10",
+    "F": 1.25,
+    "G": 1.443,
+    "H": 0.46875,
+    "LT": 1.38,
+    "lengths": [
+     1.25,
+     1.5,
+     2,
+     2.25,
+     2.5,
+     3,
+     3.25,
+     3.5,
+     4,
+     4.5,
+     5,
+     5.5,
+     6,
+     6.5,
+     7,
+     7.5,
+     8,
+     8.5,
+     9,
+     9.5,
+     10,
+     11
+    ]
+   },
+   {
+    "size": "7/8-9",
+    "F": 1.4375,
+    "G": 1.66,
+    "H": 0.546875,
+    "LT": 1.5,
+    "lengths": [
+     2,
+     2.5,
+     3,
+     3.5,
+     4,
+     4.5,
+     5,
+     5.5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "size": "1-8",
+    "F": 1.625,
+    "G": 1.876,
+    "H": 0.609375,
+    "LT": 1.75,
+    "lengths": [
+     2,
+     2.5,
+     3,
+     3.5,
+     4,
+     4.5,
+     5,
+     5.5,
+     6,
+     7,
+     8,
+     10
+    ]
+   },
+   {
+    "size": "1-1/8-7",
+    "F": 1.8125,
+    "G": 2.093,
+    "H": 0.6875,
+    "LT": 2.0,
+    "lengths": [
+     2,
+     2.5,
+     3,
+     3.5,
+     4,
+     4.5,
+     5,
+     5.5,
+     6,
+     7,
+     8,
+     10
+    ]
+   },
+   {
+    "size": "1-1/4-7",
+    "F": 2.0,
+    "G": 2.309,
+    "H": 0.78125,
+    "LT": 2.0,
+    "lengths": [
+     2,
+     2.5,
+     3,
+     3.5,
+     4,
+     4.5,
+     5,
+     5.5,
+     6,
+     7,
+     8,
+     10
+    ]
+   },
+   {
+    "size": "1-3/8-6",
+    "F": 2.1875,
+    "G": 2.526,
+    "H": 0.84375,
+    "LT": 2.25,
+    "lengths": [
+     2,
+     2.5,
+     3,
+     3.5,
+     4,
+     4.5,
+     5,
+     5.5,
+     6,
+     7,
+     8,
+     10
+    ]
+   },
+   {
+    "size": "1-1/2-6",
+    "F": 2.375,
+    "G": 2.742,
+    "H": 0.9375,
+    "LT": 2.25,
+    "lengths": [
+     2,
+     2.5,
+     3,
+     3.5,
+     4,
+     4.5,
+     5,
+     5.5,
+     6,
+     7,
+     8,
+     10
+    ]
+   }
+  ]
+ },
+ "heavy_hex_nut": {
+  "standard": "ASME B18.2.2 heavy hex nut (ASTM A563 Grade DH, ASTM A194 Grade 2H)",
+  "sizes": [
+   {
+    "size": "1/2-13",
+    "F": 0.875,
+    "G": 1.01,
+    "H": 0.484375
+   },
+   {
+    "size": "5/8-11",
+    "F": 1.0625,
+    "G": 1.227,
+    "H": 0.609375
+   },
+   {
+    "size": "3/4-10",
+    "F": 1.25,
+    "G": 1.443,
+    "H": 0.734375
+   },
+   {
+    "size": "7/8-9",
+    "F": 1.4375,
+    "G": 1.66,
+    "H": 0.859375
+   },
+   {
+    "size": "1-8",
+    "F": 1.625,
+    "G": 1.876,
+    "H": 0.984375
+   },
+   {
+    "size": "1-1/8-7",
+    "F": 1.8125,
+    "G": 2.093,
+    "H": 1.109375
+   },
+   {
+    "size": "1-1/4-7",
+    "F": 2.0,
+    "G": 2.309,
+    "H": 1.21875
+   },
+   {
+    "size": "1-3/8-6",
+    "F": 2.1875,
+    "G": 2.526,
+    "H": 1.34375
+   },
+   {
+    "size": "1-1/2-6",
+    "F": 2.375,
+    "G": 2.742,
+    "H": 1.46875
+   }
+  ]
+ },
+ "hardened_washer": {
+  "standard": "ASTM F436 Type 1 circular hardened washer",
+  "sizes": [
+   {
+    "size": "1/2",
+    "ID": 0.531,
+    "OD": 1.063,
+    "T_min": 0.097,
+    "T_max": 0.177,
+    "T": 0.137
+   },
+   {
+    "size": "5/8",
+    "ID": 0.688,
+    "OD": 1.313,
+    "T_min": 0.122,
+    "T_max": 0.177,
+    "T": 0.1495
+   },
+   {
+    "size": "3/4",
+    "ID": 0.813,
+    "OD": 1.468,
+    "T_min": 0.122,
+    "T_max": 0.177,
+    "T": 0.1495
+   },
+   {
+    "size": "7/8",
+    "ID": 0.938,
+    "OD": 1.75,
+    "T_min": 0.136,
+    "T_max": 0.177,
+    "T": 0.1565
+   },
+   {
+    "size": "1",
+    "ID": 1.063,
+    "OD": 2.0,
+    "T_min": 0.136,
+    "T_max": 0.177,
+    "T": 0.1565
+   },
+   {
+    "size": "1-1/8",
+    "ID": 1.188,
+    "OD": 2.25,
+    "T_min": 0.136,
+    "T_max": 0.177,
+    "T": 0.1565
+   },
+   {
+    "size": "1-1/4",
+    "ID": 1.375,
+    "OD": 2.5,
+    "T_min": 0.136,
+    "T_max": 0.177,
+    "T": 0.1565
+   },
+   {
+    "size": "1-3/8",
+    "ID": 1.5,
+    "OD": 2.75,
+    "T_min": 0.136,
+    "T_max": 0.177,
+    "T": 0.1565
+   },
+   {
+    "size": "1-1/2",
+    "ID": 1.625,
+    "OD": 3.0,
+    "T_min": 0.136,
+    "T_max": 0.177,
+    "T": 0.1565
+   }
+  ]
+ },
+ "beveled_washer": {
+  "standard": "ASTM F436 Type 1 square beveled hardened washer (1:6 slope, for tapered beam and channel flanges)",
+  "sizes": [
+   {
+    "size": "1/2",
+    "A": 1.75,
+    "D": 0.53125,
+    "T": 0.3125,
+    "slope": 0.16666666666666666
+   },
+   {
+    "size": "5/8",
+    "A": 1.75,
+    "D": 0.6875,
+    "T": 0.3125,
+    "slope": 0.16666666666666666
+   },
+   {
+    "size": "3/4",
+    "A": 1.75,
+    "D": 0.8125,
+    "T": 0.3125,
+    "slope": 0.16666666666666666
+   },
+   {
+    "size": "7/8",
+    "A": 1.75,
+    "D": 0.9375,
+    "T": 0.3125,
+    "slope": 0.16666666666666666
+   },
+   {
+    "size": "1",
+    "A": 1.75,
+    "D": 1.125,
+    "T": 0.3125,
+    "slope": 0.16666666666666666
+   },
+   {
+    "size": "1-1/8",
+    "A": 2.25,
+    "D": 1.25,
+    "T": 0.3125,
+    "slope": 0.16666666666666666
+   },
+   {
+    "size": "1-1/4",
+    "A": 2.25,
+    "D": 1.375,
+    "T": 0.3125,
+    "slope": 0.16666666666666666
+   },
+   {
+    "size": "1-3/8",
+    "A": 2.25,
+    "D": 1.5,
+    "T": 0.3125,
+    "slope": 0.16666666666666666
+   },
+   {
+    "size": "1-1/2",
+    "A": 2.25,
+    "D": 1.625,
+    "T": 0.3125,
+    "slope": 0.16666666666666666
+   }
+  ]
+ }
+}

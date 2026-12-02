@@ -1,0 +1,43 @@
+# dependencies and build output (npm install / node build.mjs recreate them)
+node_modules/
+dist/
+release/
+
+# test artifacts: screenshots, logs, downloads
+scratch/shots/
+scratch/tmp/
+scratch/verify/shots/
+scratch/verify/out/
+scratch/verify/r2logs/
+scratch/verify/logs/
+scratch/verify/q18_logs/
+scratch/verify/flowcopy/
+scratch/verify/*.log
+scratch/verify/*.txt
+scratch/*.png
+scratch/*.log
+scratch/*.json
+scratch/*.dxf
+scratch/*.txt
+scratch/viewcube-demo.bundle.js
+scratch/iconview/bundle.js
+scratch/iconview/index.html
+scratch/verify/hub/out/
+scratch/verify/hub/xh
+scratch/verify/*.out
+scratch/verify/q19_logs/
+scratch/verify/q19_*.md
+scratch/verify/v20_logs/
+dist-web/
+scratch/web-e2e/
+scratch/web-e2e2/
+scratch/web-e2e3/
+scratch/web-unit/
+__pycache__/
+
+# (#89) LibreDWG for the installer: fetched by tools/fetch-libredwg.mjs (pinned, SHA-256 checked), not kept in git
+vendor/libredwg-win64/
+# (round 7) Tesseract for the installer (the new AlmostTakeoff's OCR): almosttakeoff-rs's tools/tesseract-win/build.ps1 output
+vendor/tesseract-win/
+# (c132) the new AlmostCAM engine the installer carries when present: almostcam.exe + the page's ui/ (built on the PC)
+vendor/almostcam-rs/

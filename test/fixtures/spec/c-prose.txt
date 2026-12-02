@@ -1,0 +1,9 @@
+SECTION 23 31 00 - HVAC DUCTS AND CASINGS
+PART 1 - GENERAL
+1.1 DESIGN
+  A. Supply ductwork from the air handling unit to the VAV terminal units shall be constructed for 4" w.c. positive pressure. Supply ductwork downstream of VAV terminal units, return and exhaust ductwork shall be constructed for 1" w.c.
+  B. Ductwork rated for 2" w.c. or less shall be sealed to Class C; ductwork above 2" w.c. shall be sealed to Class A.
+  C. Duct leakage shall not exceed SMACNA Leakage Class 3.
+  D. Flexible duct shall not exceed 8' in length.
+  E. Balancing dampers shall be provided at each branch take-off and at each diffuser runout.
+END OF SECTION 23 31 00

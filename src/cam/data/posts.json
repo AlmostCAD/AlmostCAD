@@ -1,0 +1,40 @@
+{
+  "note": "The MANUFACTURE workspace's post library: how each control reads a program. Generic dialects - check the first program on the machine with the spindle off and the tool well above the part.",
+  "posts": [
+    {
+      "id": "fanuc", "name": "Generic Fanuc (mill)", "kind": "mill", "ext": "nc",
+      "percent": true, "programNumber": "O", "lineNumbers": false, "decimals": 4, "trailingDot": true,
+      "safeStart": "G00 G17 G40 G49 G80 G90", "toolChange": "T{T} M06", "lengthOffset": "G43 H{H}", "cannedCycles": true,
+      "arcs": "ij", "maxArc": 180, "coolant": { "flood": "M08", "mist": "M07", "air": "M07", "off": "M09" },
+      "endTool": "G91 G28 Z0.", "end": ["G91 G28 Y0.", "G90", "M30"], "spindleStop": "M05", "optionalStop": "M01", "toolComment": true
+    },
+    {
+      "id": "haas", "name": "Generic Haas (mill)", "kind": "mill", "ext": "nc",
+      "percent": true, "programNumber": "O", "lineNumbers": true, "decimals": 4, "trailingDot": true,
+      "safeStart": "G00 G17 G40 G49 G80 G90", "toolChange": "T{T} M06", "lengthOffset": "G43 H{H}", "cannedCycles": true,
+      "arcs": "ij", "maxArc": 180, "coolant": { "flood": "M08", "mist": "M83", "air": "M83", "off": "M09" },
+      "endTool": "G53 G49 Z0.", "end": ["G53 Y0.", "M30"], "spindleStop": "M05", "optionalStop": "M01", "toolComment": true
+    },
+    {
+      "id": "linuxcnc", "name": "LinuxCNC (mill)", "kind": "mill", "ext": "ngc",
+      "percent": true, "programNumber": null, "lineNumbers": false, "decimals": 4, "trailingDot": false,
+      "safeStart": "G17 G40 G49 G80 G90 G64 P0.001", "toolChange": "T{T} M06", "lengthOffset": "G43 H{H}", "cannedCycles": true,
+      "arcs": "ij", "maxArc": 360, "coolant": { "flood": "M08", "mist": "M07", "air": "M07", "off": "M09" },
+      "endTool": "G53 G00 Z0", "end": ["M02"], "spindleStop": "M05", "optionalStop": "M01", "toolComment": true
+    },
+    {
+      "id": "grbl", "name": "GRBL (router)", "kind": "mill", "ext": "nc",
+      "percent": false, "programNumber": null, "lineNumbers": false, "decimals": 4, "trailingDot": false,
+      "safeStart": "G17 G90 G94", "toolChange": null, "manualToolChange": "M00", "lengthOffset": null, "cannedCycles": false, "cutterComp": false,
+      "arcs": "ij", "maxArc": 180, "coolant": { "flood": "M08", "mist": "M07", "air": "M07", "off": "M09" },
+      "endTool": null, "end": ["M30"], "spindleStop": "M05", "optionalStop": null, "toolComment": true
+    },
+    {
+      "id": "fanuc-lathe", "name": "Generic Fanuc (lathe)", "kind": "turn", "ext": "nc",
+      "percent": true, "programNumber": "O", "lineNumbers": false, "decimals": 4, "trailingDot": true,
+      "safeStart": "G18 G40 G80 G99", "toolChange": "T{TT}{TT}", "cannedCycles": true,
+      "arcs": "ik", "maxArc": 180, "coolant": { "flood": "M08", "off": "M09" },
+      "home": "G28 U0. W0.", "end": ["M30"], "spindleStop": "M05", "optionalStop": "M01", "toolComment": true, "diameter": true
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+AlmostCAD - the web version
+===========================
+
+AlmostCAD, AlmostTakeoff and AlmostPDF in a web browser, nothing installed. AlmostCAM stays in the desktop suite.
+
+TRY IT ON THIS PC
+  Double-click "Preview AlmostCAD Web.bat" (needs Python, which this PC has). It opens the suite in your browser at
+  http://127.0.0.1:8480/ . Close the black window to stop it.
+
+PUT IT ON THE WEB, PRIVATE: ONLY THE PEOPLE YOU LIST CAN OPEN IT
+  Cloudflare Pages holds the site and Cloudflare Access puts a sign-in in front of it: a person types their email,
+  gets a code by email and types it in. An email that is not on your list gets no code. Both are free (Access: up to
+  50 people). The drawings never go to Cloudflare: it only sends the program, and files open on each person's own
+  computer. Do the sign-in (steps 4 to 9) before you give anyone the address.
+
+  The site
+    1. Sign in at dash.cloudflare.com (make a free account the first time).
+    2. Workers & Pages > Create > Pages > Upload assets.
+    3. Name the project (for example "almostcad"), drag the "site" folder in, Deploy. The address is the project's
+       name: https://almostcad.pages.dev
+
+  The sign-in
+    4. Zero Trust (in the dashboard's left menu). The first time, it asks for a team name (any name, for example
+       "almostworks"), a plan (pick Free) and payment details: the Free plan is not charged.
+    5. The email code: Zero Trust > Integrations > Identity providers > Add new identity provider > One-time PIN.
+    6. In the project (Workers & Pages > almostcad): Settings > General > Enable access policy. Cloudflare first puts
+       the sign-in only on the project's test copies.
+    7. Select Manage beside that access policy: it opens the application in Zero Trust. Select Configure. Under Public
+       hostname, clear the * in Subdomain (so it covers almostcad.pages.dev itself) and Save. If it says the name is
+       taken, change the Application name first (for example to "AlmostCAD"). Then, back in the project, Settings >
+       General > Enable access policy once more: that puts the sign-in back on the test copies too.
+    8. The people: Zero Trust > Access controls > Applications > the AlmostCAD application > Edit. In its policy, under
+       Include, pick Emails and type each person's email, yours too. Set Session Duration to 1 month (people then
+       sign in about once a month). Save.
+    9. Check it: open https://almostcad.pages.dev in a private (incognito) window. It asks for an email. Yours gets a
+       code; an email that is not on the list gets none.
+
+  To add or take off a person: step 8. A person taken off cannot sign in again, but stays signed in until their sign-in
+  runs out: to shut them out at once, Zero Trust > Team & Resources > Users, tick them, Action > Revoke. What their
+  browser already kept still opens on their computer.
+  A new version: Workers & Pages > almostcad > Create deployment, drag the new "site" folder in. The sign-in stays.
+  (Cloudflare moves its menus now and then: where a name above differs, look for the nearest one.)
+
+  What a person on the list does
+    - Opens the address in Chrome (on a Chromebook too), types their email, Send login code, types the code from the
+      email (it is good for 10 minutes), Sign in.
+    - To keep it as an app: the install button at the right end of Chrome's address bar (or Chrome's menu > Cast, save,
+      and share > Install page as app). AlmostCAD then opens in its own window, with its own icon (on a Chromebook, in
+      the launcher).
+    - When the sign-in runs out, AlmostCAD shows a bar: "Your sign-in has run out". Sign In Again opens the sign-in in
+      a new tab; the work in AlmostCAD stays as it is. Not Now hides the bar until a program is opened. What they used
+      before still opens meanwhile; a program never opened there waits for the sign-in.
+
+PUT IT ON THE WEB, OPEN TO ANYONE
+  Steps 1 to 3 above, without the sign-in: anyone with the address can open it. (Search engines are asked not to list
+  it: robots.txt.) Any other static host takes the "site" folder as it is, too.
+
+HOW FAST IT OPENS
+  A first visit downloads about 33 MB for AlmostCAD (the geometry engine is most of it); after that the browser keeps
+  a copy and only checks for a new version. Cloudflare Pages compresses the files by itself, so about 11 MB goes over
+  the line. Another host must compress them too (gzip or brotli for .html, .js, .css, .json and .wasm files): without
+  it a first visit on a slow line takes about three times as long. AlmostCAD's window shows before the geometry engine
+  is in: the hint at the top says "Starting the geometry engine..." and the ribbon answers once it is.
+
+WHAT IS DIFFERENT FROM THE DESKTOP SUITE
+  - No AlmostCAM (flat patterns, nesting, cut programs) and no Send to AlmostCAM.
+  - Files: in Chrome and Edge, Open picks a file on the computer and Save writes back into it; Recent opens it again
+    (the browser asks once to allow it). In Firefox and Safari, Open uploads and Save downloads a copy.
+  - Settings, recent files, recovery copies, My Appearances and My Environments are kept by the browser (each browser,
+    each computer has its own).
+  - No AI control (Claude Desktop) and no Ask AI in AlmostTakeoff (both talk to programs on the PC).
+  - Updates: none to install - the site is always the newest.
+  - After the first visit, what was used opens without a connection (the browser keeps a copy): open each program once
+    while online.
+  - Ctrl+K searches commands. Ctrl+Tab belongs to the browser: switch programs with the tabs.

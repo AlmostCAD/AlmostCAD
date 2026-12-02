@@ -1,0 +1,15 @@
+{
+  "_comment": "Made-up takeoff with no heights: a supply main, a return crossing it, a branch tapped on the main with a diffuser on it, a VAV box (TAKEOFF works the heights out). Feet.",
+  "job": "Heights Sample",
+  "job_no": "T-100",
+  "z": { "ceil": 8, "joist": 11.667 },
+  "air_types": { "A": "TITUS TMS 24x24, 8\" neck, 300 cfm max" },
+  "runs": [
+    { "id": "SA-M", "sys": "SA", "pts": [[0, 10], [40, 10], [40, 30]], "sizes": [[30, 20]], "start": { "k": "cap" }, "end": { "k": "vav_in", "tag": "VAV-1" } },
+    { "id": "RA-1", "sys": "RA", "pts": [[20, 0], [20, 24]], "sizes": [[12, 10]], "start": { "k": "cap" }, "end": { "k": "cap" } },
+    { "id": "SA-B", "sys": "SA", "pts": [[10, 10], [10, 22]], "sizes": [[10, 8]], "start": { "k": "tap", "on": "SA-M" }, "end": { "k": "cap" } },
+    { "id": "V1", "sys": "SA", "pts": [[40, 33], [40, 44]], "sizes": [[14, 10]], "start": { "k": "vav_out", "tag": "VAV-1" }, "end": { "k": "cap" } }
+  ],
+  "vavs": [{ "tag": "VAV-1", "xy": [40, 31.5], "inlet": 10, "cfm": 600, "dir": [0, 1] }],
+  "terminals": [{ "tag": "D1", "type": "A", "xy": [13, 20], "cfm": 200, "feed": { "run": "SA-B", "tap": [10, 19], "path": [[11.5, 19]] } }]
+}

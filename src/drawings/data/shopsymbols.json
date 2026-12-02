@@ -1,0 +1,744 @@
+{
+ "about": "The shop drawing symbols (shopsyms.js draws them): GD&T characteristics and modifiers (ASME Y14.5), datum feature symbols, surface texture (ASME Y14.36), the edge symbol (ISO 13715) and weld symbols (AWS A2.4). Glyph strokes sit in a 1 x 1 box, y down: [\"l\", x1, y1, x2, y2] a line, [\"c\", cx, cy, r, fill] a circle (fill 1 = solid), [\"a\", cx, cy, r, from, to] an arc in degrees turning clockwise on the paper, [\"p\", [x, y, ...], closed, fill] a polyline.",
+ "characteristics": [
+  {
+   "id": "straightness",
+   "label": "Straightness",
+   "group": "Form",
+   "datums": false,
+   "strokes": [
+    [
+     "l",
+     0.1,
+     0.5,
+     0.9,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "flatness",
+   "label": "Flatness",
+   "group": "Form",
+   "datums": false,
+   "strokes": [
+    [
+     "p",
+     [
+      0.3,
+      0.3,
+      0.95,
+      0.3,
+      0.7,
+      0.7,
+      0.05,
+      0.7
+     ],
+     true,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "circularity",
+   "label": "Circularity",
+   "group": "Form",
+   "datums": false,
+   "strokes": [
+    [
+     "c",
+     0.5,
+     0.5,
+     0.33,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cylindricity",
+   "label": "Cylindricity",
+   "group": "Form",
+   "datums": false,
+   "strokes": [
+    [
+     "c",
+     0.5,
+     0.5,
+     0.28,
+     0
+    ],
+    [
+     "l",
+     0.12,
+     0.92,
+     0.42,
+     0.08
+    ],
+    [
+     "l",
+     0.58,
+     0.92,
+     0.88,
+     0.08
+    ]
+   ]
+  },
+  {
+   "id": "lineprofile",
+   "label": "Profile of a Line",
+   "group": "Profile",
+   "datums": true,
+   "strokes": [
+    [
+     "a",
+     0.5,
+     0.68,
+     0.38,
+     180,
+     360
+    ]
+   ]
+  },
+  {
+   "id": "surfaceprofile",
+   "label": "Profile of a Surface",
+   "group": "Profile",
+   "datums": true,
+   "strokes": [
+    [
+     "a",
+     0.5,
+     0.68,
+     0.38,
+     180,
+     360
+    ],
+    [
+     "l",
+     0.12,
+     0.68,
+     0.88,
+     0.68
+    ]
+   ]
+  },
+  {
+   "id": "angularity",
+   "label": "Angularity",
+   "group": "Orientation",
+   "datums": true,
+   "strokes": [
+    [
+     "p",
+     [
+      0.85,
+      0.78,
+      0.12,
+      0.78,
+      0.7,
+      0.18
+     ],
+     false,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "perpendicularity",
+   "label": "Perpendicularity",
+   "group": "Orientation",
+   "datums": true,
+   "strokes": [
+    [
+     "l",
+     0.1,
+     0.8,
+     0.9,
+     0.8
+    ],
+    [
+     "l",
+     0.5,
+     0.8,
+     0.5,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "parallelism",
+   "label": "Parallelism",
+   "group": "Orientation",
+   "datums": true,
+   "strokes": [
+    [
+     "l",
+     0.25,
+     0.85,
+     0.55,
+     0.15
+    ],
+    [
+     "l",
+     0.45,
+     0.85,
+     0.75,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "position",
+   "label": "Position",
+   "group": "Location",
+   "datums": true,
+   "strokes": [
+    [
+     "c",
+     0.5,
+     0.5,
+     0.27,
+     0
+    ],
+    [
+     "l",
+     0.5,
+     0.08,
+     0.5,
+     0.92
+    ],
+    [
+     "l",
+     0.08,
+     0.5,
+     0.92,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "concentricity",
+   "label": "Concentricity",
+   "group": "Location",
+   "datums": true,
+   "strokes": [
+    [
+     "c",
+     0.5,
+     0.5,
+     0.36,
+     0
+    ],
+    [
+     "c",
+     0.5,
+     0.5,
+     0.18,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "symmetry",
+   "label": "Symmetry",
+   "group": "Location",
+   "datums": true,
+   "strokes": [
+    [
+     "l",
+     0.08,
+     0.5,
+     0.92,
+     0.5
+    ],
+    [
+     "l",
+     0.25,
+     0.28,
+     0.75,
+     0.28
+    ],
+    [
+     "l",
+     0.25,
+     0.72,
+     0.75,
+     0.72
+    ]
+   ]
+  },
+  {
+   "id": "circularrunout",
+   "label": "Circular Runout",
+   "group": "Runout",
+   "datums": true,
+   "strokes": [
+    [
+     "l",
+     0.25,
+     0.85,
+     0.72,
+     0.18
+    ],
+    [
+     "p",
+     [
+      0.5,
+      0.2,
+      0.75,
+      0.13,
+      0.72,
+      0.4
+     ],
+     true,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "totalrunout",
+   "label": "Total Runout",
+   "group": "Runout",
+   "datums": true,
+   "strokes": [
+    [
+     "l",
+     0.1,
+     0.88,
+     0.5,
+     0.88
+    ],
+    [
+     "l",
+     0.12,
+     0.88,
+     0.42,
+     0.18
+    ],
+    [
+     "l",
+     0.5,
+     0.88,
+     0.8,
+     0.18
+    ],
+    [
+     "p",
+     [
+      0.24,
+      0.2,
+      0.45,
+      0.12,
+      0.44,
+      0.36
+     ],
+     true,
+     1
+    ],
+    [
+     "p",
+     [
+      0.62,
+      0.2,
+      0.83,
+      0.12,
+      0.82,
+      0.36
+     ],
+     true,
+     1
+    ]
+   ]
+  }
+ ],
+ "modifiers": [
+  {
+   "id": "M",
+   "label": "Maximum Material Condition",
+   "letter": "M",
+   "circled": true
+  },
+  {
+   "id": "L",
+   "label": "Least Material Condition",
+   "letter": "L",
+   "circled": true
+  },
+  {
+   "id": "F",
+   "label": "Free State",
+   "letter": "F",
+   "circled": true
+  },
+  {
+   "id": "P",
+   "label": "Projected Tolerance Zone",
+   "letter": "P",
+   "circled": true
+  },
+  {
+   "id": "T",
+   "label": "Tangent Plane",
+   "letter": "T",
+   "circled": true
+  },
+  {
+   "id": "S",
+   "label": "Regardless of Feature Size",
+   "letter": "S",
+   "circled": true
+  },
+  {
+   "id": "U",
+   "label": "Unequally Disposed Profile",
+   "letter": "U",
+   "circled": true
+  },
+  {
+   "id": "ST",
+   "label": "Statistical Tolerance",
+   "letter": "ST",
+   "circled": false,
+   "boxed": true
+  }
+ ],
+ "datumModifiers": [
+  "",
+  "M",
+  "L",
+  "S"
+ ],
+ "lays": [
+  {
+   "id": "",
+   "label": "None"
+  },
+  {
+   "id": "=",
+   "label": "Parallel (=)",
+   "text": "="
+  },
+  {
+   "id": "perp",
+   "label": "Perpendicular (⊥)",
+   "strokes": [
+    [
+     "l",
+     0.1,
+     0.85,
+     0.9,
+     0.85
+    ],
+    [
+     "l",
+     0.5,
+     0.85,
+     0.5,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "X",
+   "label": "Crossed (X)",
+   "text": "X"
+  },
+  {
+   "id": "M",
+   "label": "Multidirectional (M)",
+   "text": "M"
+  },
+  {
+   "id": "C",
+   "label": "Circular (C)",
+   "text": "C"
+  },
+  {
+   "id": "R",
+   "label": "Radial (R)",
+   "text": "R"
+  },
+  {
+   "id": "P",
+   "label": "Particulate (P)",
+   "text": "P"
+  }
+ ],
+ "surface": [
+  {
+   "id": "basic",
+   "label": "Basic"
+  },
+  {
+   "id": "removal",
+   "label": "Material Removal Required"
+  },
+  {
+   "id": "noremoval",
+   "label": "Material Removal Prohibited"
+  }
+ ],
+ "roughness": [
+  "",
+  "8",
+  "16",
+  "32",
+  "63",
+  "125",
+  "250",
+  "500",
+  "1000"
+ ],
+ "welds": [
+  {
+   "id": "none",
+   "label": "None"
+  },
+  {
+   "id": "fillet",
+   "label": "Fillet",
+   "size": true,
+   "length": true
+  },
+  {
+   "id": "square",
+   "label": "Square Groove",
+   "size": true,
+   "length": true,
+   "groove": true
+  },
+  {
+   "id": "v",
+   "label": "V-Groove",
+   "size": true,
+   "length": true,
+   "groove": true,
+   "angle": true
+  },
+  {
+   "id": "bevel",
+   "label": "Bevel Groove",
+   "size": true,
+   "length": true,
+   "groove": true,
+   "angle": true
+  },
+  {
+   "id": "u",
+   "label": "U-Groove",
+   "size": true,
+   "length": true,
+   "groove": true,
+   "angle": true
+  },
+  {
+   "id": "j",
+   "label": "J-Groove",
+   "size": true,
+   "length": true,
+   "groove": true,
+   "angle": true
+  },
+  {
+   "id": "flarev",
+   "label": "Flare-V Groove",
+   "size": true,
+   "length": true,
+   "groove": true
+  },
+  {
+   "id": "flarebevel",
+   "label": "Flare-Bevel Groove",
+   "size": true,
+   "length": true,
+   "groove": true
+  },
+  {
+   "id": "plug",
+   "label": "Plug or Slot",
+   "size": true,
+   "length": true,
+   "angle": true,
+   "count": true
+  },
+  {
+   "id": "spot",
+   "label": "Spot or Projection",
+   "size": true,
+   "length": true,
+   "count": true
+  },
+  {
+   "id": "seam",
+   "label": "Seam",
+   "size": true,
+   "length": true
+  },
+  {
+   "id": "back",
+   "label": "Back or Backing",
+   "size": true
+  },
+  {
+   "id": "surfacing",
+   "label": "Surfacing",
+   "size": true
+  }
+ ],
+ "contours": [
+  {
+   "id": "",
+   "label": "None"
+  },
+  {
+   "id": "flush",
+   "label": "Flush"
+  },
+  {
+   "id": "convex",
+   "label": "Convex"
+  },
+  {
+   "id": "concave",
+   "label": "Concave"
+  }
+ ],
+ "finishes": [
+  {
+   "id": "",
+   "label": "None"
+  },
+  {
+   "id": "C",
+   "label": "C (chipping)"
+  },
+  {
+   "id": "G",
+   "label": "G (grinding)"
+  },
+  {
+   "id": "H",
+   "label": "H (hammering)"
+  },
+  {
+   "id": "M",
+   "label": "M (machining)"
+  },
+  {
+   "id": "R",
+   "label": "R (rolling)"
+  },
+  {
+   "id": "U",
+   "label": "U (unspecified)"
+  }
+ ],
+ "edgeTypes": [
+  {
+   "id": "+",
+   "label": "+ Passing allowed (burr)"
+  },
+  {
+   "id": "-",
+   "label": "- Undercut required (sharp edge removed)"
+  },
+  {
+   "id": "±",
+   "label": "± Either, within the size"
+  }
+ ],
+ "glyphs": {
+  "depth": {
+   "w": 0.75,
+   "strokes": [
+    [
+     "l",
+     0.5,
+     0.1,
+     0.5,
+     0.9
+    ],
+    [
+     "l",
+     0.25,
+     0.62,
+     0.5,
+     0.9
+    ],
+    [
+     "l",
+     0.75,
+     0.62,
+     0.5,
+     0.9
+    ],
+    [
+     "l",
+     0.15,
+     0.9,
+     0.85,
+     0.9
+    ]
+   ]
+  },
+  "cbore": {
+   "w": 0.85,
+   "strokes": [
+    [
+     "p",
+     [
+      0.1,
+      0.2,
+      0.1,
+      0.85,
+      0.9,
+      0.85,
+      0.9,
+      0.2
+     ],
+     false,
+     0
+    ]
+   ]
+  },
+  "spotface": {
+   "w": 0.85,
+   "strokes": [
+    [
+     "p",
+     [
+      0.1,
+      0.2,
+      0.1,
+      0.85,
+      0.9,
+      0.85,
+      0.9,
+      0.2
+     ],
+     false,
+     0
+    ]
+   ],
+   "text": "SF"
+  },
+  "csink": {
+   "w": 0.85,
+   "strokes": [
+    [
+     "p",
+     [
+      0.08,
+      0.2,
+      0.5,
+      0.88,
+      0.92,
+      0.2
+     ],
+     false,
+     0
+    ]
+   ]
+  }
+ }
+}

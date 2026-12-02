@@ -1,0 +1,961 @@
+{
+ "kernel": "OCCT (replicad-opencascadejs 1.1.0)",
+ "recorded": "2026-11-20",
+ "units": "in",
+ "parts": [
+  {
+   "name": "plate-holes",
+   "what": "an 8 x 4 x 1/2 plate with four 1/2\" through holes and a 1\" counterbore on one",
+   "status": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "messages": [],
+   "bodies": [
+    {
+     "id": "a",
+     "kind": "solid",
+     "volume": 15.460039,
+     "area": 77.963495,
+     "center": [
+      -0.028576,
+      -0.009525,
+      0.248809
+     ],
+     "bbox": {
+      "min": [
+       -4,
+       -2,
+       0
+      ],
+      "max": [
+       4,
+       2,
+       0.5
+      ]
+     },
+     "faces": 12,
+     "edges": 27,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "name": "bracket-fillet",
+   "what": "an L bracket (3 x 3 x 2, 1/4 thick) with a 1/4 fillet inside the corner and a 1/8 chamfer outside",
+   "status": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "messages": [],
+   "bodies": [
+    {
+     "id": "a",
+     "kind": "solid",
+     "volume": 2.8862,
+     "area": 26.525152,
+     "center": [
+      0.841739,
+      0.841739,
+      1
+     ],
+     "bbox": {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       3,
+       3,
+       2
+      ]
+     },
+     "faces": 10,
+     "edges": 24,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "name": "shelled-box",
+   "what": "a 6 x 4 x 3 box shelled open at the top, 1/8 walls",
+   "status": [
+    "ok",
+    "ok"
+   ],
+   "messages": [],
+   "bodies": [
+    {
+     "id": "a",
+     "kind": "solid",
+     "volume": 10.007813,
+     "area": 162.625,
+     "center": [
+      3,
+      2,
+      1.112851
+     ],
+     "bbox": {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       6,
+       4,
+       3
+      ]
+     },
+     "faces": 11,
+     "edges": 24,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "name": "boss-fuse",
+   "what": "a 4 x 4 x 1/2 plate with a 1\" boss fused on top and a 3/8 hole through both (a tangent fuse)",
+   "status": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "messages": [],
+   "bodies": [
+    {
+     "id": "a",
+     "kind": "solid",
+     "volume": 8.619728,
+     "area": 44.687845,
+     "center": [
+      0,
+      0,
+      0.308727
+     ],
+     "bbox": {
+      "min": [
+       -2,
+       -2,
+       0
+      ],
+      "max": [
+       2,
+       2,
+       1.5
+      ]
+     },
+     "faces": 9,
+     "edges": 18,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "name": "reducer-revolve",
+   "what": "a revolved reducer wall (a trapezoid profile turned full circle round Y)",
+   "status": [
+    "ok"
+   ],
+   "messages": [],
+   "bodies": [
+    {
+     "id": "r",
+     "kind": "solid",
+     "volume": 13.383185,
+     "area": 275.816843,
+     "center": [
+      0,
+      2.859155,
+      0
+     ],
+     "bbox": {
+      "min": [
+       -4.1,
+       0,
+       -4.1
+      ],
+      "max": [
+       4.1,
+       6,
+       4.1
+      ]
+     },
+     "faces": 4,
+     "edges": 6,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "name": "pattern-posts",
+   "what": "a 1 x 1 x 2 post in a 3 x 2 rectangular pattern and a 1/2\" rod in a circular pattern of 6",
+   "status": [
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "messages": [],
+   "bodies": [
+    {
+     "id": "a",
+     "kind": "solid",
+     "volume": 2,
+     "area": 10,
+     "center": [
+      0.5,
+      0.5,
+      1
+     ],
+     "bbox": {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       1,
+       1,
+       2
+      ]
+     },
+     "faces": 6,
+     "edges": 12,
+     "valid": true
+    },
+    {
+     "id": "cp:rod:1",
+     "kind": "solid",
+     "volume": 0.19635,
+     "area": 1.963495,
+     "center": [
+      3,
+      5.196152,
+      0.5
+     ],
+     "bbox": {
+      "min": [
+       2.75,
+       4.946152,
+       0
+      ],
+      "max": [
+       3.25,
+       5.446152,
+       1
+      ]
+     },
+     "faces": 3,
+     "edges": 3,
+     "valid": true
+    },
+    {
+     "id": "cp:rod:2",
+     "kind": "solid",
+     "volume": 0.19635,
+     "area": 1.963495,
+     "center": [
+      -3,
+      5.196152,
+      0.5
+     ],
+     "bbox": {
+      "min": [
+       -3.25,
+       4.946152,
+       0
+      ],
+      "max": [
+       -2.75,
+       5.446152,
+       1
+      ]
+     },
+     "faces": 3,
+     "edges": 3,
+     "valid": true
+    },
+    {
+     "id": "cp:rod:3",
+     "kind": "solid",
+     "volume": 0.19635,
+     "area": 1.963495,
+     "center": [
+      -6,
+      0,
+      0.5
+     ],
+     "bbox": {
+      "min": [
+       -6.25,
+       -0.25,
+       0
+      ],
+      "max": [
+       -5.75,
+       0.25,
+       1
+      ]
+     },
+     "faces": 3,
+     "edges": 3,
+     "valid": true
+    },
+    {
+     "id": "cp:rod:4",
+     "kind": "solid",
+     "volume": 0.19635,
+     "area": 1.963495,
+     "center": [
+      -3,
+      -5.196152,
+      0.5
+     ],
+     "bbox": {
+      "min": [
+       -3.25,
+       -5.446152,
+       0
+      ],
+      "max": [
+       -2.75,
+       -4.946152,
+       1
+      ]
+     },
+     "faces": 3,
+     "edges": 3,
+     "valid": true
+    },
+    {
+     "id": "cp:rod:5",
+     "kind": "solid",
+     "volume": 0.19635,
+     "area": 1.963495,
+     "center": [
+      3,
+      -5.196152,
+      0.5
+     ],
+     "bbox": {
+      "min": [
+       2.75,
+       -5.446152,
+       0
+      ],
+      "max": [
+       3.25,
+       -4.946152,
+       1
+      ]
+     },
+     "faces": 3,
+     "edges": 3,
+     "valid": true
+    },
+    {
+     "id": "p:a:1",
+     "kind": "solid",
+     "volume": 2,
+     "area": 10,
+     "center": [
+      0.5,
+      4.5,
+      1
+     ],
+     "bbox": {
+      "min": [
+       0,
+       4,
+       0
+      ],
+      "max": [
+       1,
+       5,
+       2
+      ]
+     },
+     "faces": 6,
+     "edges": 12,
+     "valid": true
+    },
+    {
+     "id": "p:a:2",
+     "kind": "solid",
+     "volume": 2,
+     "area": 10,
+     "center": [
+      3.5,
+      0.5,
+      1
+     ],
+     "bbox": {
+      "min": [
+       3,
+       0,
+       0
+      ],
+      "max": [
+       4,
+       1,
+       2
+      ]
+     },
+     "faces": 6,
+     "edges": 12,
+     "valid": true
+    },
+    {
+     "id": "p:a:3",
+     "kind": "solid",
+     "volume": 2,
+     "area": 10,
+     "center": [
+      3.5,
+      4.5,
+      1
+     ],
+     "bbox": {
+      "min": [
+       3,
+       4,
+       0
+      ],
+      "max": [
+       4,
+       5,
+       2
+      ]
+     },
+     "faces": 6,
+     "edges": 12,
+     "valid": true
+    },
+    {
+     "id": "p:a:4",
+     "kind": "solid",
+     "volume": 2,
+     "area": 10,
+     "center": [
+      6.5,
+      0.5,
+      1
+     ],
+     "bbox": {
+      "min": [
+       6,
+       0,
+       0
+      ],
+      "max": [
+       7,
+       1,
+       2
+      ]
+     },
+     "faces": 6,
+     "edges": 12,
+     "valid": true
+    },
+    {
+     "id": "p:a:5",
+     "kind": "solid",
+     "volume": 2,
+     "area": 10,
+     "center": [
+      6.5,
+      4.5,
+      1
+     ],
+     "bbox": {
+      "min": [
+       6,
+       4,
+       0
+      ],
+      "max": [
+       7,
+       5,
+       2
+      ]
+     },
+     "faces": 6,
+     "edges": 12,
+     "valid": true
+    },
+    {
+     "id": "rod",
+     "kind": "solid",
+     "volume": 0.19635,
+     "area": 1.963495,
+     "center": [
+      6,
+      0,
+      0.5
+     ],
+     "bbox": {
+      "min": [
+       5.75,
+       -0.25,
+       0
+      ],
+      "max": [
+       6.25,
+       0.25,
+       1
+      ]
+     },
+     "faces": 3,
+     "edges": 3,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "name": "sheet-box",
+   "what": "a 16 ga sheet body: a 6 x 4 base with two 1\" edge flanges folded up",
+   "status": [
+    "ok",
+    "ok",
+    "warn"
+   ],
+   "messages": [
+    "Flange shortened by 0.0598 in to clear existing material"
+   ],
+   "bodies": [
+    {
+     "id": "p",
+     "kind": "sheet",
+     "volume": 1.964316,
+     "area": 67.122165,
+     "center": [
+      3.311084,
+      2.314231,
+      0.170661
+     ],
+     "bbox": {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       6,
+       4,
+       1
+      ]
+     },
+     "faces": 18,
+     "edges": 44,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "name": "sheet-hems",
+   "what": "a 16 ga bracket: the sheet box with its corner closed as an open corner, a teardrop hem under the free end, a double hem on a flange",
+   "status": [
+    "ok",
+    "ok",
+    "warn",
+    "ok",
+    "warn",
+    "ok"
+   ],
+   "messages": [
+    "Flange shortened by 0.0598 in to clear existing material",
+    "Hem shortened by 0.0598 in to clear existing material"
+   ],
+   "bodies": [
+    {
+     "id": "p",
+     "kind": "sheet",
+     "volume": 2.455656,
+     "area": 83.772311,
+     "center": [
+      3.069321,
+      2.544481,
+      0.226658
+     ],
+     "bbox": {
+      "min": [
+       0,
+       0,
+       -0.3098
+      ],
+      "max": [
+       6,
+       4.2446,
+       1
+      ]
+     },
+     "faces": 36,
+     "edges": 92,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "name": "weld-bevel-tapped",
+   "what": "a 6\" round plate, 1/2 thick, its rim beveled 37.5° down to a 1/16 land, a 3/8-16 tapped (modeled) hole through its center",
+   "status": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "messages": [],
+   "bodies": [
+    {
+     "id": "a",
+     "kind": "solid",
+     "volume": 12.759437,
+     "area": 62.232382,
+     "center": [
+      0,
+      0,
+      0.239267
+     ],
+     "bbox": {
+      "min": [
+       -3,
+       -3,
+       0
+      ],
+      "max": [
+       3,
+       3,
+       0.5
+      ]
+     },
+     "faces": 40,
+     "edges": 98,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "name": "duct-elbow",
+   "what": "a 20 x 12 straight, 24 long, with a 90 radius elbow on its end",
+   "status": [
+    "ok",
+    "ok"
+   ],
+   "messages": [],
+   "bodies": [
+    {
+     "id": "e1",
+     "kind": "duct",
+     "volume": 38.912173,
+     "area": 2823.261557,
+     "center": [
+      35.573246,
+      2.426754,
+      0
+     ],
+     "bbox": {
+      "min": [
+       24,
+       -10.0276,
+       -6.0276
+      ],
+      "max": [
+       48.0276,
+       14,
+       6.0276
+      ]
+     },
+     "faces": 10,
+     "edges": 24,
+     "valid": true
+    },
+    {
+     "id": "s1",
+     "kind": "duct",
+     "volume": 42.466729,
+     "area": 3080.838094,
+     "center": [
+      12,
+      0,
+      0
+     ],
+     "bbox": {
+      "min": [
+       0,
+       -10.0276,
+       -6.0276
+      ],
+      "max": [
+       24,
+       10.0276,
+       6.0276
+      ]
+     },
+     "faces": 10,
+     "edges": 24,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "name": "pipe-rib-pattern",
+   "what": "a 1\" tube (1/8 wall) along a line, a 3\" radius quarter bend and a line; a 12 x 4 x 1/2 plate with a 1/2\" post braced by a 1/8 rib; a 3/8 hole patterned 4 times as a feature",
+   "status": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "messages": [],
+   "bodies": [
+    {
+     "id": "plate",
+     "kind": "solid",
+     "volume": 24.107472,
+     "area": 115.839706,
+     "center": [
+      0.020975,
+      -0.006872,
+      0.257649
+     ],
+     "bbox": {
+      "min": [
+       -6,
+       -2,
+       0
+      ],
+      "max": [
+       6,
+       2,
+       1.5
+      ]
+     },
+     "faces": 14,
+     "edges": 33,
+     "valid": true
+    },
+    {
+     "id": "tube",
+     "kind": "solid",
+     "volume": 5.055349,
+     "area": 81.572806,
+     "center": [
+      5.788292,
+      12.211708,
+      0
+     ],
+     "bbox": {
+      "min": [
+       0,
+       9.5,
+       -0.5
+      ],
+      "max": [
+       8.5,
+       18,
+       0.5
+      ]
+     },
+     "faces": 8,
+     "edges": 14,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "name": "mesh-convert",
+   "what": "an L-shaped block 3 x 2 x 1/2 drawn as a 20-triangle mesh, converted to a solid of eight flat faces",
+   "status": [
+    "ok",
+    "ok"
+   ],
+   "messages": [],
+   "bodies": [
+    {
+     "id": "c",
+     "kind": "solid",
+     "volume": 2,
+     "area": 13,
+     "center": [
+      1.25,
+      0.75,
+      0.25
+     ],
+     "bbox": {
+      "min": [
+       0,
+       0,
+       0
+      ],
+      "max": [
+       3,
+       2,
+       0.5
+      ]
+     },
+     "faces": 8,
+     "edges": 18,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "name": "surface-transition",
+   "what": "an open L surface (two 4\" legs, a 1/2\" radius bend, 6\" long) thickened 0.0598 into a solid; a 12\" square to 10\" round lofted surface 12\" tall; the L's flat development",
+   "status": [
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "messages": [],
+   "bodies": [
+    {
+     "id": "L",
+     "kind": "surface",
+     "volume": 0,
+     "area": 46.712389,
+     "center": [
+      1.029838,
+      -3,
+      1.029838
+     ],
+     "bbox": {
+      "min": [
+       0,
+       -6,
+       0
+      ],
+      "max": [
+       4,
+       0,
+       4
+      ]
+     },
+     "faces": 3,
+     "edges": 10,
+     "valid": true
+    },
+    {
+     "id": "fd",
+     "kind": "surface",
+     "volume": 0,
+     "area": 46.712389,
+     "center": [
+      11.892699,
+      -3,
+      0
+     ],
+     "bbox": {
+      "min": [
+       8,
+       -6,
+       0
+      ],
+      "max": [
+       15.785398,
+       0,
+       0
+      ]
+     },
+     "faces": 3,
+     "edges": 10,
+     "valid": true
+    },
+    {
+     "id": "lo",
+     "kind": "surface",
+     "volume": 0,
+     "area": 473.871383,
+     "center": [
+      0,
+      0,
+      15.576906
+     ],
+     "bbox": {
+      "min": [
+       -6,
+       -6,
+       10
+      ],
+      "max": [
+       6,
+       6,
+       22
+      ]
+     },
+     "faces": 5,
+     "edges": 15,
+     "valid": true
+    },
+    {
+     "id": "th",
+     "kind": "solid",
+     "volume": 2.776549,
+     "area": 94.504293,
+     "center": [
+      1.050287,
+      -3,
+      1.050287
+     ],
+     "bbox": {
+      "min": [
+       0,
+       -6,
+       0
+      ],
+      "max": [
+       4,
+       0,
+       4
+      ]
+     },
+     "faces": 10,
+     "edges": 24,
+     "valid": true
+    }
+   ]
+  },
+  {
+   "name": "form-cage",
+   "what": "a freeform body: a 6 x 4 x 3 cage, one corner moved, the top rim creased, an edge loop inserted and the top faces extruded 1\"",
+   "status": [
+    "ok"
+   ],
+   "messages": [],
+   "bodies": [
+    {
+     "id": "form",
+     "kind": "solid",
+     "volume": 71.168947,
+     "area": 99.627443,
+     "center": [
+      -0.05121,
+      0.011659,
+      1.755162
+     ],
+     "bbox": {
+      "min": [
+       -3,
+       -2,
+       0
+      ],
+      "max": [
+       3.430743,
+       2.471405,
+       3.958333
+      ]
+     },
+     "faces": 152,
+     "edges": 304,
+     "valid": true
+    }
+   ]
+  }
+ ]
+}

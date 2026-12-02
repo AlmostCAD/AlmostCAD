@@ -1,0 +1,44 @@
+{
+  "note": "The MANUFACTURE workspace's sample tool library (inches). d = cutting diameter, flutes, fluteLen = length of cut, len = overall length, stickout = from the holder's face to the tip, corner = corner radius, tip = point or included angle (degrees), holder = { d, len } the holder's diameter and length below the spindle nose. Lathe tools: noseR = insert nose radius, kappa = approach angle, trail = trailing clearance angle (how steep a profile it can follow down toward the chuck), width = a grooving or parting blade's width, maxDepth = how deep it can plunge. A shop copies what it uses into My Tools and sets its own numbers.",
+  "holders": {
+    "collet": { "d": 1.75, "len": 2.5, "name": "ER32 collet holder" },
+    "endmill": { "d": 1.75, "len": 2.25, "name": "end mill holder" },
+    "drillchuck": { "d": 2.0, "len": 3.0, "name": "drill chuck" },
+    "shellmill": { "d": 1.75, "len": 1.75, "name": "shell mill arbor" },
+    "tap": { "d": 1.6, "len": 3.25, "name": "tapping head" },
+    "router": { "d": 1.25, "len": 1.5, "name": "ER20 router collet" }
+  },
+  "mill": [
+    { "id": "fm-200", "number": 1, "type": "face", "desc": "2\" face mill, 5 inserts", "d": 2.0, "flutes": 5, "fluteLen": 0.2, "len": 2.0, "stickout": 1.75, "corner": 0.031, "material": "carbide", "holder": "shellmill" },
+    { "id": "em-500", "number": 2, "type": "flat", "desc": "1/2\" flat end mill, 3 flute", "d": 0.5, "flutes": 3, "fluteLen": 1.25, "len": 3.0, "stickout": 1.75, "corner": 0, "material": "carbide", "holder": "endmill" },
+    { "id": "em-250", "number": 3, "type": "flat", "desc": "1/4\" flat end mill, 3 flute", "d": 0.25, "flutes": 3, "fluteLen": 0.75, "len": 2.5, "stickout": 1.25, "corner": 0, "material": "carbide", "holder": "collet" },
+    { "id": "em-125", "number": 4, "type": "flat", "desc": "1/8\" flat end mill, 2 flute", "d": 0.125, "flutes": 2, "fluteLen": 0.5, "len": 1.5, "stickout": 0.875, "corner": 0, "material": "carbide", "holder": "collet" },
+    { "id": "em-375", "number": 5, "type": "flat", "desc": "3/8\" flat end mill, 3 flute", "d": 0.375, "flutes": 3, "fluteLen": 1.0, "len": 2.5, "stickout": 1.5, "corner": 0, "material": "carbide", "holder": "endmill" },
+    { "id": "em-750", "number": 6, "type": "flat", "desc": "3/4\" flat end mill, 4 flute", "d": 0.75, "flutes": 4, "fluteLen": 1.5, "len": 4.0, "stickout": 2.25, "corner": 0, "material": "carbide", "holder": "endmill" },
+    { "id": "bn-250", "number": 7, "type": "ball", "desc": "1/4\" ball end mill, 2 flute", "d": 0.25, "flutes": 2, "fluteLen": 0.75, "len": 2.5, "stickout": 1.25, "corner": 0.125, "material": "carbide", "holder": "collet" },
+    { "id": "bn-125", "number": 8, "type": "ball", "desc": "1/8\" ball end mill, 2 flute", "d": 0.125, "flutes": 2, "fluteLen": 0.375, "len": 1.5, "stickout": 0.875, "corner": 0.0625, "material": "carbide", "holder": "collet" },
+    { "id": "bn-500", "number": 9, "type": "ball", "desc": "1/2\" ball end mill, 2 flute", "d": 0.5, "flutes": 2, "fluteLen": 1.0, "len": 3.0, "stickout": 1.75, "corner": 0.25, "material": "carbide", "holder": "endmill" },
+    { "id": "bl-500", "number": 10, "type": "bull", "desc": "1/2\" bull nose end mill, .030 corner", "d": 0.5, "flutes": 4, "fluteLen": 1.0, "len": 3.0, "stickout": 1.75, "corner": 0.03, "material": "carbide", "holder": "endmill" },
+    { "id": "ch-500", "number": 11, "type": "chamfer", "desc": "1/2\" 90° chamfer mill", "d": 0.5, "tipD": 0.03, "tip": 90, "flutes": 4, "fluteLen": 0.25, "len": 2.0, "stickout": 1.25, "material": "carbide", "holder": "collet" },
+    { "id": "sp-500", "number": 12, "type": "spot", "desc": "1/2\" 90° spot drill", "d": 0.5, "tip": 90, "flutes": 2, "fluteLen": 0.3, "len": 2.5, "stickout": 1.25, "material": "carbide", "holder": "collet" },
+    { "id": "dr-201", "number": 13, "type": "drill", "desc": "#7 drill (.201), 1/4-20 tap drill", "d": 0.201, "tip": 118, "flutes": 2, "fluteLen": 1.5, "len": 3.5, "stickout": 2.25, "material": "hss", "holder": "drillchuck" },
+    { "id": "dr-257", "number": 14, "type": "drill", "desc": "F drill (.257), 1/4\" clearance", "d": 0.257, "tip": 118, "flutes": 2, "fluteLen": 1.75, "len": 4.0, "stickout": 2.5, "material": "hss", "holder": "drillchuck" },
+    { "id": "dr-250", "number": 15, "type": "drill", "desc": "1/4\" drill", "d": 0.25, "tip": 118, "flutes": 2, "fluteLen": 1.75, "len": 4.0, "stickout": 2.5, "material": "hss", "holder": "drillchuck" },
+    { "id": "dr-3125", "number": 16, "type": "drill", "desc": "5/16\" drill (.3125)", "d": 0.3125, "tip": 118, "flutes": 2, "fluteLen": 2.0, "len": 4.5, "stickout": 2.75, "material": "hss", "holder": "drillchuck" },
+    { "id": "dr-500", "number": 17, "type": "drill", "desc": "1/2\" drill", "d": 0.5, "tip": 118, "flutes": 2, "fluteLen": 3.0, "len": 6.0, "stickout": 3.75, "material": "hss", "holder": "drillchuck" },
+    { "id": "tp-1420", "number": 18, "type": "tap", "desc": "1/4-20 spiral point tap", "d": 0.25, "thread": "1/4-20 UNC", "tpi": 20, "flutes": 3, "fluteLen": 0.75, "len": 2.5, "stickout": 1.75, "material": "hss", "holder": "tap" },
+    { "id": "tp-3816", "number": 19, "type": "tap", "desc": "3/8-16 spiral point tap", "d": 0.375, "thread": "3/8-16 UNC", "tpi": 16, "flutes": 3, "fluteLen": 1.0, "len": 2.9, "stickout": 2.0, "material": "hss", "holder": "tap" },
+    { "id": "tm-375", "number": 20, "type": "threadmill", "desc": "3/8\" single profile thread mill, 60°", "d": 0.375, "tipD": 0.02, "tip": 60, "flutes": 3, "fluteLen": 0.75, "neckD": 0.25, "len": 2.5, "stickout": 1.5, "material": "carbide", "holder": "collet" },
+    { "id": "em-125r", "number": 21, "type": "flat", "desc": "1/8\" router bit, 1 flute (plastic, wood)", "d": 0.125, "flutes": 1, "fluteLen": 0.5, "len": 1.5, "stickout": 0.9, "corner": 0, "material": "carbide", "holder": "router" },
+    { "id": "em-250r", "number": 22, "type": "flat", "desc": "1/4\" router bit, 2 flute", "d": 0.25, "flutes": 2, "fluteLen": 0.75, "len": 2.0, "stickout": 1.1, "corner": 0, "material": "carbide", "holder": "router" }
+  ],
+  "turn": [
+    { "id": "lt-rough", "number": 1, "type": "turn", "desc": "OD rough, CNMG 432 (80°), right hand", "insert": "CNMG 432", "noseR": 0.03125, "kappa": 95, "trail": 5, "material": "carbide" },
+    { "id": "lt-finish", "number": 2, "type": "finish", "desc": "OD finish, VNMG 331 (35°), right hand", "insert": "VNMG 331", "noseR": 0.015625, "kappa": 93, "trail": 52, "material": "carbide" },
+    { "id": "lt-groove", "number": 3, "type": "groove", "desc": "OD groove, .125 wide", "width": 0.125, "noseR": 0.008, "maxDepth": 0.25, "material": "carbide" },
+    { "id": "lt-thread", "number": 4, "type": "lthread", "desc": "OD thread, 60°, 16-28 TPI", "tip": 60, "noseR": 0.004, "material": "carbide" },
+    { "id": "lt-part", "number": 5, "type": "part", "desc": "Part off, .125 wide", "width": 0.125, "noseR": 0.004, "maxDepth": 1.25, "material": "carbide" },
+    { "id": "lt-drill", "number": 6, "type": "ldrill", "desc": "1/4\" drill on center", "d": 0.25, "tip": 118, "fluteLen": 1.75, "material": "hss" },
+    { "id": "lt-center", "number": 7, "type": "ldrill", "desc": "#3 center drill (.125 pilot)", "d": 0.125, "tip": 60, "fluteLen": 0.2, "material": "hss" }
+  ]
+}

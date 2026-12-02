@@ -1,0 +1,13 @@
+The building engine behind AlmostCAD's BUILDING workspace (reads architects' IFC and Revit models as walls, doors, windows, floors, ceilings, rooms and levels)
+
+Source:   https://github.com/permitzip/mutinybim  commit 09a02357076e87412e33a06a038a9b33aa7e8c7f
+License:  Apache License 2.0 (LICENSE here), its NOTICE here (with zod's MIT notice).
+Changed:  0.118.0: one data string (the District of Columbia mechanical code's shortName reads "DC Mech"), noted on bim.js's second line.
+Bundled:  node tools/vendor-bim.mjs <clone> 09a0235
+          (esbuild 0.28.2: browser, ESM, unminified; one alias for every "exports" entry of every package in the clone; zod 4.6.5
+          from node_modules bundled in; manifold-3d left external: loaded only by a dynamic import() for parametric parts, never by BUILDING)
+Entry:    tools/bim-entry.ts (ours: install() puts the architecture and structure packs in; the rest is re-exports by name)
+Files:    bim.js, LICENSE, NOTICE, SOURCE.txt
+Used by:  src/building/engine.js (loads bim.js at run time, as src/io/rvtWorker.js loads vendor/rvt)
+SHA-256 bim.js:        8a4c553098c9f304504d15ecdafb842ece0c507265e7878e4c676f335d0c5030
+SHA-256 bim-entry.ts:  1b5b13c7ccd71efb8f6ee4862604333373f95d0166fc1d9d4512b7274a0ea4c3

@@ -1,0 +1,66 @@
+{
+  "id": "walk-draw-building",
+  "title": "Draw a small room",
+  "program": "jdcad",
+  "summary": "Start a building in BUILDING, draw four walls, put in a door and a window, make the room, then a floor and a ceiling.",
+  "order": 7,
+  "keywords": ["draw a building", "new building", "walls", "door", "window", "room", "floor", "ceiling", "learn", "beginner"],
+  "related": ["cad-guide-building-draw", "cad-guide-building-edit", "walk-open-building"],
+  "steps": [
+    {
+      "text": "Switch to the **BUILDING** workspace with the workspace switch at the top.",
+      "program": "jdcad",
+      "done": { "ws": "building" },
+      "more": "BUILDING has three tabs: BUILDING, DRAW and MODIFY. You draw on the DRAW tab."
+    },
+    {
+      "text": "Click **New Building**. The design gets Level 1 and Level 2, and the screen shows Level 1's plan.",
+      "program": "jdcad",
+      "show": "building.new",
+      "done": { "cmd": "building.new" },
+      "more": "If the design has a building already, a window asks before it starts a new one. See [Draw a building](help:cad-guide-building-draw)."
+    },
+    {
+      "text": "Click **Wall**, open its menu and pick **Rectangle Wall**. Click one corner, then click the opposite corner (or type the width, press Tab, type the height and press Enter).",
+      "program": "jdcad",
+      "show": "building.wallRect",
+      "done": { "cmd": "building.wallRect" },
+      "more": "Four walls are made and joined. The window **WALL** has the type, the height, the location line and the fire rating. Press Esc to leave the tool."
+    },
+    {
+      "text": "Click **Door**, point at one of the walls and click. Space puts the door on the wall's other side.",
+      "program": "jdcad",
+      "show": "building.door",
+      "done": { "cmd": "building.door" },
+      "more": "A door goes in a wall and moves with it. Its mark starts at D-101."
+    },
+    {
+      "text": "Click **Window**, point at another wall and click.",
+      "program": "jdcad",
+      "show": "building.window",
+      "done": { "cmd": "building.window" },
+      "more": "The window's **Sill** is the height of its bottom above the floor, 3 ft to start."
+    },
+    {
+      "text": "Click **Room**, then click inside the four walls. The room takes its edges from the walls and gets a number and a name.",
+      "program": "jdcad",
+      "show": "building.room",
+      "done": { "cmd": "building.room" },
+      "more": "If the walls leave a gap, a message says where. Close it and click again."
+    },
+    {
+      "text": "Click **Floor from Room**, and click inside the room. Then click **Ceiling by Room**, and click inside the room again.",
+      "program": "jdcad",
+      "show": "building.floorRoom",
+      "done": { "cmd": "building.ceilingRoom" },
+      "more": "The ceiling's **Height Above Level** starts at 9 ft."
+    },
+    {
+      "text": "Click **3D** on the BUILDING tab to see the room, then click a wall. PROPERTIES shows its rows, and you can type in them to change the wall.",
+      "program": "jdcad",
+      "show": "building.view3d",
+      "done": { "cmd": "building.view3d" },
+      "more": "Ctrl+Z takes back the last thing you drew, one step at a time. See [Edit what you drew](help:cad-guide-building-edit)."
+    }
+  ]
+}

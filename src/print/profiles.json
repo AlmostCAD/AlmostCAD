@@ -1,0 +1,29 @@
+{
+  "note": "Neutral starting profiles for PRINT (millimeters, mm/s, degrees C). Printers: the bed and build height, the nozzle, the motion limits and the start / end G-code (Klipper macros; {words} are filled in). Materials: published typical ranges, verify against the spool's label. The person's own printers and materials are kept in Preferences (prefs.print), never here.",
+  "printers": [
+    {
+      "id": "300-klipper", "name": "300 mm Klipper printer", "bed": [300, 300], "height": 300, "nozzle": 0.4, "filament": 1.75, "enclosed": true,
+      "maxSpeed": 600, "accel": 8000, "travelSpeed": 300, "retractLen": 0.8, "retractSpeed": 40, "zHop": 0.2, "heatedChamber": false,
+      "start": "PRINT_START EXTRUDER={nozzle_temp} BED={bed_temp}", "end": "PRINT_END",
+      "note": "A 300 x 300 x 300 mm enclosed CoreXY printer running Klipper, 0.4 mm nozzle"
+    },
+    {
+      "id": "large36", "name": "Large format 36 in x 36 in", "bed": [914.4, 914.4], "height": 914.4, "nozzle": 0.8, "filament": 1.75,
+      "maxSpeed": 250, "accel": 2000, "travelSpeed": 200, "retractLen": 1.2, "retractSpeed": 35, "zHop": 0.4, "heatedChamber": false,
+      "start": "PRINT_START EXTRUDER={nozzle_temp} BED={bed_temp}", "end": "PRINT_END", "verify": true,
+      "note": "A generic large-format printer about 36 x 36 in, 0.8 mm nozzle: set its own numbers in Printer Profiles before printing"
+    }
+  ],
+  "materials": [
+    { "id": "pla", "name": "PLA", "nozzle": 210, "nozzleFirst": 215, "bed": 60, "bedFirst": 60, "fan": 100, "fanFirstLayers": 1, "speed": { "wall": 150, "outer": 100, "infill": 200, "solid": 150, "support": 150, "first": 40, "bridge": 40 }, "maxFlow": 21, "retractLen": 0.8, "retractSpeed": 40, "density": 1.24, "cost": 20, "diameter": 1.75, "shrink": 0 },
+    { "id": "petg", "name": "PETG", "nozzle": 240, "nozzleFirst": 240, "bed": 80, "bedFirst": 80, "fan": 40, "fanFirstLayers": 3, "speed": { "wall": 120, "outer": 80, "infill": 160, "solid": 120, "support": 120, "first": 30, "bridge": 30 }, "maxFlow": 16, "retractLen": 1.0, "retractSpeed": 35, "density": 1.27, "cost": 22, "diameter": 1.75, "shrink": 0 },
+    { "id": "abs", "name": "ABS", "nozzle": 250, "nozzleFirst": 255, "bed": 100, "bedFirst": 100, "fan": 0, "fanFirstLayers": 99, "speed": { "wall": 150, "outer": 100, "infill": 200, "solid": 150, "support": 150, "first": 40, "bridge": 30 }, "maxFlow": 20, "retractLen": 0.8, "retractSpeed": 40, "density": 1.04, "cost": 22, "diameter": 1.75, "shrink": 0.006, "enclosure": true },
+    { "id": "asa", "name": "ASA", "nozzle": 255, "nozzleFirst": 260, "bed": 100, "bedFirst": 100, "fan": 10, "fanFirstLayers": 3, "speed": { "wall": 140, "outer": 90, "infill": 180, "solid": 140, "support": 140, "first": 40, "bridge": 30 }, "maxFlow": 18, "retractLen": 0.8, "retractSpeed": 40, "density": 1.07, "cost": 26, "diameter": 1.75, "shrink": 0.005, "enclosure": true },
+    { "id": "pacf", "name": "PA-CF", "nozzle": 290, "nozzleFirst": 290, "bed": 90, "bedFirst": 90, "fan": 0, "fanFirstLayers": 99, "speed": { "wall": 80, "outer": 60, "infill": 120, "solid": 80, "support": 80, "first": 30, "bridge": 25 }, "maxFlow": 12, "retractLen": 0.6, "retractSpeed": 30, "density": 1.17, "cost": 60, "diameter": 1.75, "shrink": 0.003, "enclosure": true, "hardenedNozzle": true, "dry": true }
+  ],
+  "settings": {
+    "layer": 0.2, "firstLayer": 0.25, "walls": 2, "top": 4, "bottom": 3, "infill": 15, "pattern": "grid", "adhesion": "skirt",
+    "skirtLoops": 2, "skirtDistance": 4, "brimWidth": 6, "supports": false, "supportType": "tree", "supportAngle": 50, "plateOnly": false,
+    "supportDensity": 15, "supportGap": 1, "spacing": 6, "edge": 5, "widthFactor": 1.125
+  }
+}

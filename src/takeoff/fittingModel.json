@@ -1,0 +1,62 @@
+{
+  "_about": "How the takeoff's fitting model matches things up when it reads an old takeoff, and which fitting it puts in when an edit needs one. Lengths in inches, angles in degrees. Matching numbers are used ONCE, when a takeoff without stored connections is opened (each guess is listed in the model's notes); after that every connection is stored and nothing is found by distance.",
+  "match": {
+    "_about": "Reading an old takeoff (connections not stored yet).",
+    "coincideIn": 0.0625,
+    "teeGroupIn": 36,
+    "vavGuessIn": 96,
+    "hostSlackIn": 2,
+    "verify": true
+  },
+  "geometry": {
+    "_about": "When two straights meeting at a point count as a turn, when two ends count as in line, the shortest straight an edit leaves, the sharpest elbow it makes, how far a tap keeps from the end of its straight, how far Connect draws an end on to reach a main, and how long a new branch starts.",
+    "turnDeg": 1.15,
+    "inLineDeg": 2,
+    "inLineOffsetIn": 0.25,
+    "minPieceIn": 1,
+    "maxElbowDeg": 90,
+    "tapEdgeIn": 2,
+    "reachIn": 120,
+    "branchLenIn": 24,
+    "verify": true
+  },
+  "fittings": {
+    "_about": "The JDuctCAM fitting an edit puts in, by shape (the first of each list is used; the others are what Replace offers). Names are JDuctCAM's fitting types.",
+    "elbow": {
+      "rect": ["radius_elbow", "elbow_sq_throat_heel", "octagonal_elbow"],
+      "round": ["gore_elbow"],
+      "oval": ["oval_elbow"]
+    },
+    "tee": {
+      "rect": ["tee_rect", "rect_y_branch", "offset_tee_rect"],
+      "round": ["round_tee", "round_y_branch"],
+      "oval": ["tee_rect"]
+    },
+    "cross": {
+      "rect": ["cross_rect"],
+      "round": ["round_cross"],
+      "oval": ["cross_rect"]
+    },
+    "tap": {
+      "rect": ["shoe_tap", "round_collar"],
+      "round": ["round_collar", "tangential_saddle", "shoe_tap"],
+      "oval": ["round_collar", "shoe_tap"]
+    },
+    "cap": {
+      "rect": ["end_cap", "cap_with_hole"],
+      "round": ["round_cap", "round_cap_hole"],
+      "oval": ["oval_cap"]
+    },
+    "accessory": {
+      "rect": ["damper_sleeve_rect", "damper_box_rect", "straight_access_door", "fire_damper", "backdraft_damper", "access_door"],
+      "round": ["round_damper", "saddle_access_panel", "fire_damper", "backdraft_damper", "access_door"],
+      "oval": ["oval_damper", "fire_damper", "backdraft_damper", "access_door"]
+    },
+    "verify": true
+  },
+  "routing": {
+    "_about": "Per system, which fitting a branch is made with when an edit adds one: a tap (the main stays one piece) or a tee (the main is cut). Systems not listed use default.",
+    "default": { "branch": "tap" },
+    "verify": true
+  }
+}

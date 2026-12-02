@@ -1,0 +1,210 @@
+{
+  "sources": [
+    {"id": "s1", "title": "Engineers Edge - Unified inch screw threads chart, UNC/UNF (ASME B1.1)", "url": "https://ns1.engineersedge.com/screw_threads_chart.htm"},
+    {"id": "s2", "title": "Optimas - Unified threads: recommended tapping size and clearance holes", "url": "https://optimas.com/technical-resources/unified-threads-recommended-tapping-size-clearance-holes/"},
+    {"id": "s3", "title": "East Tennessee State University (Hemphill) - Tap and drill sizes chart", "url": "https://faculty.etsu.edu/hemphill/tap_drill.htm"},
+    {"id": "s4", "title": "AFT Fasteners - Drill bit size chart (decimal equivalents)", "url": "https://www.aftfasteners.com/drill-bit-size-chart/"},
+    {"id": "s5", "title": "Bolt Depot - US threads per inch (TPI) table", "url": "https://boltdepot.com/Fastener-Information/Measuring/US-TPI"},
+    {"id": "s6", "title": "Engineering ToolBox - Unified screw threads UNC and UNF", "url": "https://www.engineeringtoolbox.com/unified-screw-threads-unc-unf-d_1809.html"},
+    {"id": "s7", "title": "Custom Thermoelectric - Screws, threads, taps and drills", "url": "https://customthermoelectric.com/tech-info/more-useful-info/screws-threads-taps-drills"},
+    {"id": "s8", "title": "Omni Calculator - Clearance hole calculator (ASME B18.2.8 inch table)", "url": "https://omnicalculator.com/construction/clearance-hole"},
+    {"id": "s9", "title": "J&E Supply - Reference: clearance holes (ASME B18.2.8)", "url": "https://www.jandesupply.com/reference-clearance-holes.php"},
+    {"id": "s10", "title": "isocnc - Inch clearance hole chart (ASME B18.2.8)", "url": "https://isocnc.com/resources/clearance-hole-chart/"},
+    {"id": "s11", "title": "PI Fabricators - Clearance hole chart (inch fasteners, ASME B18.2.8)", "url": "https://pifabricators.com/blogs/fastener-thread-calculators/clearance-hole-chart"},
+    {"id": "s12", "title": "Machinery's Handbook 31st ed. (online flipbook) p.284 - Table 1a, clearance holes for inch fasteners (ANSI/ASME B18.2.8; text layer scrambled, used for drill sizes only)", "url": "https://online.flippingbook.com/view/954046886/284/"},
+    {"id": "s13", "title": "AFT Fasteners - Hex cap screws: head and thread dimensions (ASME B18.2.1)", "url": "https://www.aftfasteners.com/hex-cap-screws-head-thread-dimensions-performance-mechanical-specs/"},
+    {"id": "s14", "title": "Tanner Bolt - Hex cap screw dimension sheet, Grade 2 / stainless (ASME B18.2.1-2012), PDF", "url": "https://www.tannerbolt.com/media/akeneo_connector/CapScrewgr2-ss.pdf"},
+    {"id": "s15", "title": "ASME B18.2.1-2010 standard text (hosted by zzsteels.com), PDF", "url": "https://www.zzsteels.com/knowledge/asme-b18.2.1-2010.pdf"},
+    {"id": "s16", "title": "fasten.it - ANSI B18.2.1 Tables 6 and 7 (hex cap screws)", "url": "https://www.fasten.it/norms/norm/ansi_b_18.2.1_table_6_7"},
+    {"id": "s17", "title": "Bolt Depot - Hex bolts, zinc plated Grade 5 steel (stock lengths)", "url": "https://boltdepot.com/Hex_bolts_Zinc_plated_grade_5_steel"},
+    {"id": "s18", "title": "Bolt Depot - Hex bolts, zinc plated Grade 8 steel yellow (stock lengths, per-size pages)", "url": "https://boltdepot.com/Hex_bolts_Zinc_plated_grade_8_steel_yellow"},
+    {"id": "s19", "title": "Bolt Depot - US minimum thread length for bolts", "url": "https://boltdepot.com/Fastener-Information/Bolts/US-Thread-Length"},
+    {"id": "s20", "title": "AmesWeb - Hex nut dimensions table (ASME B18.2.2-2010)", "url": "https://amesweb.info/Fasteners/Nut/Hex-Nut-Sizes-Dimensions-Table.aspx"},
+    {"id": "s21", "title": "AFT Fasteners - Finished hex nuts: dimensions and technical information", "url": "https://www.aftfasteners.com/finished-hex-nuts-dimensions-technical-information/"},
+    {"id": "s22", "title": "AFT Fasteners - Hex jam nuts: dimensions and technical information", "url": "https://www.aftfasteners.com/hex-jam-nuts-dimensions-technical-information/"},
+    {"id": "s23", "title": "Bolt Depot - US nut dimensions (hex, jam, machine screw nuts)", "url": "https://boltdepot.com/Fastener-Information/Nuts-Washers/US-Nut-Dimensions"},
+    {"id": "s24", "title": "American Fastener - Square and hex machine screw nuts (ASME B18.6.3 dimension sheet), PDF", "url": "https://www.americanfastener.com/wp-content/uploads/2020/06/NUTS-SQUARE-AND-HEX-MACHINE-SCREW-AMERICAN-FASTENER.pdf"},
+    {"id": "s25", "title": "Aspen Fasteners - #4-40 hex machine screw nuts, steel plain (ASME B18.6.3 specs)", "url": "https://www.aspenfasteners.com/4-40-hex-machine-screw-nuts-steel-plain/"},
+    {"id": "s26", "title": "Aspen Fasteners - #6-32 hex machine screw nuts, steel black oxide (ASME B18.6.3 specs)", "url": "https://www.aspenfasteners.com/6-32-hex-machine-screw-nuts-steel-black-oxide/"},
+    {"id": "s27", "title": "Engineers Edge - Plain washers, ANSI/ASME B18.22.1 Type A preferred sizes", "url": "https://engineersedge.com/plain_washers.htm"},
+    {"id": "s28", "title": "Fasteners Plus (Conquest) - SAE flat washers spec sheet, PDF", "url": "https://fastenersplus.com/cdn/shop/files/CQ-Spec-Sheet-SAE-Flat-Washers.pdf"},
+    {"id": "s29", "title": "AFT Fasteners - SAE low carbon and stainless washers: dimensions", "url": "https://www.aftfasteners.com/sae-low-carbon-stainless-washers-dimensions-mechanical-properties/"},
+    {"id": "s30", "title": "AFT Fasteners - USS low carbon and stainless washers: dimensions", "url": "https://www.aftfasteners.com/uss-low-carbon-stainless-washers-dimensions-mechanical-properties/"},
+    {"id": "s31", "title": "Bolt Depot - USS and SAE washer dimensions", "url": "https://boltdepot.com/Fastener-Information/Nuts-Washers/USS-SAE-Washer-Dimensions"},
+    {"id": "s32", "title": "Portland Bolt - Standards for stainless steel flat washers", "url": "https://www.portlandbolt.com/technical/faqs/standards-for-stainless-steel-flat-washers/"},
+    {"id": "s33", "title": "AFT Fasteners - Regular and high-alloy split helical spring lock washers (ASME B18.21.1)", "url": "https://www.aftfasteners.com/regular-high-alloy-split-helical-spring-lockwashers/"},
+    {"id": "s34", "title": "AmesWeb - Spring washer dimensions chart (ASME B18.21.1-2009)", "url": "https://amesweb.info/Fasteners/Washers/Spring-Washer-Dimensions-Chart.aspx"},
+    {"id": "s35", "title": "Fasteners Plus (Conquest) - Regular helical spring lock washers (ASME B18.21.1), PDF", "url": "https://fastenersplus.com/cdn/shop/files/24-Conquest-Regular-Spring-Lock-Washers.pdf"},
+    {"id": "s36", "title": "AFT Fasteners - Socket cap screws: dimensions and mechanical properties (ASME B18.3-2003)", "url": "https://aftfasteners.com/socket-cap-screws-dimensions-and-mechanical-properties"},
+    {"id": "s37", "title": "fasten.it - ASME B18.3 Table 1A (hexagon socket head cap screws)", "url": "https://www.fasten.it/norms/norm/asme_b18.3_table_1a"},
+    {"id": "s38", "title": "Blue Devil - Stainless socket head cap screw dimensions (ASME B18.3-1998), PDF", "url": "https://cdn2.shopify.com/s/files/1/0056/7856/3437/files/SocketscapSS.pdf"},
+    {"id": "s39", "title": "Bolt Depot - Socket cap screws, alloy steel black oxide finish (stock lengths, per-size pages)", "url": "https://boltdepot.com/Socket_cap_Alloy_steel_black_oxide_finish"},
+    {"id": "s40", "title": "Bolt Depot - Threaded rod, zinc plated steel (stock lengths)", "url": "https://boltdepot.com/Threaded_rod_Zinc_plated_steel"},
+    {"id": "s41", "title": "AFT Fasteners - Threaded rods (stock length range)", "url": "https://www.aftfasteners.com/threaded-rods/"},
+    {"id": "s42", "title": "Aspen Fasteners - Threaded rods and studs (3, 6 and 12 ft lengths)", "url": "https://www.aspenfasteners.com/rods-and-studs/threaded-rods-and-studs/"},
+    {"id": "s43", "title": "Engineering ToolBox - Densities of metals and alloys", "url": "https://www.engineeringtoolbox.com/metal-alloys-densities-d_50.html"}
+  ],
+
+  "unc_threads": [
+    {"size": "#4-40", "d": 0.112, "tpi": 40, "minor_ext": 0.0813, "tap_drill": "#43", "tap_drill_dia": 0.089, "clearance_close": 0.120, "clearance_normal": 0.128, "src": ["s1","s2","s3","s4","s5","s6","s7","s8","s12"], "verify": true, "verify_note": "B18.2.8 clearance 0.120 close (#31) / 0.128 normal (#30) printed in decimals by one source only (Omni Calculator, s8); Machinery's Handbook p.284 text is scrambled but shows the same drills. Optimas close/free-fit drills differ (0.116 / 0.1285). Thread, minor dia and tap drill have 3+ sources."},
+    {"size": "#6-32", "d": 0.138, "tpi": 32, "minor_ext": 0.0997, "tap_drill": "#36", "tap_drill_dia": 0.1065, "clearance_close": 0.154, "clearance_normal": 0.170, "src": ["s1","s2","s3","s4","s5","s6","s7","s8","s10","s11"]},
+    {"size": "#8-32", "d": 0.164, "tpi": 32, "minor_ext": 0.1257, "tap_drill": "#29", "tap_drill_dia": 0.136, "clearance_close": 0.180, "clearance_normal": 0.196, "src": ["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10"]},
+    {"size": "#10-24", "d": 0.19, "tpi": 24, "minor_ext": 0.1389, "tap_drill": "#25", "tap_drill_dia": 0.1495, "clearance_close": 0.206, "clearance_normal": 0.221, "src": ["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11"]},
+    {"size": "#10-32", "series": "UNF", "d": 0.19, "tpi": 32, "minor_ext": 0.1517, "tap_drill": "#21", "tap_drill_dia": 0.159, "clearance_close": 0.206, "clearance_normal": 0.221, "src": ["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11"]},
+    {"size": "1/4-20", "d": 0.25, "tpi": 20, "minor_ext": 0.1887, "tap_drill": "#7", "tap_drill_dia": 0.201, "clearance_close": 0.266, "clearance_normal": 0.281, "src": ["s1","s2","s3","s4","s5","s6","s8","s9","s10","s11"]},
+    {"size": "5/16-18", "d": 0.3125, "tpi": 18, "minor_ext": 0.2443, "tap_drill": "F", "tap_drill_dia": 0.257, "clearance_close": 0.328, "clearance_normal": 0.344, "src": ["s1","s2","s3","s4","s5","s6","s9","s10","s11"]},
+    {"size": "3/8-16", "d": 0.375, "tpi": 16, "minor_ext": 0.2983, "tap_drill": "5/16", "tap_drill_dia": 0.3125, "clearance_close": 0.391, "clearance_normal": 0.406, "src": ["s1","s2","s3","s4","s5","s6","s9","s10","s11"]},
+    {"size": "7/16-14", "d": 0.4375, "tpi": 14, "minor_ext": 0.3499, "tap_drill": "U", "tap_drill_dia": 0.368, "clearance_close": 0.453, "clearance_normal": 0.469, "src": ["s1","s2","s3","s4","s5","s6","s9","s10"]},
+    {"size": "1/2-13", "d": 0.5, "tpi": 13, "minor_ext": 0.4056, "tap_drill": "27/64", "tap_drill_dia": 0.421875, "clearance_close": 0.531, "clearance_normal": 0.562, "src": ["s1","s2","s3","s4","s5","s6","s9","s10","s11"]},
+    {"size": "5/8-11", "d": 0.625, "tpi": 11, "minor_ext": 0.5135, "tap_drill": "17/32", "tap_drill_dia": 0.53125, "clearance_close": 0.656, "clearance_normal": 0.688, "src": ["s1","s2","s3","s4","s5","s6","s9","s10"]},
+    {"size": "3/4-10", "d": 0.75, "tpi": 10, "minor_ext": 0.6273, "tap_drill": "21/32", "tap_drill_dia": 0.65625, "clearance_close": 0.781, "clearance_normal": 0.812, "src": ["s1","s2","s3","s4","s5","s6","s9","s10"]},
+    {"size": "7/8-9", "d": 0.875, "tpi": 9, "minor_ext": 0.7387, "tap_drill": "49/64", "tap_drill_dia": 0.765625, "clearance_close": 0.906, "clearance_normal": 0.938, "src": ["s1","s2","s3","s4","s5","s6","s9","s10"]},
+    {"size": "1-8", "d": 1.0, "tpi": 8, "minor_ext": 0.8466, "tap_drill": "7/8", "tap_drill_dia": 0.875, "clearance_close": 1.031, "clearance_normal": 1.094, "src": ["s1","s2","s3","s4","s5","s6","s9","s10"]}
+  ],
+
+  "hex_cap_screw": {
+    "standard": "ASME B18.2.1",
+    "sizes": [
+      {"size": "1/4-20", "F": 0.4375, "G": 0.505, "H": 0.15625, "lengths": [0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6], "thread_length_rule": "2D+0.25 for L<=6, 2D+0.5 for L>6", "src": ["s13","s14","s15","s16","s17","s18","s19"], "lengths_verify": true},
+      {"size": "5/16-18", "F": 0.5, "G": 0.577, "H": 0.203125, "lengths": [0.5, 0.625, 0.75, 0.875, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8], "thread_length_rule": "2D+0.25 for L<=6, 2D+0.5 for L>6", "src": ["s13","s14","s15","s16","s17","s18","s19"], "lengths_verify": true},
+      {"size": "3/8-16", "F": 0.5625, "G": 0.650, "H": 0.234375, "lengths": [0.5, 0.625, 0.75, 0.875, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8], "thread_length_rule": "2D+0.25 for L<=6, 2D+0.5 for L>6", "src": ["s13","s14","s15","s16","s17","s18","s19"], "lengths_verify": true},
+      {"size": "7/16-14", "F": 0.625, "G": 0.722, "H": 0.28125, "lengths": [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8], "thread_length_rule": "2D+0.25 for L<=6, 2D+0.5 for L>6", "src": ["s13","s14","s15","s16","s17","s18","s19"], "lengths_verify": true},
+      {"size": "1/2-13", "F": 0.75, "G": 0.866, "H": 0.3125, "lengths": [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 9, 10], "thread_length_rule": "2D+0.25 for L<=6, 2D+0.5 for L>6", "src": ["s13","s14","s15","s16","s17","s18","s19"], "lengths_verify": true},
+      {"size": "5/8-11", "F": 0.9375, "G": 1.083, "H": 0.390625, "lengths": [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 8, 9, 10], "thread_length_rule": "2D+0.25 for L<=6, 2D+0.5 for L>6", "src": ["s13","s14","s15","s16","s17","s18","s19"], "lengths_verify": true},
+      {"size": "3/4-10", "F": 1.125, "G": 1.299, "H": 0.46875, "lengths": [1.25, 1.5, 2, 2.25, 2.5, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 11], "thread_length_rule": "2D+0.25 for L<=6, 2D+0.5 for L>6", "src": ["s13","s14","s15","s16","s17","s18","s19"], "lengths_verify": true},
+      {"size": "7/8-9", "F": 1.3125, "G": 1.516, "H": 0.546875, "lengths": [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8], "thread_length_rule": "2D+0.25 for L<=6, 2D+0.5 for L>6", "src": ["s13","s14","s15","s16","s17","s18","s19"], "lengths_verify": true},
+      {"size": "1-8", "F": 1.5, "G": 1.732, "H": 0.609375, "lengths": [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8, 10], "thread_length_rule": "2D+0.25 for L<=6, 2D+0.5 for L>6", "src": ["s13","s14","s15","s16","s17","s18","s19"], "lengths_verify": true}
+    ]
+  },
+
+  "hex_nut": {
+    "standard": "ASME B18.2.2",
+    "sizes": [
+      {"size": "#4-40", "standard": "ASME B18.6.3 hex machine screw nut", "F": 0.25, "G": 0.289, "H": 0.09375, "H_jam": null, "src": ["s23","s24","s25"], "verify": true, "verify_note": "G (max width across corners) printed only in the American Fastener B18.6.3 sheet (s24); it equals F x 1.1547 rounded. F and H confirmed in 3 sources. No jam-nut thickness found (H_jam null)."},
+      {"size": "#6-32", "standard": "ASME B18.6.3 hex machine screw nut", "F": 0.3125, "G": 0.361, "H": 0.109375, "H_jam": null, "src": ["s23","s24","s26"], "verify": true, "verify_note": "G (max width across corners) printed only in the American Fastener B18.6.3 sheet (s24); it equals F x 1.1547 rounded. F and H confirmed in 3 sources. No jam-nut thickness found (H_jam null)."},
+      {"size": "#8-32", "standard": "ASME B18.6.3 hex machine screw nut", "F": 0.34375, "G": 0.397, "H": 0.125, "H_jam": null, "src": ["s23","s24"], "verify": true, "verify_note": "G (max width across corners) printed only in the American Fastener B18.6.3 sheet (s24); it equals F x 1.1547 rounded. F and H confirmed in 2 sources. No jam-nut thickness found (H_jam null)."},
+      {"size": "#10-24", "standard": "ASME B18.6.3 hex machine screw nut", "F": 0.375, "G": 0.433, "H": 0.125, "H_jam": null, "src": ["s23","s24"], "verify": true, "verify_note": "G (max width across corners) printed only in the American Fastener B18.6.3 sheet (s24); it equals F x 1.1547 rounded. F and H confirmed in 2 sources. No jam-nut thickness found (H_jam null)."},
+      {"size": "#10-32", "standard": "ASME B18.6.3 hex machine screw nut", "F": 0.375, "G": 0.433, "H": 0.125, "H_jam": null, "src": ["s23","s24"], "verify": true, "verify_note": "G (max width across corners) printed only in the American Fastener B18.6.3 sheet (s24); it equals F x 1.1547 rounded. F and H confirmed in 2 sources. No jam-nut thickness found (H_jam null)."},
+      {"size": "1/4-20", "F": 0.4375, "G": 0.505, "H": 0.21875, "H_jam": 0.15625, "src": ["s20","s21","s22","s23"]},
+      {"size": "5/16-18", "F": 0.5, "G": 0.577, "H": 0.265625, "H_jam": 0.1875, "src": ["s20","s21","s22","s23"]},
+      {"size": "3/8-16", "F": 0.5625, "G": 0.650, "H": 0.328125, "H_jam": 0.21875, "src": ["s20","s21","s22","s23"]},
+      {"size": "7/16-14", "F": 0.6875, "G": 0.794, "H": 0.375, "H_jam": 0.25, "src": ["s20","s21","s22","s23"]},
+      {"size": "1/2-13", "F": 0.75, "G": 0.866, "H": 0.4375, "H_jam": 0.3125, "src": ["s20","s21","s22","s23"]},
+      {"size": "5/8-11", "F": 0.9375, "G": 1.083, "H": 0.546875, "H_jam": 0.375, "src": ["s20","s21","s22","s23"]},
+      {"size": "3/4-10", "F": 1.125, "G": 1.299, "H": 0.640625, "H_jam": 0.421875, "src": ["s20","s21","s22","s23"]},
+      {"size": "7/8-9", "F": 1.3125, "G": 1.516, "H": 0.75, "H_jam": 0.484375, "src": ["s20","s21","s22","s23"]},
+      {"size": "1-8", "F": 1.5, "G": 1.732, "H": 0.859375, "H_jam": 0.546875, "src": ["s20","s21","s22","s23"]}
+    ]
+  },
+
+  "flat_washer_sae": {
+    "standard": "ASME B18.22.1 Type A narrow (SAE)",
+    "sizes": [
+      {"size": "#6", "ID": 0.156, "OD": 0.375, "T": 0.049, "src": ["s27","s28","s29","s31"]},
+      {"size": "#8", "ID": 0.188, "OD": 0.438, "T": 0.049, "src": ["s27","s28","s29","s31"]},
+      {"size": "#10", "ID": 0.219, "OD": 0.500, "T": 0.049, "src": ["s27","s28","s29","s31"]},
+      {"size": "1/4", "ID": 0.281, "OD": 0.625, "T": 0.065, "src": ["s27","s28","s29","s31"]},
+      {"size": "5/16", "ID": 0.344, "OD": 0.688, "T": 0.065, "src": ["s27","s28","s29","s31"]},
+      {"size": "3/8", "ID": 0.406, "OD": 0.812, "T": 0.065, "src": ["s27","s28","s29","s31"]},
+      {"size": "7/16", "ID": 0.469, "OD": 0.922, "T": 0.065, "src": ["s27","s28","s29","s31"]},
+      {"size": "1/2", "ID": 0.531, "OD": 1.062, "T": 0.095, "src": ["s27","s28","s29","s31"]},
+      {"size": "5/8", "ID": 0.656, "OD": 1.312, "T": 0.095, "src": ["s27","s28","s29","s31"]},
+      {"size": "3/4", "ID": 0.812, "OD": 1.469, "T": 0.134, "src": ["s27","s28","s29","s31","s32"]},
+      {"size": "7/8", "ID": 0.938, "OD": 1.750, "T": 0.134, "src": ["s27","s28","s29","s31"]},
+      {"size": "1", "ID": 1.062, "OD": 2.000, "T": 0.134, "src": ["s27","s28","s29","s31"]}
+    ]
+  },
+
+  "flat_washer_uss": {
+    "standard": "ASME B18.22.1 Type A wide (USS)",
+    "sizes": [
+      {"size": "1/4", "ID": 0.312, "OD": 0.734, "T": 0.065, "src": ["s27","s30","s31"]},
+      {"size": "5/16", "ID": 0.375, "OD": 0.875, "T": 0.083, "src": ["s27","s30","s31"]},
+      {"size": "3/8", "ID": 0.438, "OD": 1.000, "T": 0.083, "src": ["s27","s30","s31"]},
+      {"size": "7/16", "ID": 0.500, "OD": 1.250, "T": 0.083, "src": ["s27","s30","s31"]},
+      {"size": "1/2", "ID": 0.562, "OD": 1.375, "T": 0.109, "src": ["s27","s30","s31"]},
+      {"size": "5/8", "ID": 0.688, "OD": 1.750, "T": 0.134, "src": ["s27","s30","s31"]},
+      {"size": "3/4", "ID": 0.812, "OD": 2.000, "T": 0.148, "src": ["s27","s30","s31"]},
+      {"size": "7/8", "ID": 0.938, "OD": 2.250, "T": 0.165, "src": ["s27","s30","s31"]},
+      {"size": "1", "ID": 1.062, "OD": 2.500, "T": 0.165, "src": ["s27","s30","s31"]}
+    ]
+  },
+
+  "lock_washer": {
+    "standard": "ASME B18.21.1 helical spring, regular",
+    "sizes": [
+      {"size": "#6", "ID": 0.141, "OD": 0.250, "T": 0.031, "W": 0.047, "src": ["s33","s34","s35"]},
+      {"size": "#8", "ID": 0.167, "OD": 0.293, "T": 0.040, "W": 0.055, "src": ["s33","s34","s35"]},
+      {"size": "#10", "ID": 0.193, "OD": 0.334, "T": 0.047, "W": 0.062, "src": ["s33","s34","s35"]},
+      {"size": "1/4", "ID": 0.252, "OD": 0.487, "T": 0.062, "W": 0.109, "src": ["s33","s34","s35"]},
+      {"size": "5/16", "ID": 0.314, "OD": 0.583, "T": 0.078, "W": 0.125, "src": ["s33","s34","s35"]},
+      {"size": "3/8", "ID": 0.377, "OD": 0.680, "T": 0.094, "W": 0.141, "src": ["s33","s34","s35"]},
+      {"size": "7/16", "ID": 0.440, "OD": 0.776, "T": 0.109, "W": 0.156, "src": ["s33","s34","s35"]},
+      {"size": "1/2", "ID": 0.502, "OD": 0.869, "T": 0.125, "W": 0.171, "src": ["s33","s34","s35"]},
+      {"size": "5/8", "ID": 0.628, "OD": 1.073, "T": 0.156, "W": 0.203, "src": ["s33","s34","s35"]},
+      {"size": "3/4", "ID": 0.753, "OD": 1.265, "T": 0.188, "W": 0.234, "src": ["s33","s34","s35"]},
+      {"size": "7/8", "ID": 0.878, "OD": 1.459, "T": 0.219, "W": 0.266, "src": ["s33","s34","s35"]},
+      {"size": "1", "ID": 1.003, "OD": 1.656, "T": 0.250, "W": 0.297, "src": ["s33","s34","s35"]}
+    ]
+  },
+
+  "socket_head_cap_screw": {
+    "standard": "ASME B18.3",
+    "sizes": [
+      {"size": "#4-40", "A": 0.183, "H": 0.112, "J": 0.09375, "T": 0.051, "LT": 0.75, "lengths": [0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.75, 0.875, 1, 1.25, 1.5, 1.75, 2], "thread_length_rule": "LT 0.750 (B18.3 basic thread length): fully threaded when nominal L <= LT; for L > LT the threaded length is L minus the minimum grip length LG (B18.3 grip-length table)", "src": ["s36","s37","s38","s39"], "lengths_verify": true},
+      {"size": "#6-32", "A": 0.226, "H": 0.138, "J": 0.109375, "T": 0.064, "LT": 0.75, "lengths": [0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.75, 0.875, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3], "thread_length_rule": "LT 0.750 (B18.3 basic thread length): fully threaded when nominal L <= LT; for L > LT the threaded length is L minus the minimum grip length LG (B18.3 grip-length table)", "src": ["s36","s37","s38","s39"], "lengths_verify": true},
+      {"size": "#8-32", "A": 0.270, "H": 0.164, "J": 0.140625, "T": 0.077, "LT": 0.875, "lengths": [0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.75, 0.875, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4], "thread_length_rule": "LT 0.875 (B18.3 basic thread length): fully threaded when nominal L <= LT; for L > LT the threaded length is L minus the minimum grip length LG (B18.3 grip-length table)", "src": ["s36","s37","s38","s39"], "lengths_verify": true},
+      {"size": "#10-24", "A": 0.312, "H": 0.190, "J": 0.15625, "T": 0.090, "LT": 0.875, "lengths": [0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.75, 0.875, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6], "thread_length_rule": "LT 0.875 (B18.3 basic thread length): fully threaded when nominal L <= LT; for L > LT the threaded length is L minus the minimum grip length LG (B18.3 grip-length table)", "src": ["s36","s37","s38","s39"], "lengths_verify": true},
+      {"size": "#10-32", "A": 0.312, "H": 0.190, "J": 0.15625, "T": 0.090, "LT": 0.875, "lengths": [0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.75, 0.875, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5], "thread_length_rule": "LT 0.875 (B18.3 basic thread length): fully threaded when nominal L <= LT; for L > LT the threaded length is L minus the minimum grip length LG (B18.3 grip-length table)", "src": ["s36","s37","s38","s39"], "lengths_verify": true},
+      {"size": "1/4-20", "A": 0.375, "H": 0.250, "J": 0.1875, "T": 0.120, "LT": 1.0, "lengths": [0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.75, 0.875, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 8], "thread_length_rule": "LT 1.000 (B18.3 basic thread length): fully threaded when nominal L <= LT; for L > LT the threaded length is L minus the minimum grip length LG (B18.3 grip-length table)", "src": ["s36","s37","s38","s39"], "lengths_verify": true},
+      {"size": "5/16-18", "A": 0.469, "H": 0.312, "J": 0.25, "T": 0.151, "LT": 1.125, "lengths": [0.25, 0.3125, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 8], "thread_length_rule": "LT 1.125 (B18.3 basic thread length): fully threaded when nominal L <= LT; for L > LT the threaded length is L minus the minimum grip length LG (B18.3 grip-length table)", "src": ["s36","s37","s39"], "lengths_verify": true},
+      {"size": "3/8-16", "A": 0.562, "H": 0.375, "J": 0.3125, "T": 0.182, "LT": 1.25, "lengths": [0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 8, 9], "thread_length_rule": "LT 1.250 (B18.3 basic thread length): fully threaded when nominal L <= LT; for L > LT the threaded length is L minus the minimum grip length LG (B18.3 grip-length table)", "src": ["s36","s37","s39"], "lengths_verify": true},
+      {"size": "7/16-14", "A": 0.656, "H": 0.438, "J": 0.375, "T": 0.213, "LT": 1.375, "lengths": [0.5, 0.625, 0.75, 0.875, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 8], "thread_length_rule": "LT 1.375 (B18.3 basic thread length): fully threaded when nominal L <= LT; for L > LT the threaded length is L minus the minimum grip length LG (B18.3 grip-length table)", "src": ["s36","s37","s39"], "lengths_verify": true},
+      {"size": "1/2-13", "A": 0.750, "H": 0.500, "J": 0.375, "T": 0.245, "LT": 1.5, "lengths": [0.5, 0.625, 0.75, 0.875, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 8, 9, 10, 11, 12], "thread_length_rule": "LT 1.500 (B18.3 basic thread length): fully threaded when nominal L <= LT; for L > LT the threaded length is L minus the minimum grip length LG (B18.3 grip-length table)", "src": ["s36","s37","s39"], "lengths_verify": true},
+      {"size": "5/8-11", "A": 0.938, "H": 0.625, "J": 0.5, "T": 0.307, "LT": 1.75, "lengths": [0.625, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 8, 9, 10, 11, 12], "thread_length_rule": "LT 1.750 (B18.3 basic thread length): fully threaded when nominal L <= LT; for L > LT the threaded length is L minus the minimum grip length LG (B18.3 grip-length table)", "src": ["s36","s37","s39"], "lengths_verify": true},
+      {"size": "3/4-10", "A": 1.125, "H": 0.750, "J": 0.625, "T": 0.370, "LT": 2.0, "lengths": [1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 8, 9, 10, 11, 12], "thread_length_rule": "LT 2.000 (B18.3 basic thread length): fully threaded when nominal L <= LT; for L > LT the threaded length is L minus the minimum grip length LG (B18.3 grip-length table)", "src": ["s36","s37","s39"], "lengths_verify": true},
+      {"size": "7/8-9", "A": 1.312, "H": 0.875, "J": 0.75, "T": 0.432, "LT": 2.25, "lengths": [1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 8, 9, 10, 12], "thread_length_rule": "LT 2.250 (B18.3 basic thread length): fully threaded when nominal L <= LT; for L > LT the threaded length is L minus the minimum grip length LG (B18.3 grip-length table)", "src": ["s36","s37","s39"], "lengths_verify": true},
+      {"size": "1-8", "A": 1.500, "H": 1.000, "J": 0.75, "T": 0.495, "LT": 2.5, "lengths": [1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 8, 9, 10, 11, 12], "thread_length_rule": "LT 2.500 (B18.3 basic thread length): fully threaded when nominal L <= LT; for L > LT the threaded length is L minus the minimum grip length LG (B18.3 grip-length table)", "src": ["s36","s37","s39"], "lengths_verify": true}
+    ]
+  },
+
+  "threaded_rod": {
+    "standard": "ASTM A307 / B1.1 UNC all-thread",
+    "sizes": [
+      {"size": "1/4-20", "lengths": [12, 24, 36, 72, 144], "src": ["s40","s41","s42"], "lengths_verify": true},
+      {"size": "5/16-18", "lengths": [12, 24, 36, 72, 144], "src": ["s40","s41","s42"], "lengths_verify": true},
+      {"size": "3/8-16", "lengths": [12, 24, 36, 72, 144], "src": ["s40","s41","s42"], "lengths_verify": true},
+      {"size": "7/16-14", "lengths": [36, 72, 144], "src": ["s40","s41","s42"], "lengths_verify": true},
+      {"size": "1/2-13", "lengths": [12, 24, 36, 72, 144], "src": ["s40","s41","s42"], "lengths_verify": true},
+      {"size": "5/8-11", "lengths": [12, 24, 36, 72, 144], "src": ["s40","s41","s42"], "lengths_verify": true},
+      {"size": "3/4-10", "lengths": [12, 24, 36, 72, 144], "src": ["s40","s41","s42"], "lengths_verify": true},
+      {"size": "7/8-9", "lengths": [12, 24, 36, 72, 144], "src": ["s40","s41","s42"], "lengths_verify": true},
+      {"size": "1-8", "lengths": [12, 24, 36, 72, 144], "src": ["s40","s41","s42"], "lengths_verify": true}
+    ]
+  },
+
+  "materials": [
+    {"id": "steel_zinc", "label": "Steel, zinc plated", "density_lb_in3": 0.2836},
+    {"id": "steel_gr5", "label": "Grade 5 steel, zinc plated", "density_lb_in3": 0.2836},
+    {"id": "steel_gr8", "label": "Grade 8 steel, yellow zinc", "density_lb_in3": 0.2836},
+    {"id": "alloy_black", "label": "Alloy steel, black oxide", "density_lb_in3": 0.2836},
+    {"id": "ss18_8", "label": "18-8 stainless steel", "density_lb_in3": 0.289}
+  ],
+
+  "notes": [
+    "Units are inches, decimals. Fractional dimensions are written as exact decimals (27/64 = 0.421875, 5/32 = 0.15625); printed tables round them to 3-4 places. Sizes not in the requested lists (for example 9/16) are omitted from every table.",
+    "Rows with verify = true could not be confirmed in two sources; verify_note says what is single-sourced. Rows with lengths_verify = true have stock-length lists taken from distributor catalogs (not from a dimensional standard, B18.2.1 says its dimensional data does not imply stock sizes) and should be treated as typical availability, not a standard.",
+    "unc_threads.minor_ext = ASME B1.1 Class 3A external thread maximum minor diameter, d - 1.2269/TPI rounded to 4 places (matches Optimas and Custom Thermoelectric). Three conventions are in circulation: d - 1.0825/TPI (basic internal minor), d - 1.2269/TPI (3A external max, used for every row here), d - 1.299/TPI (MechaniCalc). They were not mixed.",
+    "unc_threads.tap_drill / tap_drill_dia = 75 percent thread tap drill with the exact decimal of the number, letter or fractional drill (AFT drill chart). #10-32 is UNF (series field).",
+    "unc_threads.clearance_close / clearance_normal = ASME B18.2.8 close-fit and normal-fit clearance hole diameters (minimum hole size) from J&E Supply, isocnc and PI Fabricators (#6 and up) and Omni Calculator (#4 up to 1/4). DISAGREEMENT: Optimas prints different Close Fit / Free Fit clearance drills (not used): #4 0.116/0.1285, #6 0.144/0.1495, #8 0.1695/0.177, #10 0.196/0.201, 1/4 0.257/0.266, 5/16 0.323/0.332, 3/8 0.386/0.397, 7/16 0.4531/0.4687, 1/2 0.5156/0.5312, 5/8 0.6406/0.6562, 3/4 0.7656/0.7812, 7/8 0.8906/0.9062, 1 1.0156/1.0313. Only 7/16 coincides between the two sets; B18.2.8 values are used everywhere.",
+    "hex_cap_screw: F = width across flats (basic), G = width across corners (max), H = head height (basic). F and H are exact fractions (F 7/16, 1/2, 9/16, 5/8, 3/4, 15/16, 1-1/8, 1-5/16, 1-1/2; H 5/32, 13/64, 15/64, 9/32, 5/16, 25/64, 15/32, 35/64, 39/64); fasten.it prints them to 3 places (H 0.156, 0.203, 0.234, 0.281, 0.313, 0.391, 0.469, 0.547, 0.609). G max = F x 1.1547 rounded to 3 places; fasten.it prints only G min (0.488 ... 1.675), which is not used. thread_length_rule matches the Bolt Depot and fasten.it LT columns (for example 1/4 in: 0.75 for L<=6, 1.00 for L>6).",
+    "hex_cap_screw lengths = union of the Bolt Depot zinc Grade 5 and zinc Grade 8 yellow per-size stock lists.",
+    "hex_nut: 1/4 and larger = ASME B18.2.2 finished hex nut (F basic, G max, H basic thickness) and hex jam nut (H_jam basic thickness). #4 to #10 rows are ASME B18.6.3 hex machine screw nuts (own F basic, G1 max width across corners, H basic thickness); B18.6.3 H max/min in the American Fastener sheet are 0.098/0.087 (#4), 0.114/0.102 (#6), 0.130/0.117 (#8, #10). DISAGREEMENTS: AmesWeb prints 3/8 hex nut F max as 0.563 vs 0.562 elsewhere (F basic 0.5625 used); the AFT jam nut table prints the 3/4 jam nut thickness as 24/64, while Bolt Depot and the max/min midpoint give 27/64 = 0.421875 (used).",
+    "flat_washer_sae / flat_washer_uss: ID, OD, T are ASME B18.22.1 Type A basic (nominal) values. DISAGREEMENTS: Bolt Depot SAE 7/16 OD shows 15/16 (0.9375) while Engineers Edge, AFT and Fasteners Plus give 0.922 (used); AFT SAE 3/4 OD basic column prints 1-1/2 but its own max/min (1.499/1.462) and the other sources give 1.469 (used). Source typos ignored: AFT USS 1/2 ID prints 0.577-0.577 (9/16 = 0.562 used), Fasteners Plus SAE 3/8 OD min prints 0.850 (above its max 0.827).",
+    "lock_washer: ASME B18.21.1 regular (standard) helical spring lock washer. ID = inside diameter minimum, OD = outside diameter maximum, T and W = minimum section thickness and section width (Conquest also prints T max, for example 1/4 0.072, #6 0.037). AmesWeb, Conquest and AFT agree on every row once the AFT table header, which shares one column between nominal diameter and ID max, is realigned.",
+    "socket_head_cap_screw: A = head diameter max, H = head height max, J = hex socket nominal size, T = key engagement min (AFT and fasten.it Table 1A agree for all sizes; the Blue Devil sheet agrees for #4 to 1/4). LT = B18.3 basic thread length (0.750 for #4 and #6, 0.875 for #8 and #10, 2D+0.5 for 1/4 and larger); the grip-length (LG) values themselves were not captured.",
+    "socket_head_cap_screw lengths: sub-1-in lengths are the Bolt Depot alloy black-oxide stock for that size; lengths of 1 in and over are restricted to the B18.3 nominal-length list (AFT grip-length table: 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 8, 9, 10, 11, 12), which drops odd vendor lengths such as 1-1/8, 1-3/8, 1-5/8, 1-7/8, 3-3/4, 4-1/4, 4-3/4, 5-1/4, 7-1/2, 8-1/2, 9-1/2, 13 and 15. Rows carry lengths_verify = true (sub-1-in lengths come from a single vendor).",
+    "threaded_rod: Bolt Depot zinc-plated rod lists 1, 2, 3 and 6 ft (7/16-14 only 3 and 6 ft). AFT states stock rod runs from 1 ft up to 12 ft and Aspen lists 12 ft rods, so 144 in is included for every size but is not confirmed per size. The 120 in (10 ft) length in the task example was not found in any source and is omitted. None of the three vendors cites ASTM A307 for plain or zinc all-thread; the standard label is the one given in the task.",
+    "materials: copied from the task. Densities agree with Engineering ToolBox (s43): steel 7850 kg/m3 = 0.2836 lb/in3; stainless steel 7480-8000 kg/m3, where 0.289 lb/in3 is the 8000 kg/m3 end of the range."
+  ]
+}

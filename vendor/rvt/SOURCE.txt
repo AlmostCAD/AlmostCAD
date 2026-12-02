@@ -1,0 +1,15 @@
+rvt-rs's WebAssembly (the Revit reader AlmostTakeoff and AlmostCAD TAKEOFF use to open .rvt files)
+
+Source:   https://github.com/DrunkOnJava/rvt-rs  commit cdb503beaabaa7e263d5b437c9e380979da7672e (2026-11-09, tag v0.16.1, crate 0.16.1)
+License:  Apache License 2.0 (LICENSE here), its NOTICE here; not changed.
+Built:    2026-11-09 (AlmostCAD 0.101.1; 0.15.0 was built 2026-11-08 the same way), not downloaded as a binary:
+  1. cargo build --locked --release -p rvt-wasm --target wasm32-unknown-unknown   (Rust stable, x86_64-pc-windows-gnu
+     host, on the build PC in C:\rust: the cloud workspace cannot fetch the wasm32 standard library)
+  2. wasm-bindgen 0.2.118 (the version its Cargo.lock pins; cargo install wasm-bindgen-cli --version 0.2.118 --locked):
+     wasm-bindgen --target web --out-name rvt --out-dir vendor/rvt rvt_wasm-0.16.1.wasm
+     (the raw wasm: 11,056,299 bytes, SHA-256 ac5780e6a33e67869451e4e2d68123aeba24a1d6e129dea3edeccdc291623706; wasm-bindgen
+     0.2.118 run in the cloud workspace on it)
+  wasm-opt not run (as rvt-rs's own build does).
+Files:    rvt.js, rvt_bg.wasm (wasm-bindgen's output; the .d.ts files left out)
+Used by:  src/io/rvtWorker.js (openRvtBytesWithDiagnosticsMode(bytes, 'geometry'), then modelToIfcStep(model); from 0.101.1 also
+          savedParameters(bytes, ids, null) for the ducts' own sizes).

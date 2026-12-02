@@ -1,0 +1,89 @@
+{
+  "_comment": "JDCAD forming numbers - NEUTRAL published-style defaults only, never measured in a shop. Every entry carries verify: true and a note: each one is a typical value to confirm on the shop's own machine; the shop's measured numbers override them later (Preferences / JDuctCAM). Units: inches and degrees. A profile is the cross-section of an edge, from the bend line (where the allowance starts) out to the free edge: segments = [{len, turn}] where turn is the angle turned at the START of that segment, + = a left turn looking along the sheet with u (away from the panel body) to the right and z (the side the flange rises to) up, - = a right turn; a 180 turn is drawn as two 90 corners with a link one sheet thickness long. forms = one [s0, s1] window per segment: the stage range (0..1, the pass through the stations) in which that bend goes from 0 to its full angle, smoothstep inside the window.",
+  "version": 1,
+  "date": "2026-10-06",
+  "verify": true,
+  "profiles": {
+    "male-edge": {
+      "label": "Male edge (right-angle flange)",
+      "machine": "edger",
+      "kind": "edge",
+      "allowance": 0.3125,
+      "segments": [
+        { "name": "flange", "len": 0.3125, "turn": 90 }
+      ],
+      "forms": [[0, 1]],
+      "verify": true,
+      "note": "Typical 5/16 in right-angle flange, the male half of a Pittsburgh seam. Confirm on the shop's own edger."
+    },
+    "pittsburgh": {
+      "label": "Pittsburgh pocket (female)",
+      "machine": "pittsburgh",
+      "kind": "edge",
+      "allowance": 1.0625,
+      "segments": [
+        { "name": "wall", "len": 0.3125, "turn": 90 },
+        { "name": "fold", "len": 0.25, "turn": -180 },
+        { "name": "floor", "len": 0.125, "turn": 90 },
+        { "name": "lip", "len": 0.375, "turn": 90 }
+      ],
+      "forms": [[0.45, 1], [0, 0.55], [0.1, 0.65], [0.3, 0.8]],
+      "verify": true,
+      "note": "Typical 1-1/16 in pocket: wall up 5/16, a tight 180 fold back down 1/4 on the outside of the wall (a right turn, so the fold clears the wall), a 1/8 floor running outward, a 3/8 lip standing up. The turn signs are chosen so the pocket opens upward and never crosses itself. Confirm on the shop's own Pittsburgh machine."
+    },
+    "tdc": {
+      "label": "TDC flange (Transverse Duct Connector)",
+      "machine": "tdc",
+      "kind": "edge",
+      "allowance": 1.875,
+      "segments": [
+        { "name": "flange", "len": 1.25, "turn": 90 },
+        { "name": "return", "len": 0.375, "turn": -90 },
+        { "name": "hem", "len": 0.25, "turn": -180 }
+      ],
+      "forms": [[0.4, 1], [0.2, 0.7], [0, 0.5]],
+      "verify": true,
+      "note": "Typical 1-7/8 in TDC flange formed on the duct panel end: flange up 1-1/4, a 3/8 return turning toward the duct's outside, a 1/4 hem folded back under the return. Confirm on the shop's own TDC machine."
+    },
+    "bead": {
+      "label": "Bead (stiffening rib)",
+      "machine": "beader",
+      "kind": "groove",
+      "allowance": 0,
+      "width": 0.5,
+      "depth": 0.125,
+      "floor": 0.25,
+      "verify": true,
+      "note": "A bead is a groove across the flat, not an edge, so it takes no edge allowance: 1/2 in wide at the surface, 1/8 in deep, with a 1/4 in flat bottom (an estimated shape). Confirm on the shop's own beader."
+    }
+  },
+  "rolls": {
+    "diameter": 3,
+    "backDiameter": 2.5,
+    "spacing": 3.5,
+    "backAngle": 30,
+    "verify": true,
+    "note": "Typical 3-roll bender for round duct: top and bottom (pinch) rolls 3 in across, back (bending) roll 2.5 in, 3.5 in between the pinch roll centres, back roll touching the curl 30 degrees past the pinch. Confirm on the shop's own rolls."
+  },
+  "pins": {
+    "edge": 3,
+    "across": 12,
+    "along": 18,
+    "verify": true,
+    "note": "The pattern SMACNA's duct liner standard uses for insulation pins: first row within 3 in of a corner or transverse edge, at most 12 in apart across the duct and at most 18 in apart along it. Confirm against the standard the job calls for."
+  },
+  "beading": {
+    "minWidth": 19,
+    "minArea": 1440,
+    "maxGauge": 20,
+    "spacing": 12,
+    "verify": true,
+    "note": "SMACNA HVAC Duct Construction Standards, crossbreaking and beading (Fig. 2-10): a duct panel 19 in or wider with more than 10 sq ft (1440 sq in) of unbraced panel, of 20 gauge or lighter, is beaded or cross broken unless the duct is lined or insulated outside; ducts for 4 in wg and over need neither (AlmostCAD does not know a fitting's pressure class: it takes 3 in wg or less). Beads at 12 in spacing at most. Confirm against the job's spec."
+  },
+  "spots": {
+    "pitch": 2,
+    "end": 0.75,
+    "verify": true,
+    "note": "Typical spot weld pitch along a seam and the distance kept from each end of it. Confirm on the shop's own spot welder and the job's seam spec."
+  }
+}
