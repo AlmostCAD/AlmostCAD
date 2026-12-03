@@ -141,6 +141,28 @@ try {
   check(!!(await until(async () => !(await options(JD_PORT)), 12000, 200)), 'closing its tab stops the engine (its port is free)');
   check(!!(await until(() => enginePids().length === 0, 6000, 200)), 'and its process is gone');
 
+  // ── (c136) Classic picked on a PC with nothing to run it from (no AlmostCAM folder, no classic program carried: the home
+  // installer on another PC): the tab starts the new engine instead of showing nothing ──
+  await cad.evaluate(() => { window.jdcad.runCommand('prefs'); });
+  await cad.waitForSelector('.modal .prefs-nav', { timeout: 10000 });
+  await cad.evaluate(() => [...document.querySelectorAll('.modal .prefs-nav > div')].find((d) => d.textContent.trim() === 'Duct').click());
+  const picked = await until(() => cad.evaluate(() => {
+    const r = [...document.querySelectorAll('.modal .prefs-page .drow')].find((x) => x.querySelector('label')?.textContent === 'AlmostCAM engine');
+    const s = r?.querySelector('select');
+    if (!s) return null;
+    s.value = 'classic'; s.dispatchEvent(new Event('change', { bubbles: true }));
+    return s.value;
+  }), 10000);
+  await cad.evaluate(() => [...document.querySelectorAll('.modal button')].find((b) => b.textContent.trim() === 'OK').click());
+  const savedEngine = await until(() => { try { const j = JSON.parse(fs.readFileSync(path.join(profile, 'prefs.json'), 'utf8')); return j.jductcamEngine === 'classic' ? j.jductcamEngine : null; } catch { return null; } }, 10000, 200);
+  check(picked === 'classic' && savedEngine === 'classic', `Classic picked and saved (${picked}, ${savedEngine})`);
+  await hub.evaluate(() => window.jdhub.open('jductcam'));
+  const fb = await until(async () => { const p = (await state()).programs.find((x) => x.id === 'jductcam'); return ['running', 'error', 'missing', 'stopped'].includes(p.state) ? p : null; }, 40000);
+  check(fb && fb.state === 'running' && fb.name === 'AlmostCAM (Preview)', `with no classic engine here, the tab starts the new one (${fb?.state}, ${fb?.name}${fb?.detail ? `: ${fb.detail}` : ''})`);
+  check(!!(await until(async () => { const o2 = await options(JD_PORT); return o2 && o2.status === 200 && /^AlmostCAM\/\d/.test(o2.server); }, 20000, 300)), 'and it answers on its port');
+  await hub.evaluate(() => window.jdhub.close('jductcam'));
+  check(!!(await until(() => enginePids().length === 0, 12000, 200)), 'closing the tab stops it again');
+
   check(logs.length === 0, `no console errors${logs.length ? `: ${logs.slice(0, 3).join(' / ')}` : ''}`);
 } catch (err) {
   check(false, `suite error: ${err.message}`);

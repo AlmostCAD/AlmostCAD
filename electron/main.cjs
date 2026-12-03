@@ -1631,19 +1631,27 @@ const camServeProgram = () => jductcam.bundledServe((!app.isPackaged && process.
 /**
  * (c132) How AlmostCAM starts, from AlmostCAD's own saved settings (never from a page): the engine (Preferences > Duct >
  * AlmostCAM engine; the classic one when the new one is not carried), then a folder on this PC, else the carried program.
- * -> { engine, folder, launch: <jductcam.launch options> } | { engine, missing: true } | { engine, error }
+ * -> { engine, fellBack?, folder, launch: <jductcam.launch options> } | { engine, missing: true } | { engine, error }
+ * (fellBack: the classic engine was picked but this PC has nothing to run it from, so the new one starts instead)
  */
 function camStartPlan(cadPrefs, { carriedClassic = true, cadFirst = false } = {}) {
   const serve = camServeProgram();
-  const engine = jductcam.camEngineOf(cadPrefs.jductcamEngine, CAM_ENGINE_DEFAULT) === 'preview' && serve ? 'preview' : 'classic';
+  let engine = jductcam.camEngineOf(cadPrefs.jductcamEngine, CAM_ENGINE_DEFAULT) === 'preview' && serve ? 'preview' : 'classic';
   const saved = cadFirst ? [cadPrefs.jductcamFolder, hubPrefs.jductcamFolder] : [hubPrefs.jductcamFolder, cadPrefs.jductcamFolder];
   const docs = process.env.JDCAD_DOCUMENTS_DIR || app.getPath('documents');
+  // (c136) the classic engine with nothing to run it from on this PC (no AlmostCAM folder, no classic program carried: the
+  // home installer on another PC) starts the new engine the installer carries instead of showing nothing
+  let fellBack = false;
+  if (engine === 'classic' && serve && !jductcam.launchFolder(saved, app.getPath('home'))
+      && !(carriedClassic && jductcam.bundledExe((!app.isPackaged && process.env.JDCAD_ALMOSTCAM_RESOURCES) || process.resourcesPath))) {
+    engine = 'preview'; fellBack = true;
+  }
   if (engine === 'preview') {
     const folder = jductcam.launchFolder(saved, app.getPath('home'), jductcam.PAGE_FILE);
-    if (folder) return { engine, folder, launch: { serve: serve.exe, root: folder } };
+    if (folder) return { engine, fellBack, folder, launch: { serve: serve.exe, root: folder } };
     const f = jductcam.bundledFolders({ userData: app.getPath('userData'), documents: docs });
     fs.mkdirSync(f.data, { recursive: true });
-    return { engine, folder: null, launch: { serve: serve.exe, root: serve.root, data: f.data, out: f.out, cwd: f.data } };
+    return { engine, fellBack, folder: null, launch: { serve: serve.exe, root: serve.root, data: f.data, out: f.out, cwd: f.data } };
   }
   const folder = jductcam.launchFolder(saved, app.getPath('home'));
   // the tests point a dev run at a stand-in (JDCAD_ALMOSTCAM_RESOURCES); an installed copy only ever runs its own

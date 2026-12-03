@@ -88,7 +88,25 @@ You can switch between the new and the classic AlmostPDF on the same drawing set
 - Distances, perimeters, areas and counts.
 - Cloud with Note, revision deltas and symbols.
 
-A markup of these kinds that you change in the new AlmostPDF stays one the classic AlmostPDF can change, with your change in it. Text boxes, callouts, stamps, signatures, Replace Text, links and redaction marks made or changed in the new AlmostPDF still open in the classic one as markups from another program: it shows them and can delete them, but cannot change them.
+- Text boxes, callouts, the shop's stamps, Dimension, signatures, Replace Text, links and redaction marks.
+
+A markup of these kinds that you change in the new AlmostPDF stays one the classic AlmostPDF can change, with your change in it. A markup the classic AlmostPDF made also stays its own after you change it in the new one.
+
+A few are still not two-way. The classic AlmostPDF shows them and can delete them, but cannot change them:
+
+- A typed or picture signature on a page that is turned.
+- The caret of Replace Text. The struck-out words still change as the classic's own.
+- A link to a file that the classic did not make, and a link that runs a go-to action instead of naming its place.
+- A redaction mark over several lines. The classic marks one box at a time.
+
+The classic Arc and QR Code markups are not in the new AlmostPDF yet.
+
+### Stamps, Dimension and Export markups (CSV)
+
+- **Add a stamp** starts with the shop's own stamps, under **SHOP**: APPROVED, APPROVED AS NOTED, REVISE & RESUBMIT, REJECTED, FIELD VERIFY, REVISED, AS-BUILT, FOR REVIEW, NOT FOR CONSTRUCTION, VOID, FABRICATED, INSTALLED and HOLD. Pick one, then click on the page.
+- A stamp's second line is the name in capitals and the date for APPROVED, APPROVED AS NOTED, REVISE & RESUBMIT, REJECTED and AS-BUILT. REVISED, FOR REVIEW, FABRICATED, INSTALLED and HOLD show the date only. FIELD VERIFY, NOT FOR CONSTRUCTION and VOID have no second line.
+- **Dimension** is one of the tools in the Measure panel, next to Cloud+, Delta and Symbol. Click the two points, then click where the dimension line goes. It shows the length at the page's scale, in feet and inches on a shop scale.
+- **Export markups (CSV)…** is a button in the Measure panel, under Export Takeoff. It writes every markup on the file, one row each, with these columns: Page, Page label, Type, Subject, Comment, Text, Author, Created, Modified, Value, Length, Length unit, Area, Area unit, Count, Scale and Color. Lengths are in the scale's unit, feet on a feet-and-inches scale. Areas are in square feet on a feet-and-inches scale.
 
 ### Totals
 
@@ -158,6 +176,15 @@ An AI app connected to AlmostCAD can draw shop parts in the new AlmostVector. It
 - Exports (DXF, SVG, PDF, PNG and the rest) ask where to save with the hub's Save box.
 - If you open a .avec while the classic AlmostVector is in use, the hub asks: "Switch AlmostVector to the new one to open it?" Pick **Switch and Open**, or **Cancel** to open nothing.
 
+## Inches, CAD readouts and true arcs in the new AlmostVector
+
+- A new document, and a fresh set of preferences, use inches. In **Edit › Preferences… › Units**, **General** starts on Inches. A set of preferences that already chose Points keeps them. Stroke weights stay in points.
+- The readouts count like CAD: zero at the bottom-left corner of the artboard, and Y goes up. The status bar, the Info and Transform panels and the X and Y boxes all read this way. The rulers do too, but for now a mark below the zero point shows no minus sign. A move up is a positive number.
+- To change it, go to **Edit › Preferences… › Units** and use **Origin at Bottom Left, Y Up**. It is on to start with. Turn it off to count from the top-left corner with Y down.
+- An arc stays a true arc in the drawing. A circle, a rounded corner and an arc segment keep it through moving, turning, scaling evenly and flipping, through Save and Open, Copy and Paste, and when Path Precision rounds the points.
+- A DXF you open again gives you its circles and arcs as true arcs.
+- Dragging one point or handle of an arc turns that piece into a plain curve, because you reshaped it. The SVG file still writes an arc as a curve.
+
 ## DXF for the plasma table in the new AlmostVector
 
 The new AlmostVector writes a DXF your plasma table can cut as it comes out. A hole is one circle. A round corner is one arc. Nothing in the file is a spline.
@@ -222,6 +249,7 @@ AlmostCAM can run on a new engine that needs no Python. It shows the same Almost
 
 - To try it, open {{ui:File › Preferences… › Duct}}, set **AlmostCAM engine** to **New (preview)** and click **OK**. Close the AlmostCAM tab if it is open, then open AlmostCAM again. The tab reads **AlmostCAM (Preview)** while the new engine runs.
 - To go back, set **AlmostCAM engine** to **Classic**, close the AlmostCAM tab and open it again.
+- If **Classic** is picked but this PC has no classic AlmostCAM, the AlmostCAM tab starts the new engine by itself. That means no AlmostCAM folder and no classic program in the install, as on another PC that got AlmostCAD from the download page. The tab reads **AlmostCAM (Preview)**.
 - Your files stay where they were. With your AlmostCAM folder on this PC, the new engine uses that folder's saved jobs, shop standards and out folder. If that folder has no page folder in it, the new engine skips it and uses its own. Without one, it keeps its files in AlmostCAD's settings folder and writes cut programs to Documents\AlmostCAM.
 - If AlmostCAM is already running on this PC outside AlmostCAD, the tab uses that one, whichever engine is chosen.
 - The choice shows only when your copy of AlmostCAD carries the new engine.
