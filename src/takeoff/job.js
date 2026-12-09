@@ -440,6 +440,8 @@ function endOf(e) {
     const [x, y] = e.flare.map(Number), l = Math.hypot(x, y);
     if (Number.isFinite(l) && l > 1e-6) out.flare = [x / l, y / l];
   }
+  // (round 136) a tap on its main's top or bottom, not its side: the branch leaves up or down, then turns
+  if (k === 'tap' && (e.face === 'top' || e.face === 'bottom')) { out.face = e.face; if (Number.isFinite(e.angle) && e.angle % 180 !== 0) out.angle = Math.round(((e.angle % 360) + 360) % 360); if (e.guess) out.guess = true; }
   return out;
 }
 
@@ -659,6 +661,9 @@ function fromDesign(o, standards) {
   // (0.104.0) the rated walls the person marked on the sheet (the check also reads the models' own)
   const rw = ratedWallsOf(o.rated_walls);
   if (rw.length) job.ratedWalls = rw;
+  // (round 136) which of two crossing ducts is over, as the drawing shows it (the reader's `stack`): the heights keep it
+  const stk = stackOf(o.stack);
+  if (stk.length) job.stack = stk;
   // (round 8) the job's spec: its drawings' sizes clear inside, its liner - read off the notes, or set in TAKEOFF
   const sp = specOf(o.spec);
   if (sp) job.spec = sp;
@@ -681,7 +686,7 @@ function fromDesign(o, standards) {
     const hot = inch(v.inlet_hot);
     // (round 9) a box on an existing main: its inlet is the existing duct's (inlet_existing; a dual box's hot deck inlet
     // hot_inlet_existing) - nothing to draw or make for it, and none missing
-    job.vavs.push({ tag: str(v.tag), cfm: num(v.cfm), min: num(v.min), inlet: inch(v.inlet), xy, dir: unitDir(v.dir), z: num(v.z) != null ? v.z * FT : null, shown: num(v.shown), ...(v.dual || hot ? { dual: true } : {}), ...(hot ? { inletHot: hot } : {}), ...(v.hot_side === 'left' || v.hotSide === 'left' ? { hotSide: 'left' } : {}), ...(v.inlet_existing === true ? { inletExisting: true } : {}), ...(v.hot_inlet_existing === true ? { hotInletExisting: true } : {}), ...(v.fixed_z ? { fixedZ: true } : {}), ...(v.z_auto ? { zAuto: true } : {}), ...(str(v.source_sheet) ? { src: { sheet: str(v.source_sheet) } } : {}), ...(sc ? { scope: sc } : {}) });
+    job.vavs.push({ tag: str(v.tag), cfm: num(v.cfm), min: num(v.min), inlet: inch(v.inlet), ...(casingIn(v.casing_in) ? { casing: casingIn(v.casing_in) } : {}), xy, dir: unitDir(v.dir), z: num(v.z) != null ? v.z * FT : null, shown: num(v.shown), ...(v.dual || hot ? { dual: true } : {}), ...(hot ? { inletHot: hot } : {}), ...(v.hot_side === 'left' || v.hotSide === 'left' ? { hotSide: 'left' } : {}), ...(v.inlet_existing === true ? { inletExisting: true } : {}), ...(v.hot_inlet_existing === true ? { hotInletExisting: true } : {}), ...(v.fixed_z ? { fixedZ: true } : {}), ...(v.z_auto ? { zAuto: true } : {}), ...(str(v.source_sheet) ? { src: { sheet: str(v.source_sheet) } } : {}), ...(sc ? { scope: sc } : {}) });
   }
   for (const t of o.terminals || []) {
     const term = terminalOf(t, job.types);
@@ -843,6 +848,25 @@ export function ptPerFtOf(scale) {
 }
 
 /**
+ * Which duct of two that cross is over (round 136): a design's `stack` [{ over, under (run ids), at: [x, y] feet (where
+ * they cross), by (what the drawing showed) }] -> [{ over, under, at: [x, y] inches | null, by }] (only whole entries).
+ */
+export function stackOf(list) {
+  const out = [];
+  for (const e of Array.isArray(list) ? list : []) {
+    const over = str(e?.over), under = str(e?.under);
+    if (!over || !under || over === under) continue;
+    const at = xyIn(e.at);
+    out.push({ over, under, at, ...(e.by ? { by: str(e.by).slice(0, 120) } : {}) });
+  }
+  return out;
+}
+/** A job's stack as a design writes it (feet). */
+export function stackJson(list) {
+  return (list || []).map((e) => ({ over: e.over, under: e.under, ...(e.at ? { at: [Math.round((e.at[0] / FT) * 1e4) / 1e4, Math.round((e.at[1] / FT) * 1e4) / 1e4] } : {}), ...(e.by ? { by: e.by } : {}) }));
+}
+
+/**
  * A design's spec: { clear_inside, liner_in, said, duct } -> { clearInside, linerIn, said, duct } (only what it says), or
  * null. duct (0.90.0): what the person accepted from the job's spec book (DRAWING > Read Spec, drawings/specapply.js).
  */
@@ -966,6 +990,18 @@ export function hangersOut(hg, runs = null) {
   };
 }
 
+/** A run's vertical offsets: [{ at (inches), dir: 'up' | 'down' | null, rise (inches) | null }] (saved: at in feet, rise_in). */
+function vertOf(list) {
+  const out = [];
+  for (const v of Array.isArray(list) ? list : []) {
+    const at = xyIn(v?.at);
+    if (!at) continue;
+    const rise = num(v.rise_in ?? v.rise);
+    out.push({ at, dir: v.dir === 'up' || v.dir === 'down' ? v.dir : null, rise: rise > 0 ? rise : null });
+  }
+  return out;
+}
+
 function runOf(r) {
   const pts = (r?.pts || []).map(xyIn).filter(Boolean);
   if (!str(r?.id) || pts.length < 2) return null;
@@ -996,6 +1032,9 @@ function runOf(r) {
   if (str(r.read_as) && str(r.read_as) !== out.id) out.readAs = str(r.read_as);
   if (r.z_auto) out.zAuto = true;
   if (r.fit && typeof r.fit === 'object') out.fit = fitOf(r.fit);
+  // (round 136) a vertical offset drawn on it: where, which way (when said), the rise in inches (none: not given - vertoff.js)
+  const vt = vertOf(r.vert);
+  if (vt.length) out.vert = vt;
   // its fabrication choices (round 7: connectors, seam, drive side, material, gauge - fab.js)
   const fb = fabOf(r.fab);
   if (fb) out.fab = fb;
@@ -1052,6 +1091,13 @@ function terminalOf(t, types) {
     // (round 9) a return or exhaust grille open to the ceiling plenum over it, no duct
     ...(t.plenum && !t.wall ? { plenum: true } : {}),
   };
+}
+
+/** A casing measured off the drawing: { l, w } inches, each a believable size (a box is 10" to 8 ft long, 6" to 5 ft wide). */
+function casingIn(c) {
+  const l = num(c?.l), w = num(c?.w);
+  const h = num(c?.h);
+  return l >= 10 && l <= 96 && w >= 6 && w <= 60 ? { l: Math.round(l), w: Math.round(w), ...(h >= 6 && h <= 60 ? { h: Math.round(h) } : {}) } : null;
 }
 
 function unitDir(d) {
@@ -1160,7 +1206,7 @@ export function jobToDesign(job) {
   const ft = (v) => (v == null ? null : Math.round((v / FT) * 1e6) / 1e6);
   const xy = (p) => (p ? [ft(p[0]), ft(p[1])] : null);
   const sz = (s) => (s.shape === 'round' ? [s.w] : s.shape === 'oval' ? [s.w, s.d, 'o'] : [s.w, s.d]);
-  const end = (e) => { const o = { k: e.k }; for (const k of ['on', 'tag', 'grille', 'to', 'note']) if (e[k]) o[k] = e[k]; if (e.with?.length) o.with = e.with.slice(); if (e.jt) o.jt = jtOut(e.jt); if (e.fab) o.fab = fabOut(e.fab); if (e.flare) o.flare = e.flare.slice(); if (e.mount) o.mount = e.mount; if ((e.k === 'drop' || e.k === 'open' || e.k === 'cap') && Number.isFinite(e.bottom)) o.bottom_ft = ft(e.bottom); if (e.existing) o.existing = true; if (e.existing && e.tapExisting) o.tap_existing = true; if (e.sheet) o.sheet = true; if (e.louver) o.louver = true; if (e.alone) o.alone = true; if (e.k === 'riser' && e.roof) o.roof = { top: e.roof.top, above_in: e.roof.above, screen: !!e.roof.screen }; if (e.k === 'riser' && e.floors > 1) o.floors = e.floors; if (e.k === 'riser' && e.riserSize) o.riser_size = e.riserSize.shape === 'round' ? [e.riserSize.w] : [e.riserSize.w, e.riserSize.d]; if (e.k === 'unit' && typeof e.fc === 'boolean') o.fc = e.fc; if (e.k === 'vav_in' && e.deck === 'hot') o.deck = 'hot'; return o; };
+  const end = (e) => { const o = { k: e.k }; for (const k of ['on', 'tag', 'grille', 'to', 'note']) if (e[k]) o[k] = e[k]; if (e.with?.length) o.with = e.with.slice(); if (e.jt) o.jt = jtOut(e.jt); if (e.fab) o.fab = fabOut(e.fab); if (e.flare) o.flare = e.flare.slice(); if (e.k === 'tap' && (e.face === 'top' || e.face === 'bottom')) { o.face = e.face; if (Number.isFinite(e.angle) && e.angle % 180 !== 0) o.angle = Math.round(((e.angle % 360) + 360) % 360); if (e.guess) o.guess = true; } if (e.mount) o.mount = e.mount; if ((e.k === 'drop' || e.k === 'open' || e.k === 'cap') && Number.isFinite(e.bottom)) o.bottom_ft = ft(e.bottom); if (e.existing) o.existing = true; if (e.existing && e.tapExisting) o.tap_existing = true; if (e.sheet) o.sheet = true; if (e.louver) o.louver = true; if (e.alone) o.alone = true; if (e.k === 'riser' && e.roof) o.roof = { top: e.roof.top, above_in: e.roof.above, screen: !!e.roof.screen }; if (e.k === 'riser' && e.floors > 1) o.floors = e.floors; if (e.k === 'riser' && e.riserSize) o.riser_size = e.riserSize.shape === 'round' ? [e.riserSize.w] : [e.riserSize.w, e.riserSize.d]; if (e.k === 'unit' && typeof e.fc === 'boolean') o.fc = e.fc; if (e.k === 'vav_in' && e.deck === 'hot') o.deck = 'hot'; return o; };
   const levels = {};
   for (const [k, v] of Object.entries(job.heights?.levels || {})) levels[k] = ft(v);
   const out = {
@@ -1176,12 +1222,13 @@ export function jobToDesign(job) {
     ...(job.zones?.length ? { zones: zonesJson(job.zones) } : {}),
     ...(job.ratedWalls?.length ? { rated_walls: ratedWallsJson(job.ratedWalls) } : {}),
     ...(job.spec ? { spec: specOut(job.spec) } : {}),
+    ...(job.stack?.length ? { stack: stackJson(job.stack) } : {}),
     ...(job.hangers ? { hangers: hangersOut(job.hangers, job.runs) } : {}),
     sheet: job.sheet ? { name: job.sheet.name, page: job.sheet.page, scale: job.sheet.scale, ...(job.sheet.originPt ? { origin_pt: job.sheet.originPt } : {}), ...(job.sheet.ptPerFt ? { pt_per_ft: job.sheet.ptPerFt } : {}), ...(job.sheet.rotationDeg != null ? { rotation_deg: job.sheet.rotationDeg } : {}), ...(job.sheet.file ? { file: job.sheet.file } : {}), ...(job.sheet.viewPt ? { view_pt: job.sheet.viewPt.slice() } : {}) } : undefined,
     ...(scopeOut(job.scope) ? { scope: scopeOut(job.scope) } : {}),
     air_types: Object.fromEntries(Object.entries(job.types || {}).map(([k, t]) => [k, {
       service: { SA: 'SUPPLY', RA: 'RETURN', EA: 'EXHAUST', TA: 'TRANSFER', OA: 'SUPPLY' }[t.service] || 'SUPPLY', type: t.kind === 'grille' ? 'grille' : 'diffuser',
-      face_in: t.face ? sz(t.face).slice(0, 2).join('x') : '', neck_in: t.neck ? (t.neck.shape === 'round' ? `${t.neck.w}"Ø` : `${t.neck.w}x${t.neck.d}`) : '', max_cfm: t.maxCfm, mfr: t.maker, model: t.model, ...(t.text ? { text: t.text } : {}),
+      face_in: t.face ? (t.face.shape === 'round' ? `${t.face.w}"Ø` : sz(t.face).slice(0, 2).join('x')) : '', neck_in: t.neck ? (t.neck.shape === 'round' ? `${t.neck.w}"Ø` : `${t.neck.w}x${t.neck.d}`) : '', max_cfm: t.maxCfm, mfr: t.maker, model: t.model, ...(t.text ? { text: t.text } : {}),
     }])),
     runs: job.runs.map((r) => ({
       id: r.id, sys: r.sys, pts: r.pts.map(xy), sizes: r.segs.map((s) => sz(s.size)), zs: r.segs.map((s) => ft(s.z)),
@@ -1190,6 +1237,7 @@ export function jobToDesign(job) {
       ...(r.leftOut ? { left_out: true } : {}),
       start: end(r.start), end: end(r.end), ...(r.style ? { dtype: r.style } : {}), ...(r.note ? { note: r.note } : {}),
       ...(r.fixedZ ? { fixed_z: true } : {}), ...(r.zAuto ? { z_auto: true } : {}), ...(r.readAs ? { read_as: r.readAs } : {}),
+      ...(r.vert?.length ? { vert: r.vert.map((v) => ({ at: xy(v.at), ...(v.dir ? { dir: v.dir } : {}), rise_in: v.rise ?? null })) } : {}),
       ...(r.fit ? { fit: Object.fromEntries(Object.entries(r.fit).map(([k, v]) => [k, { ...(v.elbow ? { elbow: v.elbow } : {}), ...(v.offsetDeg ? { offset_deg: v.offsetDeg } : {}), ...(v.split ? { split: true } : {}), ...(v.jElbow ? { j_elbow: jtOut(v.jElbow) } : {}), ...(v.jTrans ? { j_trans: jtOut(v.jTrans) } : {}), ...(v.fab ? { fab: fabOut(v.fab) } : {}), ...(v.wall ? { wall: v.wall } : {}), ...(v.jog ? { jog: v.jog } : {}), ...(typeof v.riser === 'boolean' ? { riser: v.riser } : {}) }])) } : {}),
       ...(r.acc?.length ? { acc: r.acc.map((a) => ({ xy: xy(a.xy), type: a.type, ...(a.len ? { len_in: a.len } : {}), ...(a.params && Object.keys(a.params).length ? { params: { ...a.params } } : {}), ...(a.mark ? { mark: a.mark } : {}), ...(a.flag ? { flag: a.flag } : {}), ...(a.fab ? { fab: fabOut(a.fab) } : {}), ...(a.to ? { to: a.to } : {}), ...(a.down ? { down: true } : {}), ...(Number.isFinite(a.z) ? { z_ft: ft(a.z) } : {}) })) } : {}),
       ...(r.fab ? { fab: fabOut(r.fab) } : {}),
@@ -1199,7 +1247,7 @@ export function jobToDesign(job) {
       ...(r.src?.sysMain ? { sys_main: r.src.sysMain } : {}),
       ...(scopeOut(r.scope) ? { scope: scopeOut(r.scope) } : {}),
     })),
-    vavs: job.vavs.filter((v) => v.xy).map((v) => ({ tag: v.tag, cfm: v.cfm, min: v.min, inlet: v.inlet, ...(v.dual ? { dual: true } : {}), ...(v.dual && v.inletHot ? { inlet_hot: v.inletHot } : {}), ...(v.dual && v.hotSide === 'left' ? { hot_side: 'left' } : {}), ...(v.inletExisting ? { inlet_existing: true } : {}), ...(v.dual && v.hotInletExisting ? { hot_inlet_existing: true } : {}), xy: xy(v.xy), dir: v.dir, ...(v.z != null ? { z: ft(v.z) } : {}), ...(v.fixedZ ? { fixed_z: true } : {}), ...(v.zAuto ? { z_auto: true } : {}), ...(v.src?.sheet ? { source_sheet: v.src.sheet } : {}), ...(scopeOut(v.scope) ? { scope: scopeOut(v.scope) } : {}) })),
+    vavs: job.vavs.filter((v) => v.xy).map((v) => ({ tag: v.tag, cfm: v.cfm, min: v.min, inlet: v.inlet, ...(v.casing ? { casing_in: { l: v.casing.l, w: v.casing.w, ...(v.casing.h ? { h: v.casing.h } : {}) } } : {}), ...(v.dual ? { dual: true } : {}), ...(v.dual && v.inletHot ? { inlet_hot: v.inletHot } : {}), ...(v.dual && v.hotSide === 'left' ? { hot_side: 'left' } : {}), ...(v.inletExisting ? { inlet_existing: true } : {}), ...(v.dual && v.hotInletExisting ? { hot_inlet_existing: true } : {}), xy: xy(v.xy), dir: v.dir, ...(v.z != null ? { z: ft(v.z) } : {}), ...(v.fixedZ ? { fixed_z: true } : {}), ...(v.zAuto ? { z_auto: true } : {}), ...(v.src?.sheet ? { source_sheet: v.src.sheet } : {}), ...(scopeOut(v.scope) ? { scope: scopeOut(v.scope) } : {}) })),
     // the reading order as it was left (a branch added, a line copied keep their place in the list)
     order: (job.order || []).map((e) => [e.kind, e.id]),
     terminals: job.terminals.filter((t) => t.xy).map((t) => ({
@@ -1336,6 +1384,14 @@ export function boxInlets(job, tag) {
  * 2" lower - its casing poked into the structure).
  */
 export function boxCasing(v, table) {
+  // (the casing measured off the drawing at its view's scale - its length and width; its height the catalog's)
+  if (v?.casing) {
+    const base = boxCasingCatalog(v, table);
+    return [v.casing.w, v.casing.h ?? base[1], v.casing.l];
+  }
+  return boxCasingCatalog(v, table);
+}
+function boxCasingCatalog(v, table) {
   const dia = v?.inlet || 10;
   const keys = Object.keys(table || {}).filter((k) => /^\d+$/.test(k)).map(Number).sort((x, y) => x - y);
   const k = keys.find((x) => x >= dia) ?? keys[keys.length - 1];

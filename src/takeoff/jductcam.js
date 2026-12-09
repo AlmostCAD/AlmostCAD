@@ -74,6 +74,13 @@ export function teeKind(job, p) {
   const others = rest.filter((x) => x !== through).sort((x, y) => (y.size.w * y.size.d) - (x.size.w * x.size.d));
   const branch = others[0];
   if (!branch) return { kind: 'tee', main, through, branch: through, legs: [], angle: 0 };
+  // a bullhead: the biggest duct ends square on two ducts that run away from each other, one each side (no duct carries
+  // straight on): AlmostCAM's tee made the other way round - the two legs are its run (the first, the larger, is its
+  // trunk), the duct that feeds it is its branch
+  if (!through && rest.length === 2 && DEG_OF(rest[0].dir, on) >= 80 && DEG_OF(rest[1].dir, on) >= 80 && DEG_OF(rest[0].dir, rest[1].dir) >= 170) {
+    const [lead, other] = (rest[0].size.w * rest[0].size.d) >= (rest[1].size.w * rest[1].size.d) ? [rest[0], rest[1]] : [rest[1], rest[0]];
+    return { kind: 'tee', main: lead, through: other, branch: main, legs: [], angle: 90, bullhead: true };
+  }
   const angle = Math.round(DEG_OF(branch.dir, on));
   // (four ducts with one carrying straight on: a cross when the others leave square, a three-way split when they lean on)
   if (through) return { kind: rest.length >= 3 ? (angle >= 60 ? 'cross' : 'split3') : angle <= 50 ? 'y' : 'tee', main, through, branch, legs: rest.length >= 3 && angle < 60 ? rest : [], angle };

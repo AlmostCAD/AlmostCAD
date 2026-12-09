@@ -560,13 +560,13 @@ window.__almostHub = {
   /** A program's Help menu (AlmostCAD's ?): Help beside it, or the Help Center. */
   openHelp: (opts) => openHelp(opts && typeof opts === 'object' ? opts : {}),
   /** AlmostTakeoff's To AlmostCAD TAKEOFF: AlmostCAD opens (if it is not open), then the takeoff, its set under it. */
-  async sendTakeoff({ name, json, set } = {}) {
+  async sendTakeoff({ name, json, set, wait, newDesign, shopDrawing } = {}) {
     await open('jdcad');
     const prog = await frameOf('jdcad').ready;
     if (!prog?.openTakeoff) return { ok: false, error: 'AlmostCAD did not start' };
     try {
-      const r = await prog.openTakeoff({ name, json, set });
-      return { ok: true, items: r?.items, sheet: r?.sheet || null, ...(r?.queued ? { queued: r.queued } : {}) };
+      const r = await prog.openTakeoff({ name, json, set, opts: { wait: !!wait, newDesign: !!newDesign, shopDrawing: !!shopDrawing } });
+      return { ok: true, items: r?.items, sheet: r?.sheet || null, ...(r?.queued ? { queued: r.queued } : {}), ...(r?.shopDrawing ? { shopDrawing: r.shopDrawing } : {}), ...(r?.cancelled ? { cancelled: true } : {}) };
     } catch (e) {
       return { ok: false, error: String(e.message || e) };
     }

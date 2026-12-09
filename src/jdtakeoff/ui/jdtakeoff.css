@@ -153,3 +153,46 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--app-bg
 .jdtakeoff .jp-main { position: relative; }
 .jdtakeoff .jp-busy.tk-read { position: absolute; inset: 0; z-index: 40; }
 .jdtakeoff .tk-tabspin { flex: none; width: 10px; height: 10px; border-width: 2px; }
+
+/* (round 136) the step bar under the ribbon: 1 Open set - 2 Check rows - 3 Pick sheets - 4 Send to. The kit's small buttons
+   in a row (the current step's is the primary one), the status bar's separators and dot, the status words' colours; a
+   step not reached yet reads dim, a done one carries the green dot. Each button has its own place: only its marks change. */
+/* the bar's own text colours: the dark theme's green and yellow, and darker ones for the light bar (4.5:1), set the way theme.css sets its light tokens */
+:root, :root[data-theme="dark"], [data-theme="dark"] { --tk-done: var(--green); --tk-warn-text: var(--yellow); }
+:root[data-theme="light"], [data-theme="light"] { --tk-done: #1b6b34; --tk-warn-text: #8a5a00; }
+.jdtakeoff .tk-steps { display: flex; align-items: flex-start; padding: 4px 8px; background: var(--bar-bg); border-top: 1px solid var(--border); }
+.jdtakeoff .tk-steps-list { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 4px; margin: 0; padding: 0; list-style: none; min-width: 0; width: 100%; }
+/* a fixed slot per step, one row at 1024 px and wider: the slots shrink together (flex-basis in proportion), never wrap, so no step moves
+   when a note changes; the button row is on top, the state and the note under it */
+.jdtakeoff .tk-step { display: flex; align-items: flex-start; gap: 4px; flex: 0 1 auto; min-width: 0; box-sizing: border-box; }
+.jdtakeoff .tk-step[data-step="open"] { flex-basis: 212px; min-width: 150px; }
+.jdtakeoff .tk-step[data-step="check"] { flex-basis: 228px; min-width: 180px; }
+.jdtakeoff .tk-step[data-step="pick"] { flex-basis: 212px; min-width: 150px; }
+.jdtakeoff .tk-step[data-step="send"] { flex-basis: 520px; min-width: 380px; flex-shrink: 1; }
+.jdtakeoff .tk-step-body { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 6px; row-gap: 2px; align-items: center; min-width: 0; flex: 1 1 0; }
+.jdtakeoff .tk-step > .jp-st-sep { margin: 4px 4px 0 0; flex: none; }
+.jdtakeoff .tk-step-btns { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.jdtakeoff .tk-step-n { display: inline-flex; align-items: center; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.jdtakeoff .tk-step[data-state="done"] .tk-step-n { color: var(--tk-done); }
+.jdtakeoff .tk-step[data-state="current"] .tk-step-n { color: var(--text); font-weight: 600; }
+.jdtakeoff .tk-step[data-state="waiting"] .jp-btn:not(.primary) { color: var(--text-dim); }
+.jdtakeoff .tk-step .jp-btn { flex: 0 1 auto; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.jdtakeoff .tk-step[data-step="open"] .jp-btn { min-width: 96px; }
+.jdtakeoff .tk-step[data-step="check"] .jp-btn { min-width: 128px; }
+.jdtakeoff .tk-step[data-step="pick"] .jp-btn { min-width: 100px; }
+.jdtakeoff .tk-step[data-step="send"] .jp-btn { min-width: 140px; }
+.jdtakeoff .tk-step .jp-btn[aria-disabled="true"] { opacity: .55; cursor: default; }
+.jdtakeoff .tk-step-ico { display: inline-flex; flex: none; }
+.jdtakeoff .tk-step-ico svg { width: 16px; height: 16px; display: block; }
+.jdtakeoff .tk-step-to { color: var(--text-dim); white-space: nowrap; }
+.jdtakeoff .tk-step-line { grid-column: 2; display: flex; gap: 6px; min-width: 0; font-size: 11px; line-height: 1.3; }
+.jdtakeoff .tk-step-state { flex: none; font-weight: 600; color: var(--text-dim); }
+.jdtakeoff .tk-step[data-state="done"] .tk-step-state { color: var(--tk-done); }
+.jdtakeoff .tk-step[data-state="current"] .tk-step-state { color: var(--text); }
+.jdtakeoff .tk-step-note { color: var(--text-dim); font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jdtakeoff .tk-step-note:empty { display: none; }
+/* the send note is never cut: it says how many rows are left (or why the send cannot go) */
+.jdtakeoff .tk-step[data-step="send"] .tk-step-note { white-space: normal; overflow: visible; text-overflow: clip; }
+.jdtakeoff .tk-step-note.tk-warn { color: var(--tk-warn-text); font-weight: 600; }
+.jdtakeoff .tk-step .jp-btn:focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .jdtakeoff .tk-step .jd-dot { animation: none; } }

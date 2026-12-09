@@ -335,8 +335,11 @@ export function partGeometry(pt) {
     // on the duct's end, standing up: the face across the duct's end and its core, facing out of the duct
     const u = pt.mount.dir, f = frameOf(pt.at, u, levelWidthDir(u));
     const fw = pt.face?.w || pt.mount.duct.w + 2, fd = pt.face?.d || pt.mount.duct.d + 2;
-    out.push({ geo: place(new THREE.BoxGeometry(fw, fd, 1), v3.add(pt.at, v3.mul(f.u, 0.5)), f.w, f.up, f.u), mat: 'face' });
-    out.push({ geo: place(new THREE.BoxGeometry(Math.max(1, fw - 3), Math.max(1, fd - 3), 0.3), v3.add(pt.at, v3.mul(f.u, 1.1)), f.w, f.up, f.u), mat: pt.kind === 'diffuser' ? 'faceDark' : 'core' });
+    // (a round device's face is a disc)
+    const rnd = pt.face?.shape === 'round';
+    const plate = (w, d, h) => (rnd ? new THREE.CylinderGeometry(w / 2, w / 2, h, ROUND_N).rotateX(Math.PI / 2) : new THREE.BoxGeometry(w, d, h));
+    out.push({ geo: place(plate(fw, fd, 1), v3.add(pt.at, v3.mul(f.u, 0.5)), f.w, f.up, f.u), mat: 'face' });
+    out.push({ geo: place(plate(Math.max(1, fw - 3), Math.max(1, fd - 3), 0.3), v3.add(pt.at, v3.mul(f.u, 1.1)), f.w, f.up, f.u), mat: pt.kind === 'diffuser' ? 'faceDark' : 'core' });
     // (round 7) on a duct's side: its collar back to the duct
     if (pt.mount.neck > 0.5) {
       const nk = pt.neck || { w: fw - 2, d: fd - 2 };
@@ -346,7 +349,15 @@ export function partGeometry(pt) {
     const [x, y, z] = pt.at;
     const fw = pt.face?.w || 24, fd = pt.face?.d || 24;
     // (turned in plan: TAKEOFF's Rotate, or a grille's neck meeting its drop duct's end)
-    const box = (w, d, h, zc, mat) => { const g = new THREE.BoxGeometry(w, d, h); if (pt.rot) g.rotateZ(pt.rot); g.translate(x, y, zc); out.push({ geo: g, mat }); };
+    // (a round device - a face given round, or drawn as rings - is discs, not boxes: a round diffuser on its round neck)
+    const rnd = pt.face?.shape === 'round';
+    const box = (w, d, h, zc, mat) => {
+      let g;
+      if (rnd) { g = new THREE.CylinderGeometry(w / 2, w / 2, h, ROUND_N); g.rotateX(Math.PI / 2); } else g = new THREE.BoxGeometry(w, d, h);
+      if (pt.rot && !rnd) g.rotateZ(pt.rot);
+      g.translate(x, y, zc);
+      out.push({ geo: g, mat });
+    };
     box(fw, fd, 1, z + 0.5, 'face');
     if (pt.kind === 'diffuser') {
       // the louvered face (two steps in), the back pan, the round neck up to the flex

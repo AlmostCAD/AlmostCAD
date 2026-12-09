@@ -8,8 +8,12 @@ import { jductcamFromJob } from '../../takeoff/jductcam.js';
 import { ENGINE_VERSION } from './index.js';
 import { assignSystems, sysOfTag, sysWord } from './systems.js';
 import { notDuctFlags } from './notduct.js';
+import { splitsOfDesign, crossOrder } from './fittings.js';
+import { attachVertOffsets } from './vertoffsets.js';
 import { invertMatrix } from './pageread.js';
 import { sizeLabel } from './ducts.js';
+import { squareTo, SHEET_AXES } from './geom.js';
+import { vavCasingField, withScheduleSize } from './equipsize.js';
 import STANDARDS from '../standards.json' with { type: 'json' };
 
 /** A shop number from standards.json (group.key). */
@@ -451,7 +455,7 @@ export function settlePlan(plan, airTypes = {}, vavRows = new Map()) {
       // no schedule line for it: the tag's own letters, as plans that tag by type write them (S3 supply, R4 return)
       const ts = sysOfTag(d.letter);
       if (ts) return { sys: ts, how: 'tag', tag: d.letter };
-      return { sys: d.diag === 'x' ? 'SA' : 'RA', how: 'symbol' };
+      return { sys: d.diag === 'x' || d.ring ? 'SA' : 'RA', how: 'symbol' };
     },
     vavLike: (r) => r.startL?.kind === 'vav' || r.endL?.kind === 'vav',
   });
@@ -644,9 +648,16 @@ export function flexBack(pts, xy, flexFt = RUNOUT_FLEX_FT, keepFt = 0) {
   return out;
 }
 
-/** An air device type as the design (and AlmostCAD TAKEOFF) has it, from the schedule's (readSet's airTypes). */
-function designAirType(t) {
-  return { service: t.service === 'SA' ? 'SUPPLY' : t.service === 'EA' ? 'EXHAUST' : 'RETURN', type: t.type, face_in: t.faceIn ? `${t.faceIn.w} x ${t.faceIn.d}` : '', neck_in: t.neck ? (t.neck.shape === 'round' ? `${t.neck.w}" DIA` : `${t.neck.w} x ${t.neck.d}`) : '', max_cfm: t.maxCfm, mfr: t.mfr, model: t.model };
+/**
+ * An air device type as the design (and AlmostCAD TAKEOFF) has it, from the schedule's (readSet's airTypes). A round
+ * face - the schedule's one-number face ("27"") or "12"Ø" / ROUND, or a type drawn as rings on the plan (`drawnRound`:
+ * most of its devices found as circles) - is written round, so TAKEOFF builds a round device (it read "27 x 27": a
+ * square diffuser on a round neck).
+ */
+function designAirType(t, drawnRound = false) {
+  const round = !!t.faceIn && (t.faceIn.round || (drawnRound && Math.abs(t.faceIn.w - t.faceIn.d) < 0.5));
+  const face = t.faceIn ? (round ? `${t.faceIn.w}"Ø` : `${t.faceIn.w} x ${t.faceIn.d}`) : '';
+  return { service: t.service === 'SA' ? 'SUPPLY' : t.service === 'EA' ? 'EXHAUST' : 'RETURN', type: t.type, face_in: face, neck_in: t.neck ? (t.neck.shape === 'round' ? `${t.neck.w}" DIA` : `${t.neck.w} x ${t.neck.d}`) : '', max_cfm: t.maxCfm, mfr: t.mfr, model: t.model };
 }
 
 /**
@@ -981,17 +992,37 @@ export function withScheduleCfm(units, ts = {}) {
  * (one per tag: the biggest box). Its ducts end on its two ends: l runs between them, dir its way. ft: points -> feet
  * of the view; ppf: points per foot; ends: [{ tag, p }] where ducts end on a unit (points).
  */
+/**
+ * The way a VAV box faces (the air's way through it), a unit vector in the plan's frame. The box is set square to what
+ * it sits on - never to the line between its inlet's end and its outlet's start, which two ducts a little off each
+ * other (an inlet off the casing's middle) would turn a few degrees: along its casing (or across it, when its ducts
+ * are on the casing's long sides: a box drawn across them), with no casing found along a duct it has, else the
+ * sheet's axes. The sign is the air's way: inlet to outlet, else the one duct's way, else west. a, b: the inlet's last
+ * point and the outlet's first (or null); inDir / outDir: the last piece of the inlet's way in, the first of the
+ * outlet's way out; casing: its stretch ({ dir, nrm }) or null.
+ */
+export function vavWay({ a = null, b = null, inDir = null, outDir = null, casing = null }) {
+  const len = (v) => (v ? Math.hypot(v[0], v[1]) : 0);
+  const between = a && b ? [b[0] - a[0], b[1] - a[1]] : null;
+  const hint = (len(between) > 1 ? between : null) || (len(inDir) > 1e-6 ? inDir : null) || (len(outDir) > 1e-6 ? outDir : null);
+  const q = casing
+    ? squareTo(hint || [-1, 0], hint ? [casing.dir, casing.nrm] : [casing.dir], hint ? 46 : 91)
+    : squareTo(hint || [-1, 0], [inDir, outDir, ...SHEET_AXES].filter((x) => len(x) > 1e-6), 20);
+  return [r2(q[0]), r2(q[1])];
+}
+
 export function unitsOf(shapes, ft, ppf, ends = []) {
   const by = new Map();
   for (const u of shapes) {
-    const len = (u.u1 - u.u0) / ppf;
+    const len = ((u.fit || u).u1 - (u.fit || u).u0) / ppf;
     const was = by.get(u.tag);
     if (!was || len > was.len) by.set(u.tag, { u, len });
   }
   const r4 = (v) => Math.round(v * 1e4) / 1e4;
   return [...by.values()].map(({ u, len }) => {
     const type = /^[A-Z]+/.exec(String(u.tag).toUpperCase())?.[0] || 'UNIT';
-    const mid = [(u.a[0] + u.b[0]) / 2, (u.a[1] + u.b[1]) / 2];
+    const m = u.fit || u;
+    const mid = [(m.a[0] + m.b[0]) / 2, (m.a[1] + m.b[1]) / 2];
     // its ducts on its long sides (a fan coil's air goes through its depth, round 7): the ends are across the box. A
     // fan coil with no duct read on it is taken so; any other unit along its length
     // (an end at a corner, or past the box, says neither)
@@ -1004,10 +1035,12 @@ export function unitsOf(shapes, ft, ppf, ends = []) {
       else if (a >= half - tol && a <= half + tol && r <= u.dPt / 2 - tol) short++;
     }
     const across = long || short ? long > short : type === 'FCU';
-    const L = Math.round(len * 12), W = Math.round(u.wIn ?? (u.dPt / ppf) * 12);
+    const L = Math.round(len * 12), W = Math.round(m.wIn ?? (m.dPt / ppf) * 12);
+    // (set square: a drawn angle a few degrees off the sheet's axes is pairing noise, not the unit's way)
+    const sq = (d) => { const q = squareTo(d, SHEET_AXES, 4); return Math.hypot(q[0] - d[0], q[1] - d[1]) < 1e-9 ? [r4(d[0]), r4(d[1])] : [r4(q[0]), r4(q[1])]; };
     return across
-      ? { tag: u.tag, type, xy: ft(mid), size: { l: W, w: L, h: UNIT_H[type] || 18 }, dir: [r4(u.nrm[0]), r4(u.nrm[1])] }
-      : { tag: u.tag, type, xy: ft(mid), size: { l: L, w: W, h: UNIT_H[type] || 18 }, dir: [r4(u.dir[0]), r4(u.dir[1])] };
+      ? { tag: u.tag, type, xy: ft(mid), size: { l: W, w: L, h: UNIT_H[type] || 18 }, dir: sq(u.nrm) }
+      : { tag: u.tag, type, xy: ft(mid), size: { l: L, w: W, h: UNIT_H[type] || 18 }, dir: sq(u.dir) };
   });
 }
 
@@ -1031,7 +1064,10 @@ export function designTakeoff(result, plan, { file = '', job = '', number = '' }
   const ft = ([x, y]) => [r2((x - ox) / ppf), r2((y - oy) / ppf)];
   const flags = [...(plan.flags || [])];
   const air_types = {};
-  for (const [k, t] of Object.entries(result.airTypes || {})) air_types[k] = designAirType(t);
+  // (a type most of whose devices were found as circles is a round one, whatever its face column says)
+  const drawn = {};
+  for (const { d } of S.devices) if (d.letter) { const c = drawn[d.letter] || (drawn[d.letter] = { n: 0, round: 0 }); c.n++; if (d.round) c.round++; }
+  for (const [k, t] of Object.entries(result.airTypes || {})) air_types[k] = designAirType(t, !!drawn[k] && drawn[k].round * 2 > drawn[k].n);
   const endOf = (l, r, which) => {
     if (!l) return { k: 'open' };
     if (l.kind === 'tap') {
@@ -1044,6 +1080,16 @@ export function designTakeoff(result, plan, { file = '', job = '', number = '' }
         const sz = which === 'start' ? r.sizes[0] : r.sizes[r.sizes.length - 1];
         const shape = sz?.shape || (sz?.round ? 'round' : 'rect');
         return { k: 'tap', on: p.id, jt: { type: shape === 'rect' ? 'rect_shoe_tap' : 'shoe_tap' }, flare: l.shoe.flare.map((v) => r2(v)) };
+      }
+      // (round 136) an elbow turned up or down into the main beside it is a tap off the main's top or bottom, not its side.
+      // The branch's label says which ("DN": the branch is above the main and turns down into its top; "UP": below it,
+      // turning up into its bottom); with no word the plan does not say, so the bottom (the branch below the main, rising
+      // into it) until the person says top
+      if (l.elbow) {
+        const lbl = plan.stretches?.[l.from?.s]?.label || '';
+        const down = /(^|[^\w-])(DN|DOWN)\b(?!-)/i.test(lbl) && !/(^|[^\w-])UP\b(?!-)/i.test(lbl);
+        const said = down || /(^|[^\w-])UP\b(?!-)/i.test(lbl);
+        return { k: 'tap', on: p.id, face: down ? 'top' : 'bottom', ...(said ? {} : { guess: true, note: 'Bottom (guessed): the plan does not say whether it leaves the top or the bottom of the main - check it' }) };
       }
       return { k: 'tap', on: p.id };
     }
@@ -1170,25 +1216,23 @@ export function designTakeoff(result, plan, { file = '', job = '', number = '' }
     const row = vavRows.get(v.tag);
     // (round 8: no casing found - where its tag's leader ends, when it has one)
     const at = v.box ? [v.box.x, v.box.y] : v.lead || [v.x, v.y];
-    // the way the air goes through it: from its inlet's last point to its outlet's first
+    // the way the air goes through it: from its inlet's last point to its outlet's first (or the one duct it has: the
+    // way that duct runs); the box itself is set square to its casing and so to its ducts - never to the line between
+    // two duct ends that sit a little off each other (a casing with its inlet off its centre: a VAV turned a few degrees)
     const inl = S.runs.find((r) => r.vavRole === 'inlet' && r.endL?.vav?.tag === v.tag);
     const out = S.runs.find((r) => r.vavRole === 'outlet' && r.startL?.vav?.tag === v.tag);
-    let dir = [-1, 0];
     const a = inl ? inl.pts[inl.pts.length - 1] : null, b = out ? out.pts[0] : null;
-    if (a && b && Math.hypot(b[0] - a[0], b[1] - a[1]) > 1) dir = [r2((b[0] - a[0]) / Math.hypot(b[0] - a[0], b[1] - a[1])), r2((b[1] - a[1]) / Math.hypot(b[0] - a[0], b[1] - a[1]))];
-    // (round 8) a box drawn across its ducts (its inlets and outlet on its casing's long sides): square to its casing
+    const inDir = inl && inl.pts.length > 1 ? [a[0] - inl.pts[inl.pts.length - 2][0], a[1] - inl.pts[inl.pts.length - 2][1]] : null;
+    const outDir = out && out.pts.length > 1 ? [out.pts[1][0] - b[0], out.pts[1][1] - b[1]] : null;
     const cs = v.box?.stretch != null ? plan.stretches?.[v.box.stretch] : null;
-    if (cs && a && b) {
-      const dn = dir[0] * cs.nrm[0] + dir[1] * cs.nrm[1];
-      if (Math.abs(dn) > Math.cos(35 * Math.PI / 180)) dir = [r2(Math.sign(dn) * cs.nrm[0]), r2(Math.sign(dn) * cs.nrm[1])];
-    }
+    const dir = vavWay({ a, b, inDir, outDir, casing: cs });
     // (round 9) its casing set on existing duct (drawn lighter): the inlets it has no duct of its own for come off existing
     // mains - a dual duct terminal's cold and hot deck alike
     const hotIn = S.runs.find((r) => r.vavRole === 'inlet' && r.hotDeck && r.endL?.vav?.tag === v.tag);
     const coldIn = S.runs.find((r) => r.vavRole === 'inlet' && !r.hotDeck && r.endL?.vav?.tag === v.tag);
     const offExisting = v.existingInlets ? { ...(!coldIn ? { inlet_existing: true } : {}), ...(row?.hot_inlet_dia_in && !hotIn ? { hot_inlet_existing: true } : {}) } : {};
     // (round 7: a dual duct terminal - its hot deck inlet beside its cold deck's, the schedule's)
-    return { tag: v.tag, src: vi, cfm: row?.cooling_cfm_max ?? null, min: row?.cooling_cfm_min ?? null, inlet: row?.inlet_dia_in ?? null, ...(row?.hot_inlet_dia_in ? { dual: true, inlet_hot: row.hot_inlet_dia_in } : {}), ...offExisting, xy: ft(at), dir, source_sheet: plan.sheet, lane: 'C', confidence: row ? 'confirmed' : 'review', bbox: v.label.map(r1) };
+    return { tag: v.tag, src: vi, cfm: row?.cooling_cfm_max ?? null, min: row?.cooling_cfm_min ?? null, inlet: row?.inlet_dia_in ?? null, ...vavCasingField(v, row), ...(row?.hot_inlet_dia_in ? { dual: true, inlet_hot: row.hot_inlet_dia_in } : {}), ...offExisting, xy: ft(at), dir, source_sheet: plan.sheet, lane: 'C', confidence: row ? 'confirmed' : 'review', bbox: v.label.map(r1) };
   });
   // (round 7, a renovation: the air devices drawn in the existing pen are not new work)
   const oldDevices = S.devices.filter(({ d }) => d.existing).length + (plan.tags || []).filter((tg) => tg.existing).reduce((a, tg) => a + Math.max(1, tg.typ || 1), 0);
@@ -1196,7 +1240,7 @@ export function designTakeoff(result, plan, { file = '', job = '', number = '' }
   const terminals = S.devices.filter(({ d }) => !d.turnBox && !d.existing && !result.airTypes?.[d.letter]?.openEnd).map(({ k, d, tag, vav }) => {
     const t = result.airTypes?.[d.letter] || null;
     // (the schedule's service, else the tag's letters - as a run's device evidence takes them - else the symbol)
-    const sys = t?.service ? SYS_OF_SERVICE[t.service] || 'SA' : sysOfTag(d.letter) || (t ? 'SA' : d.diag === 'x' ? 'SA' : 'RA');
+    const sys = t?.service ? SYS_OF_SERVICE[t.service] || 'SA' : sysOfTag(d.letter) || (t ? 'SA' : d.diag === 'x' || d.ring ? 'SA' : 'RA');
     const ok = d.how && d.how !== 'size' && !d.flags.length && d.cfm != null;
     return {
       tag, src: k, type: d.letter || '', sys, cfm: d.cfm, xy: ft([d.cx, d.cy]), vav: sys === 'SA' ? vav : null, neck: t?.neckIn ?? undefined, vd: false,
@@ -1385,12 +1429,24 @@ export function designTakeoff(result, plan, { file = '', job = '', number = '' }
   // the units drawn as boxes: with their tags inside (left out of the duct runs) or beside them (an outline)
   const unitShapes = [...(plan.unitShapes || []), ...S.runs.filter((r) => r.outlineOf).map((r) => {
     const st = plan.stretches?.[r.raw.stretches?.[0]];
-    return st ? { tag: r.outlineOf, a: st.a, b: st.b, dir: st.dir, nrm: st.nrm, u0: st.u0, u1: st.u1, rho: st.rho, dPt: st.dPt, wIn: st.wIn } : null;
+    return st ? { tag: r.outlineOf, a: st.a, b: st.b, dir: st.dir, nrm: st.nrm, u0: st.u0, u1: st.u1, rho: st.rho, dPt: st.dPt, wIn: st.wIn, ...(st.grow ? { fit: st.grow } : {}) } : null;
   }).filter(Boolean)];
   // where ducts end on a unit (points): unitsOf puts the unit's ends there
   const unitEnds = S.runs.flatMap((r) => [[r.startL, r.pts[0]], [r.endL, r.pts[r.pts.length - 1]]].filter(([l, p]) => l?.kind === 'unit' && p).map(([l, p]) => ({ tag: l.tag, p })));
   // a branch into a main's elbow, straight on from one of its legs: a tee
   teesAtElbows(runs);
+  // pants, Y and bullhead tees where the links read loose ends and a corner (fittings.js)
+  splitsOfDesign(runs);
+  // the ')(' of a vertical offset on round duct: the run it is on, its rise to check (vertoffsets.js)
+  flags.push(...attachVertOffsets(runs, plan.vertOffsets, { toFt: ft, labels: plan.labels, ptPerFt: ppf }));
+  // which of two ducts that cross is on top, as drawn (fittings.js): sent to TAKEOFF; what the drawing does not say is flagged
+  const order = crossOrder({ plan, runs, toFt: ft });
+  flags.push(...order.flags);
+  for (const r of runs) {
+    if (!order.unclear.includes(r.id)) continue;
+    r.confidence = 'review';
+    r.note = [r.note, 'crosses another duct: the drawing does not say which is on top (it goes under the bigger one unless set)'].filter(Boolean).join('; ');
+  }
   const look = runs.filter((r) => r.confidence === 'review').length;
   if (look) flags.push(lookFlag(look));
   return {
@@ -1399,11 +1455,11 @@ export function designTakeoff(result, plan, { file = '', job = '', number = '' }
     sheet: { name: plan.sheet, file, page: plan.page, scale: plan.view.scaleRead || plan.view.scale, ...sheetPlacement(plan, ox, oy), pt_per_ft: ppf, ...(viewOnPage(plan) ? { view_pt: viewOnPage(plan) } : {}) },
     // scope tags (src/takeoff/scopes.js): every item's drawing is the sheet it was read from
     scope: { drawing: plan.sheet },
-    air_types, runs, vavs, terminals, collars: [], rooms, schedules: result.takeoffSchedules || {}, flags,
+    air_types, runs, ...(order.stack.length ? { stack: order.stack } : {}), vavs, terminals, collars: [], rooms, schedules: result.takeoffSchedules || {}, flags,
     // (the air devices left out as existing: not in the takeoff unless put back in the review)
     ...(existing_terminals.length ? { existing_terminals } : {}),
     // the units drawn as boxes with their tags (round 7: a fan coil's ducts end on it): where, how big, which way
-    ...(unitShapes.length ? { units: withScheduleCfm(unitsOf(unitShapes, ft, ppf, unitEnds), result.takeoffSchedules) } : {}),
+    ...(unitShapes.length ? { units: withScheduleSize(withScheduleCfm(unitsOf(unitShapes, ft, ppf, unitEnds), result.takeoffSchedules), result.takeoffSchedules) } : {}),
     ...(result.vdRunouts ? { vd_runouts: true } : {}),
     // (round 8) the duct spec the notes give (sizes clear inside, the liner): AlmostCAD TAKEOFF's Duct Liner
     ...(result.spec ? { spec: { ...(typeof result.spec.clearInside === 'boolean' ? { clear_inside: result.spec.clearInside } : {}), ...(result.spec.linerIn ? { liner_in: result.spec.linerIn } : {}), said: (result.spec.said || []).slice(0, 4) } } : {}),

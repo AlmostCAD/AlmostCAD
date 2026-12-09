@@ -13,7 +13,7 @@ import { icon } from '@jdpdf/ui/icons.js';
 import { pointAt, findShown, hoverTracker, runLog } from '@jdpdf/ui/showme.js';
 import { readSet, ENGINE_VERSION } from '../engine/index.js';
 import { isDwg, DWG_NAMES } from '../engine/dwg.js';
-import { jductcamItems, takeoffCsv, forJdcad, designTakeoff, sheetDesign } from '../engine/exports.js';
+import { jductcamItems, takeoffCsv, forJdcad, designTakeoff, sheetDesign, sheetGroups } from '../engine/exports.js';
 import { classifyPage, LAYERS, LAYER_IDS, LAYER_INDEX, layerLabel, layerParent } from '../engine/layers.js';
 import { hitLayers } from './layerdraw.js';
 import { matchFonts, learnGlyphs } from '../engine/fontlearn.js';
@@ -27,9 +27,10 @@ import {
 import { titledAsPlan } from '../engine/sheets.js';
 import { compareSets, changesCsv } from '../engine/compare.js';
 import { SetPanel, ListPanel } from './panels.js';
+import { STEP_IDS, stepState, withPicks, leftWords } from './steps.js';
 import { SheetView } from './sheetview.js';
 import { liveAnswer } from './askstream.js';
-import { editRowDialog, planViewDialog, askAiDialog, aiFillDialog, defaultQuestion, scoreAnswer, answerSchema, askMessages, readPlanDialog } from './dialogs.js';
+import { editRowDialog, planViewDialog, pickSheetsDialog, askAiDialog, aiFillDialog, defaultQuestion, scoreAnswer, answerSchema, askMessages, readPlanDialog } from './dialogs.js';
 import { exportLayouts, chooseExport } from './exporttemplates.js';
 import TAKEOFF_STANDARDS from '../../takeoff/standards.json' with { type: 'json' };
 import { parseServer } from '../../core/localai.js';
@@ -44,6 +45,9 @@ const stem = (name) => String(name || 'takeoff').replace(/\.(pdf|dxf|dwg)$/i, ''
 const SCHEMA_WORD = { IFC2X3: 'IFC 2x3', IFC4: 'IFC 4', IFC4X1: 'IFC 4.1', IFC4X2: 'IFC 4.2', IFC4X3: 'IFC 4.3', IFC4X3_ADD1: 'IFC 4.3', IFC4X3_ADD2: 'IFC 4.3', IFC4X3_TC1: 'IFC 4.3', IFC4X3_RC4: 'IFC 4.3' };
 const PANEL_MIN = 170, PANEL_MAX = 600;
 const SHEET_MIN = 320; // the sheet in the centre keeps at least this much: the side panels give way
+/** (round 136) The step bar's commands: not ribbon buttons - the bar has them - but listed in Ctrl+K under STEPS. */
+const STEP_CMDS = ['step-open', 'step-check', 'step-pick', 'step-takeoff', 'step-shop'];
+const STEPS_GROUP = { label: 'STEPS', items: STEP_CMDS };
 const DEFAULT_PREFS = { leftW: 300, rightW: 480, aiPort: 1234, aiHost: '', aiModel: '' };
 
 /** JDcad's takeoff standards (src/takeoff/standards.json) with the shop's own numbers over them (Preferences > Takeoff Standards). */
@@ -144,6 +148,12 @@ export class TakeoffApp {
       edit: { label: 'Edit…', short: 'Edit', icon: 'tk-edit', keys: 'F2', enabled: hasReadRow, run: () => this.edit() },
       ask: { label: 'Ask AI…', short: 'Ask AI', icon: 'tk-ask-ai', enabled: hasReadRow, run: () => this.askAi() },
       'ai-fill': { label: 'AI Fill…', short: 'AI Fill', icon: 'tk-ai-fill', enabled: hasSet, run: () => this.aiFill() },
+      // (round 136) the step bar's four steps (a command each: the bar's buttons, Ctrl+K and AI control run these)
+      'step-open': { label: 'Step 1: Open Set…', short: 'Open Set', icon: 'open', enabled: () => this.stepsNow().steps[0].enabled, run: () => this.run('open') },
+      'step-check': { label: 'Step 2: Check Rows', short: 'Check Rows', icon: 'tk-next', enabled: () => this.stepsNow().steps[1].enabled, run: () => this.nextToCheck() },
+      'step-pick': { label: 'Step 3: Pick Sheets…', short: 'Pick Sheets', icon: 'tk-plan', enabled: () => this.stepsNow().steps[2].enabled, run: () => this.pickSheets() },
+      'step-takeoff': { label: 'Step 4: Send to 3D Takeoff in AlmostCAD', short: '3D Takeoff in AlmostCAD', icon: 'tk-to-jdcad', enabled: () => this.stepsNow().steps[3].enabled, run: () => this.sendPicked('takeoff') },
+      'step-shop': { label: 'Step 4: Send to Auto Shop Drawing', short: 'Auto Shop Drawing', icon: 'pages', enabled: () => this.stepsNow().steps[3].enabled, run: () => this.sendPicked('shop') },
       'to-jdcad': { label: 'To AlmostCAD TAKEOFF', short: 'AlmostCAD', icon: 'tk-to-jdcad', enabled: hasPlan, run: () => this.sendToJdcad() },
       'to-jductcam': { label: 'To AlmostCAM', short: 'AlmostCAM', icon: 'tk-to-jductcam', enabled: hasPlan, run: () => this.sendToJductcam() },
       csv: { label: 'Export CSV…', short: 'CSV', icon: 'csv', enabled: hasSet, run: () => this.exportCsv() },
@@ -164,12 +174,13 @@ export class TakeoffApp {
   paletteCommands() {
     const WHY = { 'get-oda': 'Needs the AlmostCAD desktop app', reread: 'Open a drawing set first', compare: 'Open the revised drawing set first', next: 'Open a drawing set first', csv: 'Open a drawing set first', accept: 'Pick a row in the list first', edit: 'Pick a row in the list first (a change is accepted, not edited)', ask: 'Pick a row in the list first (a change is accepted, not asked about)', plan: 'Open a drawing set first', 'to-jdcad': 'The set has no plan view read: a plan needs its scale read, under the drawing or in the title block - or mark it with Read a Duct Plan', 'to-jductcam': 'The set has no plan view read: a plan needs its scale read, under the drawing or in the title block - or mark it with Read a Duct Plan', 'changes-csv': 'Compare the set with an earlier one first', 'prev-set': 'Open a second drawing set first', 'next-set': 'Open a second drawing set first', 'close-set': 'Open a drawing set first' };
     const out = [];
-    for (const g of RIBBON) {
+    const steps = this.stepsNow().steps;
+    for (const g of [...RIBBON, STEPS_GROUP]) {
       for (const id of g.items) {
         const c = this.commands[id];
         let ok = !c.enabled || !!c.enabled();
         const busy = this.#blocked(id);
-        const why = WHY[id];
+        const why = WHY[id] || (g === STEPS_GROUP ? steps[STEP_CMDS.indexOf(id) < 0 ? 3 : Math.min(STEP_CMDS.indexOf(id), 3)].why : '');
         out.push({ id, label: c.label, where: g.label, keys: c.keys || '', svg: icon(c.icon), enabled: ok && !busy, reason: busy ? 'AlmostTakeoff is busy: wait for it to finish' : ok ? '' : why || 'Not available right now' });
       }
     }
@@ -189,7 +200,7 @@ export class TakeoffApp {
       const c = this.commands[id];
       if (!c) return { ok: false, reason: 'AlmostTakeoff has no such command' };
       const g = RIBBON.find((x) => x.items.includes(id));
-      return pointAt(findShown(`.jp-big[data-cmd="${id}"]`), { title: c.label.replace(/…$/, ''), text: `${g ? g.label : 'The ribbon'}${c.keys ? ` · ${c.keys}` : ''}` });
+      return pointAt(findShown(`.jp-big[data-cmd="${id}"], .tk-step [data-cmd="${id}"]`), { title: c.label.replace(/…$/, ''), text: `${g ? g.label : STEP_CMDS.includes(id) ? 'The step bar' : 'The ribbon'}${c.keys ? ` · ${c.keys}` : ''}` });
     }
     return this.paletteCommands();
   }
@@ -266,14 +277,16 @@ export class TakeoffApp {
       e.preventDefault();
       panels.scrollLeft += e.deltaY;
     }, { passive: false });
+    const bar = this.#stepBar();
     const refresh = () => {
       for (const { id, el } of buttons) {
         const c = this.commands[id];
         el.disabled = this.#blocked(id) || (c.enabled ? !c.enabled() : false);
       }
+      bar.refresh();
     };
     refresh();
-    return { el: h('div.jp-ribbon', panels), refresh };
+    return { el: h('div.jp-ribbon', panels, bar.el), refresh };
   }
 
   #emptyScreen() {
@@ -1483,6 +1496,158 @@ export class TakeoffApp {
     });
   }
 
+
+  // ───────────────────────────── the step bar (round 136) ─────────────────────────────
+
+  /** Rows still to check, over every list. */
+  #toCheckCount() {
+    const S = this.cur;
+    if (!S?.model) return 0;
+    // (the bar refreshes with every ribbon refresh: counted again only when the model or the review is another)
+    const c = S._stepCount;
+    if (c && c.model === S.model && c.review === S.review) return c.n;
+    let n = 0;
+    for (const l of S.model.lists) n += countOf(l.rows, S.review).check;
+    S._stepCount = { model: S.model, review: S.review, n };
+    return n;
+  }
+
+  /** The sheets a send offers (with their devices and runs), each with whether the step bar has it picked. */
+  pickChoices() {
+    const S = this.cur;
+    if (!S?.result || !S.review) return [];
+    return withPicks(this.sendChoices(), S.review.sendPicks);
+  }
+
+  /** The same sheets without their counts (the bar needs how many, not what is on them: no designs are built for every ribbon refresh). */
+  #pickGroups() {
+    const S = this.cur;
+    if (!S?.result || !S.review) return [];
+    if (S._stepGroups?.result !== S.result) S._stepGroups = { result: S.result, groups: sheetGroups(S.result.plans).map((g, i) => ({ i, plans: g.plans, sheet: g.sheet })) };
+    return withPicks(S._stepGroups.groups, S.review.sendPicks);
+  }
+
+  /** The step bar's state now (steps.js). */
+  stepsNow() {
+    const S = this.cur;
+    const reading = S?.readBusy ? String(S.progress || S.readBusy.label?.textContent || 'Reading…').trim() : '';
+    return stepState({
+      hasSet: !!S?.model, reading, setName: S?.set?.name || '', toCheck: this.#toCheckCount(), sheets: this.#pickGroups(),
+      desktop: true, busy: !!this._busy,
+    });
+  }
+
+  /**
+   * The bar over the work area: 1 Open set - 2 Check rows (n left) - 3 Pick sheets - 4 Send to: [3D takeoff in AlmostCAD]
+   * [Auto shop drawing]. Built once; refresh() changes the words and marks in place (a focused button keeps its focus).
+   */
+  #stepBar() {
+    const mk = (cmd, id) => {
+      const c = this.commands[cmd];
+      const text = h('span.tk-step-text');
+      const b = h('button.jp-btn.small', { type: 'button', dataset: { cmd }, onclick: () => { if (b.getAttribute('aria-disabled') === 'true') toast(b.dataset.why || 'Not available yet', 'error'); else this.run(cmd); } }, ico(c.icon, 'tk-step-ico'), text);
+      return { cmd, id, b, text };
+    };
+    const bs = { open: mk('step-open', 'open'), check: mk('step-check', 'check'), pick: mk('step-pick', 'pick'), takeoff: mk('step-takeoff', 'send'), shop: mk('step-shop', 'send') };
+    const mark = (n) => h('span.tk-step-n', { 'aria-hidden': 'true' }, h('i.jd-dot'), String(n));
+    const notes = {}, states = {}, lines = {};
+    for (const id of STEP_IDS) {
+      notes[id] = h('span.tk-step-note', { id: `tk-step-note-${id}` });
+      states[id] = h('span.tk-step-state');
+      lines[id] = h('span.tk-step-line', states[id], notes[id]);
+    }
+    const li = (id, n, ...kids) => h('li.tk-step', { dataset: { step: id } }, n > 1 ? h('span.jp-st-sep', { 'aria-hidden': 'true' }) : null, h('div.tk-step-body', mark(n), h('span.tk-step-btns', ...kids), lines[id]));
+    const lis = {
+      open: li('open', 1, bs.open.b),
+      check: li('check', 2, bs.check.b),
+      pick: li('pick', 3, bs.pick.b),
+      send: li('send', 4, h('span.tk-step-to', 'Send to:'), bs.takeoff.b, bs.shop.b),
+    };
+    const el = h('div.jp-steps.tk-steps', { role: 'group', 'aria-label': 'Steps from opening a set to sending it' }, h('ol.tk-steps-list', STEP_IDS.map((id) => lis[id])));
+    const WORD = { done: 'done', current: 'current step', waiting: 'not yet' };
+    const SHOW = { done: 'Done', current: 'Current', waiting: 'Not yet' };
+    const refresh = () => {
+      const st = this.stepsNow();
+      for (const step of st.steps) {
+        const li = lis[step.id];
+        li.dataset.state = step.state;
+        if (step.state === 'current') li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+        li.querySelector('.jd-dot').className = `jd-dot${step.state === 'done' ? ' on' : step.state === 'current' ? ' busy' : ''}`;
+        const note = notes[step.id];
+        const held = this._busy && step.enabled ? 'AlmostTakeoff is busy: wait for it to finish' : ''; // a send, Ask AI or sorting holds the page
+        const noteText = held || step.note;
+        note.textContent = noteText;
+        note.title = noteText;
+        note.className = `tk-step-note${step.id === 'send' && st.sendAnyway && step.enabled && !held ? ' tk-warn' : ''}`;
+        states[step.id].textContent = SHOW[step.state];
+        const mine = step.id === 'send' ? [bs.takeoff, bs.shop] : [bs[step.id]];
+        for (const b of mine) {
+          const label = step.id === 'send' ? this.commands[b.cmd].short : step.label;
+          b.text.textContent = label;
+          const off = !step.enabled || this.#blocked(b.cmd);
+          if (off) b.b.setAttribute('aria-disabled', 'true'); else b.b.removeAttribute('aria-disabled');
+          b.b.dataset.why = held || step.why || step.note || '';
+          b.b.setAttribute('aria-describedby', note.id);
+          b.b.classList.toggle('primary', step.state === 'current' && step.enabled);
+          b.b.title = `${this.commands[b.cmd].label}${step.why && !step.enabled ? ` (${step.why})` : ''}`;
+          b.b.setAttribute('aria-label', step.id === 'send' ? `${label}, send to` : `${label}, ${WORD[step.state]}`);
+        }
+      }
+    };
+    return { el, refresh };
+  }
+
+  /** Step 3: the sheets to send (a box each), kept with the review. */
+  async pickSheets() {
+    const set = this.set;
+    const choices = this.pickChoices();
+    if (!choices.length) { toast('No plan view was read in this set: there is no sheet to pick', 'error'); return; }
+    const v = await pickSheetsDialog(choices);
+    if (!v || this.set !== set) return;
+    await this.applyPicks(v);
+  }
+
+  /** Keeps the sheets picked (the first plan view of each) with the review. */
+  async applyPicks(picks) {
+    this.review = { ...this.review, sendPicks: picks };
+    this.#saveSoon(this.cur, { quiet: true });
+    this.ribbon.refresh();
+  }
+
+  /** The sheets picked (sheetChoices groups), in the set's order. */
+  pickedGroups() {
+    return this.pickChoices().filter((c) => c.picked);
+  }
+
+  /**
+   * Step 4: the picked sheets go to AlmostCAD TAKEOFF - one takeoff each - and, for kind 'shop', each then gets its auto shop
+   * drawing (AlmostCAD builds every item and makes the drawing, one Undo step). Rows still to check never block: they go
+   * as not yet checked and the toast says how many. The sheets after the first open in designs of their own; the first
+   * asks AlmostCAD's own question when a takeoff is open there (New Design / Replace It).
+   */
+  async sendPicked(kind) {
+    const groups = this.pickedGroups();
+    if (!groups.length) { toast('Pick at least one sheet first (step 3)', 'error'); return; }
+    const left = this.#toCheckCount();
+    const shop = kind === 'shop';
+    let sent = 0, items = 0, shops = 0, last = null;
+    for (let i = 0; i < groups.length; i++) {
+      const x = await this.sendTakeoffFor(groups[i], { wait: true, newDesign: i > 0, shopDrawing: shop, text: shop ? 'Sending to AlmostCAD and making the shop drawing…' : '' });
+      if (x.refused) { toast(x.refused, 'error'); break; }
+      if (x.error) { toast(`Not sent to AlmostCAD: ${x.error}`, 'error'); break; }
+      const r = x.r || {};
+      if (r.ok === false) { toast(`AlmostCAD could not open it: ${r.error || 'no answer'}${r.file ? ` (saved as ${basename(r.file)})` : ''}`, 'error'); break; }
+      if (r.cancelled) { toast(`${x.name} was not opened: the takeoff open in AlmostCAD stays`); break; }
+      sent++; last = x; items += Number(r.items) || 0;
+      if (r.shopDrawing) shops++;
+    }
+    if (!sent) return;
+    const more = groups.length > sent ? ` (${sent} of ${groups.length} sheets: the rest were not sent)` : '';
+    const what = sent === 1 ? last.name : `${sent} sheets`;
+    const drawing = shop ? (shops ? `${shops === 1 ? ' and its shop drawing is made' : `; ${shops} shop drawings are made`}` : '; nothing was built to draw (a plan with no duct read), so no shop drawing') : '';
+    toast(`Sent ${what} to AlmostCAD TAKEOFF${drawing}${more}${left ? `: ${leftWords(left)}` : ''}`);
+  }
+
   /** The next row to check after the picked one (back: the one before), across the lists, round again at the end. */
   nextToCheck({ back = false } = {}) {
     if (!this.model) return;
@@ -1892,7 +2057,7 @@ export class TakeoffApp {
       this.ribbon?.refresh();
       this.#tabs();
     };
-    done.text = (t) => { label.textContent = t; S.progress = t; this.#tabProgress(S); };
+    done.text = (t) => { label.textContent = t; S.progress = t; this.#tabProgress(S); if (this.cur === S) this.ribbon?.refresh(); };
     done.live = () => {};
     return done;
   }
@@ -2084,7 +2249,7 @@ export class TakeoffApp {
    * (0.87.0) Sends sheet group `g` (sheetChoices) to AlmostCAD TAKEOFF - no dialog, no toast: what the person's Send and AI
    * control's send share. -> { refused } | { error } | { r (the host's answer), design, bare, name }
    */
-  async sendTakeoffFor(g) {
+  async sendTakeoffFor(g, { wait = false, newDesign = false, shopDrawing = false, text = '' } = {}) {
     const S = this.cur; // (pinned: this set's takeoff goes, whichever tab shows when the answer comes)
     const { designs } = reviewed(S.result, S.review, { file: S.set.name });
     const design = this.#sheetTakeoff(g, designs, S);
@@ -2092,7 +2257,7 @@ export class TakeoffApp {
     // over it there (round 7: the picture view's own note sent the user to TAKEOFF, and the send refused it)
     const bare = !design?.runs?.length && !design?.terminals?.length;
     if (bare && !design?.sheet) return { refused: `Nothing to send to AlmostCAD: no duct run of ${this.#sendName(g, S)} is in the takeoff` };
-    const done = this.busy('Sending to AlmostCAD TAKEOFF…');
+    const done = this.busy(text || 'Sending to AlmostCAD TAKEOFF…');
     try {
       // the air devices joined to the ducts the way TAKEOFF builds them (runouts as the diffusers' feeds)
       // (a browser has no file beside the set: the set itself goes along for its sheet - the web hub hands both over)
@@ -2102,6 +2267,7 @@ export class TakeoffApp {
       if (pdf && json.sheet) json.sheet = { ...json.sheet, file: pdf.name };
       const r = await this.host.sendTakeoff({
         setPath: S.set.path, name: this.#sendName(g, S), json,
+        ...(wait || newDesign || shopDrawing ? { wait, newDesign, shopDrawing } : {}),
         ...(this.host.isDesktop ? (pdf ? { sheetPdf: { name: pdf.name, bytes: pdf.bytes } } : {}) : { set: pdf ? { name: pdf.name, bytes: pdf.bytes } : { name: S.set.name, bytes: S.setBytes } }),
       });
       done();

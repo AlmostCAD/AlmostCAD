@@ -8,7 +8,8 @@
 //   effective(row, review)                               { status, cells, why, it }
 //   reviewed(result, review, { file })                   { result, designs }   what the sends and the CSV read
 //   review = { v: 1, engine, items: { [row id]: { s: 'accepted' | 'edited', cells?, omit?, ai?, t } },
-//              threads: { [row id]: [{ q, a, model, at }] } (Ask AI's questions and answers), sendView? }
+//              threads: { [row id]: [{ q, a, model, at }] } (Ask AI's questions and answers), sendView?,
+//              sendPicks? (the step bar's Pick Sheets: the first plan view of each sheet picked to send; none kept = every sheet) }
 import { designTakeoff, designOrigin, sizeText, lookFlag, LOOK_FLAG, sheetGroups } from '../engine/exports.js';
 import { readCells, takeoffSchedules, numOf, sizeOf, cellError } from '../engine/schedules.js';
 import { airTypesOf } from '../engine/index.js';
@@ -647,6 +648,7 @@ export function cleanReview(r, engine) {
     out.layers = { on: !!ly.on, colour: !!ly.colour, hidden: Array.isArray(ly.hidden) ? ly.hidden.filter((x) => typeof x === 'string').slice(0, 100) : [], marks };
   }
   if (r.sendView && typeof r.sendView === 'object') out.sendView = { plan: Number(r.sendView.plan) || 0 };
+  if (Array.isArray(r.sendPicks)) out.sendPicks = [...new Set(r.sendPicks.filter((n) => Number.isInteger(n) && n >= 0))].slice(0, 500);
   // (0.68.0) the plans marked on its sheets (Read a Duct Plan): page -> [{ box (sheet points), ptPerFt, scale, title, t }]
   const sp = cleanSheetPlans(r.sheetPlans);
   if (sp) out.sheetPlans = sp;
@@ -691,6 +693,10 @@ export function remapPlanItems(review, before, after) {
   };
   const out = { ...review, items: move(review.items), threads: move(review.threads) };
   if (review.sendView && to.has(review.sendView.plan)) out.sendView = { plan: to.get(review.sendView.plan) };
+  if (Array.isArray(review.sendPicks)) {
+    const kept = review.sendPicks.filter((n) => to.has(n)).map((n) => to.get(n));
+    if (kept.length || !review.sendPicks.length) out.sendPicks = kept; else delete out.sendPicks; // every pick gone with its plan view: every sheet again
+  }
   return out;
 }
 

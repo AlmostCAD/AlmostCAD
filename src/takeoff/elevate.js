@@ -14,6 +14,7 @@
 //     all: false = only runs with no height yet (a takeoff just opened); true = every run not set by hand
 //   report = { lines, crossings, drops, stuck: [{ a, b, at, why }], heights: { ceiling, structure } }
 import { offsetRun, acrossBend } from './offsets.js';
+import { applyVertOffsets } from './vertoff.js';
 import { boxAtEnd, boxAtStart, sizeArea, boxCasing, withMetal } from './job.js';
 import { RISING } from './accessories.js';
 
@@ -252,6 +253,24 @@ function crossings(A, B) {
 // ───────────────────────────── solving ─────────────────────────────
 
 /**
+ * Which of two crossing lines the drawing has over (round 136): the job's `stack` ([{ over, under (run ids), at (inches,
+ * where they cross) }], read off the plan by the takeoff engine) names the two ducts; the one for the crossing nearest
+ * `c.at` (an order with no place: anywhere), within 6 ft of it. -> 'A' | 'B' | null (not said: the heights guess as before)
+ */
+export function statedOrder(job, byRun, A, B, c) {
+  let best = null, bd = Infinity;
+  for (const h of job.stack || []) {
+    const lo = byRun.get(h.over)?.line, lu = byRun.get(h.under)?.line;
+    if (!lo || !lu || lo === lu || !((lo === A && lu === B) || (lo === B && lu === A))) continue;
+    const d = h.at && c?.at ? Math.hypot(h.at[0] - c.at[0], h.at[1] - c.at[1]) : 0;
+    if (d > 6 * FT || d >= bd) continue;
+    bd = d;
+    best = lo === A ? 'A' : 'B';
+  }
+  return best;
+}
+
+/**
  * Work out the heights. A new job comes back; `job` is not changed. Runs set by hand stay; boxes on solved lines get
  * their height (`vav.z`). The runs that were solved are marked `zAuto: true`.
  */
@@ -351,7 +370,21 @@ export function solveHeights(job0, { standards = {}, all = false, trace = false 
   for (const L of lines) visit(L);
 
   // the pairs that may cross: not a line and its own branch where the branch meets it
+  // (round 136) two lines that tee with each other (a Y, a lateral, a bullhead: the main cut at the branch), where they meet
+  const mates = (X, Y, c) => {
+    const ids = new Set(Y.parts.map((p) => p.run));
+    for (const p of X.parts) {
+      const r = runById.get(p.run);
+      for (const [w, e] of [['start', r.start], ['end', r.end]]) {
+        if (e.k !== 'tee' || !(e.with || []).some((id) => ids.has(id))) continue;
+        const q = w === 'start' ? r.pts[0] : r.pts[r.pts.length - 1];
+        if (Math.hypot(q[0] - c.at[0], q[1] - c.at[1]) < (X.segs[0].w + Y.segs[0].w) / 2 + FT) return true;
+      }
+    }
+    return false;
+  };
   const joined = (A, B, c) => {
+    if (mates(A, B, c) || mates(B, A, c)) return true;
     for (const [X, Y, sx] of [[A, B, c.sa], [B, A, c.sb]]) {
       if (X.parent?.on === Y && Math.abs(sx - X.parent.s) < (Y.segs[0].w + X.segs[0].w) / 2 + FT) return true;
     }
@@ -381,16 +414,58 @@ export function solveHeights(job0, { standards = {}, all = false, trace = false 
     return best;
   };
   const offLen = (dz, L) => offsetLength(dz, R.offsetDeg, L ? bendSize(L) : null, R.roundR);
+  // (round 136) a branch tapped on its main's top or bottom: leaves up or down from the main's face, the collar and the
+  // turn between (a rise: collar + the elbow's radius from the face to the branch's centerline)
+  const faceOfLine = (L) => {
+    if (!L.parent || L.parent.box) return null;
+    const run = runById.get(L.parts[L.parent.which === 'start' ? 0 : L.parts.length - 1].run);
+    const e = run?.[L.parent.which];
+    return e?.k === 'tap' && (e.face === 'top' || e.face === 'bottom') && !L.align ? e.face : null;
+  };
+  // the cosine of a tap's angle round a round main (null: a plain top, bottom or side)
+  const angleNz = (L) => {
+    const run = runById.get(L.parts[L.parent.which === 'start' ? 0 : L.parts.length - 1].run);
+    const e = run?.[L.parent.which];
+    const a = e?.angle;
+    if (!Number.isFinite(a) || L.parent.box || L.parent.on.segs[segAt(L.parent.on, L.parent.sOn)]?.shape !== 'round') return null;
+    const c = Math.cos(((a % 360) * Math.PI) / 180);
+    return a % 180 !== 0 && Math.abs(c) >= 0.3 ? c : null;
+  };
+  const segOf = (L) => L.segs[L.parent.which === 'start' ? 0 : L.segs.length - 1];
+  const riseOf = (L) => {
+    const g = segOf(L), d = g.shape === 'round' ? g.w : g.d;
+    return R.collar + Math.max((g.shape === 'round' ? R.roundR : R.rectR) * d, d / 2 + 1);
+  };
+  // a main with branches on its top is lowered by what they need above it (they stay under the structure)
+  const roomAbove = (L) => {
+    let need = 0;
+    for (const c of L.children) if (!c.fixed && faceOfLine(c) === 'top') need = Math.max(need, riseOf(c) + segOf(c).d / 2);
+    return need;
+  };
   // each line's base (its top), from the roots down: tight under the structure, or flush with its main where it taps
   const setBases = () => {
     for (const L of order) {
       if (L.fixed) continue;
+      const face = faceOfLine(L);
+      if (face) {
+        const b = bandAt(L.parent.on, L.parent.sOn, job);
+        const g = segOf(L);
+        L.base = face === 'top' ? b.top + riseOf(L) + g.d / 2 : b.bottom - riseOf(L) + g.d / 2;
+        // (a tap angled round a round main leaves along that radius: its collar meets the main there)
+        const nz = angleNz(L);
+        if (nz != null) { const mz = b.z, Rm = (b.top - b.bottom) / 2, Bz = mz + nz * Rm; L.base = Bz + (nz > 0 ? 1 : -1) * riseOf(L) + g.d / 2; }
+        L.startZone = null; L.endZone = null;
+        L.base = Math.min(L.base, top0 - roomAbove(L));
+        L.placed = placeLine(L);
+        continue;
+      }
       if (L.parent && !L.parent.box) {
         const P = L.parent.on;
         const b = bandAt(P, L.parent.sOn, job);
         const k = L.parent.which === 'start' ? 0 : L.segs.length - 1;
         // flush with the main's top (a box line: its box tight up, so its tap end may need an offset to land)
         L.base = L.align ? top0 : b.top;
+        L.base = Math.min(L.base, top0 - roomAbove(L));
         const want = L.base - eff(L, L.segs[k].d) / 2;
         const room = (b.top - b.bottom - L.segs[k].d) / 2;
         // a branch no deeper than its main lands on its side; a deeper one (the plan's sizes) hangs flush from its top
@@ -403,7 +478,7 @@ export function solveHeights(job0, { standards = {}, all = false, trace = false 
       } else if (L.parent?.box) {
         // a second discharge: flush with its box's top
         L.base = L.parent.on.fixed ? bandAt(L.parent.on, L.parent.sOn, job).top : refTop(L.parent.on, L.parent.sOn);
-      } else L.base = top0;
+      } else L.base = top0 - roomAbove(L);
       L.placed = placeLine(L);
     }
   };
@@ -477,6 +552,9 @@ export function solveHeights(job0, { standards = {}, all = false, trace = false 
       if (pr.swapped) stay = stay === 'A' ? 'B' : 'A';
       if (A.fixed) stay = 'A';
       if (B.fixed) stay = 'B';
+      // (round 136) the order the drawing shows - over / under as drawn, or a note's heights - is kept, not guessed
+      const said = A.fixed || B.fixed ? null : statedOrder(job, byRun, A, B, c);
+      if (said) stay = said;
       const tryDrop = (stayA) => {
         const [S, D, ss, sd, hs, hd] = stayA ? [A, B, c.sa, c.sb, c.ha, c.hb] : [B, A, c.sb, c.sa, c.hb, c.ha];
         // the one that drops is measured at its base (its own drops would make it look clear)
@@ -497,9 +575,9 @@ export function solveHeights(job0, { standards = {}, all = false, trace = false 
       };
       if (tryDrop(stay === 'A')) continue;
       const other = stay === 'A' ? B : A;
-      if (!other.fixed && tryDrop(stay !== 'A')) { pr.swapped = !pr.swapped; continue; }
+      if (!said && !other.fixed && tryDrop(stay !== 'A')) { pr.swapped = !pr.swapped; continue; }
       const [S, D] = stay === 'A' ? [A, B] : [B, A];
-      report.stuck.push({ a: S.id, b: D.id, at: c.at, why: `no room for ${D.id} under ${S.id} (nor ${S.id} under ${D.id})` });
+      report.stuck.push({ a: S.id, b: D.id, at: c.at, why: said ? `no room for ${D.id} under ${S.id}, which the drawing has over it` : `no room for ${D.id} under ${S.id} (nor ${S.id} under ${D.id})` });
     }
     // the drops each line needs, merged (two drops close together are one)
     let changed = false;
@@ -530,6 +608,8 @@ export function solveHeights(job0, { standards = {}, all = false, trace = false 
   for (const r of job.runs) if (!r.fixedZ && byRun.get(r.id) && !byRun.get(r.id).line.fixed) r.zAuto = true;
   job.heights = { ...job.heights, ceiling: job.heights?.ceiling ?? (job.heights?.exposed ? null : R.ceiling), structure: job.heights?.structure ?? R.structure };
   if (metal !== job0) for (const r of job.runs) r.segs = r.segs.map((sg) => { if (!sg.clear) return sg; const { clear, ...rest } = sg; return { ...rest, size: clear }; });
+  // (round 136) a vertical offset drawn on a round run (the ")("): the step after the heights are solved (vertoff.js)
+  applyVertOffsets(job, report);
   return { job, report };
 }
 

@@ -306,9 +306,20 @@ export function cutCasings(stretches, vavs, places) {
       const ci = out.push(casing) - 1;
       const v = vavs[q.vi];
       v.box = { x: (casing.a[0] + casing.b[0]) / 2, y: (casing.a[1] + casing.b[1]) / 2, stretch: ci, at: 'controls' };
+      // (the casing itself, so its index follows when stretches are dropped after this: `reindexBoxes`)
+      Object.defineProperty(v.box, 'cas', { value: casing, enumerable: false, writable: true });
       at = u1;
     }
     if (at < end) out.push(at === st.u0 && end === st.u1 ? st : piece(st, at, end));
   }
   return out;
+}
+
+/**
+ * Stretches are filtered after the casings are cut (turn boxes, pairs inside a wider duct): every placed box's
+ * `stretch` index must follow its casing, or the box takes another duct's direction (a VAV turned at an odd angle on a
+ * plan with ducts at other angles). A casing that was dropped leaves the box on its spot only (stretch null).
+ */
+export function reindexBoxes(stretches, vavs) {
+  for (const v of vavs || []) if (v.box?.cas) { const i = stretches.indexOf(v.box.cas); v.box.stretch = i >= 0 ? i : null; }
 }

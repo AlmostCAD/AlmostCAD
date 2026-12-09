@@ -219,6 +219,7 @@ export function fabItem(f, { shape = 'rect', kind = null } = {}) {
  */
 export function modelPieceRef(p) {
   if (!p?.run) return null;
+  if (p.tapFace) return { run: p.run, kind: 'collar', which: p.which === 'end' ? 'end' : 'start' };
   return p.kind === 'elbow' && (p.riserTurn || p.roofTop) ? { run: p.run, kind: p.dropTurn ? 'drop' : 'riser', which: p.which }
     : p.kind === 'elbow' ? { run: p.run, kind: 'elbow', vtx: p.vtx }
     : p.kind === 'transition' ? { run: p.run, kind: 'transition', vtx: p.seg }

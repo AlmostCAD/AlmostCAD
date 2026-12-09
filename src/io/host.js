@@ -35,7 +35,7 @@
  *   updateCheck({feed, channel}?) -> the same after a check (failed: true + message when it could not check); feed /
  *     channel = what Preferences > Updates shows before OK (this check only); browser: status 'off'
  *   onAutomationCall(cb)  cb({method, params}) -> Promise<{ok, result} | {ok: false, error}> (calls from the MCP bridge)
- *   onOpenTakeoff(cb)     cb(path) -> Promise<{...}>: a takeoff file JD Takeoff sent (the TAKEOFF workspace opens it)
+ *   onOpenTakeoff(cb)     cb(path, opts?) -> Promise<{...}>: a takeoff file JD Takeoff sent (the TAKEOFF workspace opens it); opts: { wait, newDesign, shopDrawing } (the step bar's send)
  *   jductcamRequest({port, method, path: '/api/...', body}) -> {ok, status, json | text, error}   (loopback JDuctCAM only)
  *   jductcamFind() -> folder holding ductcam_ui.py | null      jductcamLaunch({port}) -> {pid} (folder, Python: the saved settings)
  *   jductcamSendJob({name, doc}) -> {ok, name, opened, items_total, items_ok, ...} | {ok: false, error} (TAKEOFF's send)

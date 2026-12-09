@@ -3177,7 +3177,7 @@ export class Automation {
   // --- end c121c ---
 
   // ================================================================== the takeoff
-  async takeoff({ action = 'state', path, takeoff, part, play, page, scale, pt_per_ft, origin_pt, rotation_deg, count, speed, kinds, overwrite, item, choices, op, pieces, size, distance, value, at, point, points, which, system, ceiling, structure, keep, type, key, params, length, to, from, side, angle, pivot, units, include, quantities, schema, ports, offset, level, level_elevation, model, shown, trades, clearance, accepted, altitude_ft, temp_f, fittings, winter_outdoor_f, indoor_f, zones, walls } = {}) {
+  async takeoff({ action = 'state', path, takeoff, part, play, page, scale, pt_per_ft, origin_pt, rotation_deg, count, speed, kinds, overwrite, item, choices, op, pieces, size, distance, value, at, point, points, which, system, ceiling, structure, keep, type, key, params, length, to, from, side, angle, pivot, direction, index, units, include, quantities, schema, ports, offset, level, level_elevation, model, shown, trades, clearance, accepted, altitude_ft, temp_f, fittings, winter_outdoor_f, indoor_f, zones, walls } = {}) {
     const app = this.app;
     const w = app.takeoffWs;
     if (!w) fail('The TAKEOFF workspace is not loaded');
@@ -3317,7 +3317,7 @@ export class Automation {
       return takeoffPieces(w, item, { choices: choices === true });
     } else if (action === 'edit') {
       needJob();
-      return takeoffEdit(w, { op, pieces, size, distance, value, at, point, points, which, system, type, key, params, length, to, from, side, angle, pivot });
+      return takeoffEdit(w, { op, pieces, size, distance, value, at, point, points, which, system, type, key, params, length, to, from, side, angle, pivot, direction, index });
     } else if (action === 'heights') {
       needJob();
       const c = heightIn(ceiling, 'ceiling', app), st = heightIn(structure, 'structure', app);
@@ -6100,6 +6100,7 @@ function takeoffPieces(w, item, { choices = false } = {}) {
     if (p.kind === 'elbow') { o.angle_deg = r6((p.angle * 180) / Math.PI); o.type = p.mitered ? 'mitered' : 'radius'; }
     if (p.kind === 'transition') { o.from_size = sizeText(p.sizeA); o.to_size = sizeText(p.sizeB); if (p.offset) o.rise_in = r6(p.b[2] - p.a[2]); }
     if (p.kind === 'accessory') { o.type = p.type; if (p.short) o.short = true; }
+    if (p.tapFace) o.tap_face = p.tapFace;
     // the JDuctCAM fitting it is sent as, and what else it can be (op "fitting")
     const ch = fittingChoices(w.job, p, w.std);
     if (ch) {
@@ -6118,13 +6119,13 @@ function takeoffPieces(w, item, { choices = false } = {}) {
   const whole = kind === 'run' ? { run: item.slice(4), kind: 'line' } : refOf(null, item);
   const run = kind === 'run' ? w.job.runs.find((r) => r.id === item.slice(4)) : null;
   const own = findItem(w.job, kind, item.slice(item.indexOf(':') + 1));
-  return { item, whole, heights: run ? (run.fixedZ ? 'set by hand' : 'AlmostCAD sets them') : undefined, scope: own ? scopeOf(w.job, own) : undefined, pieces: out };
+  return { item, whole, heights: run ? (run.fixedZ ? 'set by hand' : 'AlmostCAD sets them') : undefined, vertical_offsets: run?.vert?.length ? run.vert.map((v, i) => ({ index: i + 1, at_in: v.at.map(r6), direction: v.dir || 'down (not said)', rise_in: v.rise ?? null, ...(v.rise == null ? { to_check: 'the drawing does not give the rise: built at one duct diameter - set it with edit vert_rise' } : {}) })) : undefined, scope: own ? scopeOf(w.job, own) : undefined, pieces: out };
 }
 
 /** One edit of the takeoff (one undo step), as TAKEOFF's MODIFY tools make it. */
-function takeoffEdit(w, { op, pieces, size, distance, value, at, point, points, which, system, type, key, params, length, to, from, side, angle, pivot }) {
+function takeoffEdit(w, { op, pieces, size, distance, value, at, point, points, which, system, type, key, params, length, to, from, side, angle, pivot, direction, index }) {
   const ops = ['delete', 'move', 'copy', 'size', 'length', 'angle', 'elbow_type', 'offset_angle', 'elevation', 'release_heights', 'split', 'extend', 'branch', 'system', 'scope', 'fitting', 'fitting_value', 'accessory',
-    'connect', 'disconnect', 'end', 'elbow', 'tee', 'transition', 'offset', 'flex', 'rotate', 'duct', 'replace'];
+    'connect', 'disconnect', 'end', 'elbow', 'tee', 'tap_face', 'vert_rise', 'vert_add', 'vert_remove', 'transition', 'offset', 'flex', 'rotate', 'duct', 'replace'];
   if (!ops.includes(op)) fail(`op: one of ${ops.join(', ')}`);
   const E0 = takeoffEdits;
   // a target as connect takes it: { run, point } | { run, which } | { vav, side } | { terminal } | { equipment }
@@ -6294,7 +6295,33 @@ function takeoffEdit(w, { op, pieces, size, distance, value, at, point, points, 
     const s = size ? sz() : null;
     if (type != null && !fittingSpec(type)) fail(`type: an AlmostCAM fitting (tee_rect, round_tee, rect_y_branch, round_y_branch, shoe_tap...)`);
     const L = length === undefined || length === null ? null : num(length, 'length (the branch stub, a number in inches)');
-    fn = (job) => E.addTee(job, r, p, { side: sd, size: s, angle: a, type: type || null, length: L });
+    const fc = value === 'top' || value === 'bottom' ? value : Number.isFinite(Number(value)) && value !== null && value !== '' && typeof value !== 'boolean' ? Number(value) : null;
+    if (value != null && value !== '' && value !== 'side' && fc == null) fail('value: top, bottom or side, or degrees round a round duct (which face of the duct the branch leaves)');
+    fn = (job) => E.addTee(job, r, p, { side: sd, size: s, angle: a, type: type || null, length: L, face: fc });
+  } else if (op === 'tap_face') {
+    const r = one();
+    const fv = value === 'top' || value === 'bottom' || value === 'side' ? value : value !== '' && value !== null && typeof value !== 'boolean' && Number.isFinite(Number(value)) ? Number(value) : null;
+    if (fv == null) fail('value: top, bottom or side, or degrees round a round main: 0 top, 90 left looking along its run, 180 bottom, 270 right (which face of its main the tap is on)');
+    fn = (job) => E.setTapFace(job, r, fv);
+  } else if (op === 'vert_rise' || op === 'vert_add' || op === 'vert_remove') {
+    // (round 137) the vertical offset drawn on a round run: its rise (inches; null / "" = to check) and direction (up / down)
+    const r = one();
+    const dir = direction === undefined || direction === null || direction === '' ? undefined : String(direction).toLowerCase();
+    if (dir !== undefined && dir !== 'up' && dir !== 'down') fail('direction: up or down');
+    const rv = value === undefined ? undefined : value === null || value === '' ? null : num(value, 'value (the rise, a number in inches; blank or null: to check)');
+    const ix = index === undefined || index === null ? 0 : num(index, 'index (which vertical offset of the line, 1 for the first)') - 1;
+    if (!(ix >= 0)) fail('index: 1 for the first vertical offset of the line');
+    if (op === 'vert_add') {
+      if (r.kind !== 'straight') fail('vert_add: a round straight ({ run, kind: "straight", seg }) and point');
+      const p = vec(point, 2, 'point');
+      landed = landOn(w, r.run, r.seg, p, 'point');
+      fn = (job) => E.addVertOffset(job, r, p, { rise: rv ?? null, dir: dir || 'down' });
+    } else if (op === 'vert_remove') {
+      fn = (job) => E.removeVertOffset(job, r.run, ix);
+    } else {
+      if (rv === undefined && dir === undefined) fail('vert_rise: give value (the rise in inches, null to leave it to check) and / or direction (up or down)');
+      fn = (job) => E.setVertOffset(job, r.run, { index: ix, rise: rv, dir });
+    }
   } else if (op === 'transition') {
     const r = one();
     const p = vec(point, 2, 'point');

@@ -9,7 +9,7 @@ order: 50
 ---
 # Heights
 
-Heights are not on most plans. AlmostCAD works them out: each duct line runs tight under the structure, and where two lines cross, the smaller one drops under the bigger one with a pair of offsets. A line that ends at an air device, such as a runout to a diffuser or a return branch from its grille, stays down past the crossing to its device, with one offset instead of two. You can change this at any time.
+Heights are not on most plans. AlmostCAD works them out: each duct line runs tight under the structure, and where two lines cross, the smaller one drops under the bigger one with a pair of offsets, unless the drawing shows which is on top. A line that ends at an air device, such as a runout to a diffuser or a return branch from its grille, stays down past the crossing to its device, with one offset instead of two. You can change this at any time.
 
 ## Who sets a height
 A duct line's **Heights** row in PROPERTIES says one of two things:
@@ -40,6 +40,11 @@ Boxes have the same rows. Picking several pieces together shows Bottom and Top w
 1. Pick the whole duct line ({{key:Tab}} steps up to it).
 2. Click **AlmostCAD Sets Heights**. It shows only when the line's heights were set by hand.
 3. The line runs under the structure again and drops under bigger lines where they cross.
+
+## Which duct is on top
+A takeoff read from a drawing set by AlmostTakeoff carries which duct the drawing shows on top where two cross: drawn solid across, drawn hidden, or from a bottom of duct or top of duct note. AlmostCAD keeps that order. The duct on top stays up and the other drops under it, even when the one on top is the smaller. A line set by hand still stays where you set it.
+
+Where the drawing did not say, the smaller duct goes under the bigger one, and AlmostTakeoff marked the run to check. See [Duct runs](help:tk-guide-duct-runs).
 
 ## Where the offsets go
 - An offset keeps off what is on its line: a branch tapped on it (the branch's width and 3" each side), an air device's collar or spin-in on its side, and a tee up or down in it. It goes before or after them, and lands on one only when there is no room anywhere else.

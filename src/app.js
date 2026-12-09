@@ -213,7 +213,7 @@ async function boot() {
   app.automation = new Automation(app);
   host.onAutomationCall?.((msg) => app.automation.call(msg?.method, msg?.params));
   // a takeoff JD Takeoff sent (the hub's JD Takeoff tab): the TAKEOFF workspace opens it, once the first design is in
-  host.onOpenTakeoff?.(async (path) => { await app.bootDone; return app.takeoffWs.openTakeoffPath(path); });
+  host.onOpenTakeoff?.(async (path, opts) => { await app.bootDone; return app.takeoffWs.openTakeoffPath(path, opts); });
   bindAiIndicator(app, ui);
   host.rendererReady?.();
   // the web suite's hub (src/web/webhub.js) asks every program the same few things; AlmostCAD also takes the takeoff

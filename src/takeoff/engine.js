@@ -197,7 +197,7 @@ export function materialList(job, model, { fmt = null, standards = {}, hangers =
     if (p.kind === 'straight') {
       // (a rising branch's riser: its first inches are the fitting's own branch, counted with it)
       const len = (Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1], p.b[2] - p.a[2]) - (p.stub || 0)) / 12;
-      if (len > 0.01) add('Duct', `${p.riser ? 'Riser' : p.drop ? 'Drop' : 'Straight duct'}${made(p)}`, size, len, 'ft');
+      if (len > 0.01) add('Duct', `${p.tapLeg ? `Tap leg, ${p.tapAngle != null ? `${p.tapAngle}° round the main` : `${p.tapFace} of main`}` : p.riser ? 'Riser' : p.drop ? 'Drop' : 'Straight duct'}${made(p)}`, size, len, 'ft');
     } else if (p.kind === 'joint') add('Duct', 'Joint', size, 1, 'ea');
     else if (p.kind === 'elbow') add('Fittings', `${p.mitered ? 'Mitered' : 'Radius'} elbow ${deg(p.angle ?? p.theta ?? Math.PI / 2)}°${made(p)}`, size, 1, 'ea');
     else if (p.kind === 'transition') {
@@ -218,7 +218,7 @@ export function materialList(job, model, { fmt = null, standards = {}, hangers =
     else if (p.kind === 'tee') add('Fittings', `${p.ports > 3 ? 'Cross' : 'Tee'}${made(p)}`, size, 1, 'ea');
     // (round 7: a new branch's tap on an existing main - made with the new work, set on the existing duct)
     else if (p.kind === 'collar' && p.existingTap) add('Fittings', 'Tap on existing duct', size, 1, 'ea');
-    else if (p.kind === 'collar') add(p.spinIn ? 'Flex and runouts' : 'Fittings', p.spinIn ? 'Spin-in' : 'Tap collar', size, 1, 'ea');
+    else if (p.kind === 'collar') add(p.spinIn ? 'Flex and runouts' : 'Fittings', p.spinIn ? 'Spin-in' : p.tapFace ? `Tap collar, ${p.tapAngle != null ? `${p.tapAngle}° round the main` : `${p.tapFace} of main`}${p.shoe ? ' (shoe)' : ''}` : 'Tap collar', size, 1, 'ea');
     // (round 7: dampers, access doors, attenuators in the straights - counted; one with its mark from the drawing, such
     // as MD-4, on a row of its own: the shop orders a motorized damper by its mark)
     // (a runout's own damper - made with it, auto - is the flex's Volume damper below: not counted twice)
@@ -253,7 +253,7 @@ export function materialList(job, model, { fmt = null, standards = {}, hangers =
       const t = findItem(job, 'terminal', pt.tag);
       const type = t?.type ? job.types[t.type] : null;
       const word = pt.kind === 'grille' ? `${SYSTEMS[pt.sys]?.label || ''} grille`.trim() : 'Diffuser';
-      add('Air devices', `${word}${t?.type ? ` type ${t.type}` : ''}`, [pt.face && sizeText(pt.face), type?.model].filter(Boolean).join(' '), 1, 'ea');
+      add('Air devices', `${word}${t?.type ? ` type ${t.type}` : ''}`, [pt.face && sizeText(pt.face), pt.face?.shape === 'round' && pt.neck ? `${sizeText(pt.neck)} neck` : null, type?.model].filter(Boolean).join(' '), 1, 'ea');
       // (round 7) a register or grille on its duct: the collar into the duct, its neck's size, made with the duct (the
       // shop's bottom collar under a return main, a sidewall grille's collar off a corridor main)
       if ((pt.kind === 'grille' || pt.kind === 'diffuser') && pt.collar && pt.neck) add('Fittings', 'Tap collar', sizeText(pt.neck), 1, 'ea');

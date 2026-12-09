@@ -11,6 +11,7 @@ import { buildModel, effective, newReview, reviewed, sheetChoices, fieldError, s
 import { TakeoffAutomation, takeoffGate, READING_WORDS } from '../src/jdtakeoff/ui/automation.js';
 import { paged, sheetKey } from '../src/jdtakeoff/ui/automation-answers.js';
 import { OpenSets, SetSession } from '../src/jdtakeoff/ui/sets.js';
+import { stepState, withPicks } from '../src/jdtakeoff/ui/steps.js';
 
 const FIX = (f) => new URL(`./fixtures/jdtakeoff/${f}`, import.meta.url);
 let SAMPLE = null;
@@ -45,7 +46,13 @@ async function fakeApp({ opened = true } = {}) {
     csvTextFor: () => 'a,b\r\n',
     takeoffJsonFor: () => '{"x":1}',
     jductcamJobFor: async () => ({ doc: { items: [] }, name: 'n' }),
-    sendTakeoffFor: async (g) => { calls.push(['takeoff', g.sheet]); return { r: { ok: true, file: '/sets/x.takeoff.json' }, name: 'Sample M-101' }; },
+    // (round 136: the step bar) the sheets picked, and the options a send was given
+    pickChoices: () => withPicks(app.sendChoices(), app.review?.sendPicks),
+    pickedGroups: () => app.pickChoices().filter((c) => c.picked),
+    applyPicks: async (p) => { app.review = { ...app.review, sendPicks: p }; },
+    stepsNow: () => stepState({ hasSet: true, setName: 'Sample Set.pdf', toCheck: app.model.lists.reduce((n, l) => n + l.rows.filter((r) => effective(r, app.review).status === 'check').length, 0), sheets: app.pickChoices() }),
+    sendOpts: [],
+    sendTakeoffFor: async (g, o = {}) => { calls.push(['takeoff', g.sheet]); app.sendOpts.push(o); return { r: { ok: true, file: '/sets/x.takeoff.json', ...(o.shopDrawing ? { shopDrawing: { name: 'Shop Drawing', sheets: 1 } } : {}) }, name: `Sample ${g.sheet}` }; },
     sendJductcamFor: async (g) => { calls.push(['cam', g === 'all' ? 'all' : g.sheet]); return { r: { ok: true, name: 'Job', items_total: 4, items_ok: 4 } }; },
     openPath: async (p) => { calls.push(['openPath', p]); },
     readAgain: async () => { calls.push(['readAgain']); },
@@ -398,4 +405,40 @@ test('0.118: a task running is named in every refusal (its overlay\'s words), wi
   const f = await fakeApp();
   f.app._busy = 1; f.app.busyWhat = () => 'Sorting M-101 into layers…';
   for (const a of ['accept', 'close', 'read']) assert.match(bad(await f.auto.call({ action: a, ids: ['s2:VAV-1'] })), /a task is running \("Sorting M-101 into layers…"\)\. Wait for it to end \(or ask the person to stop it: Stop or Esc\), then call again\./, a);
+});
+
+test('steps tells the step bar as the screen shows it; pick sets step 3 and send takes the picked sheets', async () => {
+  const f = await fakeApp();
+  const st = val(await f.auto.call({ action: 'steps' }));
+  assert.equal(st.steps.length, 4);
+  assert.equal(st.current_step, 'check');
+  assert.ok(st.rows_to_check > 0 && /Check Rows \(\d+ left\)/.test(st.steps[1].name));
+  assert.ok(st.sheets.length >= 1 && st.sheets.every((x) => x.picked), 'every sheet starts picked');
+  assert.match(st.send_anyway, /still to check/);
+  assert.match(bad(await f.auto.call({ action: 'pick', sheets: ['M-999'] })), /no sheet "M-999"/);
+  assert.match(bad(await f.auto.call({ action: 'pick' })), /needs sheets/);
+  const none = val(await f.auto.call({ action: 'pick', sheets: [] }));
+  assert.equal(none.sheets_picked, 0);
+  assert.equal(none.steps[3].can_press, false);
+  const one = val(await f.auto.call({ action: 'pick', sheets: ['m101'] }));
+  assert.ok(one.sheets_picked >= 1 && one.sheets.some((x) => x.picked));
+  assert.equal(val(await f.auto.call({ action: 'pick', sheets: ['all'] })).sheets_picked, st.sheets.length);
+});
+
+test('send to shop_drawing sends the takeoff and asks AlmostCAD for the shop drawing; the picked sheets go when none is named', async () => {
+  const f = await fakeApp();
+  const r = val(await f.auto.call({ action: 'send', to: 'shop_drawing', sheet: 'M-101' }));
+  assert.equal(r.sent, 'shop_drawing');
+  assert.deepEqual(r.shop_drawing, { name: 'Shop Drawing', sheets: 1 });
+  assert.equal(f.app.sendOpts.at(-1).shopDrawing, true);
+  assert.ok(r.still_to_check > 0);
+  // the sheets picked at step 3 go when no sheet is named
+  const all = val(await f.auto.call({ action: 'steps' })).sheets;
+  await f.auto.call({ action: 'pick', sheets: [all[0].sheet] });
+  const picked = f.app.pickedGroups();
+  const n0 = f.calls.length;
+  const two = val(await f.auto.call({ action: 'send', to: 'takeoff' }));
+  assert.equal(f.calls.length - n0, picked.length);
+  assert.equal(two.sent, 'takeoff');
+  if (picked.length > 1) assert.deepEqual(f.app.sendOpts.slice(-picked.length).map((o) => o.newDesign), picked.map((_, i) => i > 0), 'the sheets after the first open in designs of their own');
 });

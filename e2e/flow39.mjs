@@ -276,6 +276,34 @@ try {
   res = await ed({ op: 'rotate', pieces: [{ run: 'X', kind: 'line' }], angle: 0 });
   check(res.ok === false, `AI rotate refuses no turn at all (${res.why})`);
 
+  // ---------------------------------------------------------------- a vertical offset's rise and direction (round 137)
+  res = await ed({ op: 'duct', points: [[300, 40], [300, 240]], size: '12\u00d8', system: 'SA' });
+  check(res.ok && res.made.length === 1, `a round duct drawn for the offset (${JSON.stringify(res)})`);
+  const vid = res.made[0];
+  res = await ed({ op: 'vert_add', pieces: [{ run: vid, kind: 'straight', seg: 0 }], point: [300, 140] });
+  check(res.ok && (await run(vid)).vert?.length === 1 && (await run(vid)).vert[0].rise == null, `AI vert_add: an offset with no rise (${res.why || ''})`);
+  await ws((id) => window.jdcad.takeoffWs.mod.setPicks([{ key: `run:${id}`, ref: { run: id, kind: 'line' } }]), vid);
+  await wait(400);
+  const rowInput = (label) => ws((l) => { const r = [...document.querySelectorAll('#takeoff-props .row, #takeoff-props .sp-row, #takeoff-props label, #takeoff-props div')].find((e) => e.textContent.trim().startsWith(l) && e.querySelector('input, select')); return r ? r.querySelector('input, select') !== null : false; }, label);
+  check(await rowInput('Offset rise') && await rowInput('Offset direction'), 'PROPERTIES has the Offset rise and Offset direction rows');
+  const u1 = await undoLen();
+  await page.evaluate(() => {
+    const r = [...document.querySelectorAll('#takeoff-props div, #takeoff-props label')].find((e) => e.textContent.trim().startsWith('Offset rise') && e.querySelector('input'));
+    const i = r.querySelector('input');
+    i.focus(); i.value = '1\'-6"'; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true }));
+    i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); i.blur();
+  });
+  await wait(500);
+  check((await run(vid)).vert[0].rise === 18, `typing 1'-6" in Offset rise sets 18 in (${(await run(vid)).vert?.[0]?.rise})`);
+  check(await undoLen() === u1 + 1, `one undo step (${await undoTop()})`);
+  check(!(await call('takeoff', { action: 'problems' })).result?.problems?.some?.((p) => String(p.key).startsWith('vertrise:')), 'the check warning is gone once a rise is set');
+  await ws(() => window.jdcad.undo());
+  check((await run(vid)).vert[0].rise == null, 'Undo puts the rise back to check');
+  res = await ed({ op: 'vert_rise', pieces: [{ run: vid, kind: 'line' }], value: 12, direction: 'up' });
+  check(res.ok && (await run(vid)).vert[0].dir === 'up', 'AI vert_rise: 12 in, up');
+  res = await ed({ op: 'vert_remove', pieces: [{ run: vid, kind: 'line' }] });
+  check(res.ok && !(await run(vid)).vert, 'AI vert_remove');
+
   const errs = h.logs.filter((l) => l.startsWith('[pageerror]') || /\[error\]/.test(l));
   check(!errs.length, `no console errors${errs.length ? `: ${errs.slice(0, 3).join(' / ')}` : ''}`);
 } catch (e) {

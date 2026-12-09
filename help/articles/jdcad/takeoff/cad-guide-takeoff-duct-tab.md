@@ -23,7 +23,7 @@ TAKEOFF's **DUCT** tab has the same RECT and ROUND tools as the DUCT tab in DESI
 
 ## Place a fitting
 1. Click a tool in {{ui:TAKEOFF › DUCT}}. Its window opens with the tool's name on top.
-2. Move over the duct. Elbows, boots and caps go on a duct's end. Tees, taps and crosses go on the side of a straight. Transitions and reducers go in a straight.
+2. Move over the duct. Elbows, boots and caps go on a duct's end. Tees, taps and crosses go on the side of a straight. A tap can also go on its top or bottom: set **Leaves**. Transitions and reducers go in a straight.
 3. **Connect To** says what the pointer is on, such as `SA-15's end · 10×12`. The fitting is drawn where it would go.
 4. Click to place it. It is one step in Undo, named after the tool: `90° radius elbow on SA-15`.
 5. The tool stays on for the next one. Click **OK** to end. **Cancel** takes back everything you placed with it.
@@ -37,6 +37,8 @@ A fitting made for another shape still goes on. The duct is changed for it, and 
 | Size After | Transition / Offset, Square to Round, Round Reducer | The size after it. Blank gives 2" narrower (a reducer 2" smaller), or for a Square to Round a round about as big. |
 | Up / Down | Transition / Offset | 0 places a transition. Type a rise, with Size After blank, and an offset goes in instead. A minus goes down. Both at once is refused: place one, then the other. |
 | Branch Size | The tees, the crosses, Rect Tap Collar | Blank gives half the main's width and as deep for a rectangular tee, a round half the main for a round one, and a square about as big as that round for a tap collar. |
+| Leaves | Rect Tap Collar | Side, Top, Bottom or By click: which face of the duct the tap leaves. |
+| Angle Round | Rect Tap Collar | On round duct, the degrees round it: 0 top, 90 left, 180 bottom, 270 right. Blank uses Leaves. |
 
 The Square Throat Elbow has a square throat and a round heel. The Square Throat & Heel Elbow is square at both.
 

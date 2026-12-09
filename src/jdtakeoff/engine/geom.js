@@ -123,3 +123,29 @@ export function coverage(intervals, a0, a1) {
   }
   return covered / L;
 }
+
+/**
+ * Equipment is set square to what it sits on: a direction measured off a drawing, turned a little by pairing
+ * tolerance or an offset between two ducts' ends, snaps to the nearest of `refs` (unit vectors: the duct's direction,
+ * the sheet's axes; each taken either way round) when within `tolDeg`, exactly, with the sign nearest the measured one.
+ * Never invents an angle: nothing near gives the measured direction back (a unit drawn at 45 degrees stays so).
+ * -> a unit vector
+ */
+export function squareTo(dir, refs, tolDeg = 20) {
+  const l = Math.hypot(dir[0], dir[1]);
+  if (!(l > 1e-9)) return null;
+  const d = [dir[0] / l, dir[1] / l];
+  let best = null;
+  for (const r of refs) {
+    const rl = Math.hypot(r[0], r[1]);
+    if (!(rl > 1e-9)) continue;
+    const u = [r[0] / rl, r[1] / rl];
+    const c = d[0] * u[0] + d[1] * u[1];
+    const ang = Math.acos(Math.min(1, Math.abs(c))) * 180 / Math.PI;
+    if (ang <= tolDeg && (!best || ang < best.ang)) best = { ang, u: c >= 0 ? u : [-u[0], -u[1]] };
+  }
+  return best ? best.u : d;
+}
+
+/** The sheet's axes and its diagonals (a unit with no duct to square to: set to the sheet, or drawn at 45). */
+export const SHEET_AXES = [[1, 0], [0, 1], [Math.SQRT1_2, Math.SQRT1_2], [Math.SQRT1_2, -Math.SQRT1_2]];

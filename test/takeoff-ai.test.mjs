@@ -373,3 +373,19 @@ test('a tap line copied along its main is tapped again where the copy is, not wh
   const again = await api(o.connect);
   assert.deepEqual(again.changed, ["B-copy's start is tapped on M now (it was open)"]);
 });
+
+// round 136: a tap off the top or bottom of its duct, drawn and changed through the tools
+test('tee leaves the top or bottom of a duct (value), and tap_face moves a tap between faces', async () => {
+  const { api, refusal, w } = await loaded();
+  const tee = (value) => ({ action: 'edit', op: 'tee', pieces: [{ run: 'M', kind: 'straight', seg: 0 }], point: [50, 0], size: '8x8', ...(value ? { value } : {}) });
+  assert.match(await refusal(tee('under')), /value: top, bottom or side/);
+  const r = await api(tee('top'));
+  const id = r.made[0];
+  assert.equal(w.job.runs.find((x) => x.id === id).start.face, 'top');
+  const ref = [{ run: id, kind: 'collar', which: 'start' }];
+  await api({ action: 'edit', op: 'tap_face', pieces: ref, value: 'bottom' });
+  assert.equal(w.job.runs.find((x) => x.id === id).start.face, 'bottom');
+  await api({ action: 'edit', op: 'tap_face', pieces: ref, value: 'side' });
+  assert.equal(w.job.runs.find((x) => x.id === id).start.face, undefined);
+  assert.match(await refusal({ action: 'edit', op: 'tap_face', pieces: ref, value: 'up' }), /value: top, bottom or side/);
+});

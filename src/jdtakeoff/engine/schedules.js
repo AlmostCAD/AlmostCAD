@@ -64,6 +64,11 @@ const RULES = {
     ['pattern', /PATTERN|THROW/],
   ],
   vav: [
+    // (tk1) casing / unit dimensions, one cell (L x W x H) or a column each
+    ['dims', /DIMENSION|OVERALL|CASING|UNIT SIZE|\bL\s*X\s*W|\bW\s*X\s*L\b|\bW\s*X\s*H\b/],
+    ['len_in', /^(?:UNIT |CASING |OVERALL )?LENGTH\b/],
+    ['wid_in', /^(?:UNIT |CASING |OVERALL )?WIDTH\b/],
+    ['ht_in', /^(?:UNIT |CASING |OVERALL )?(?:HEIGHT|DEPTH)\b/],
     ['cooling_cfm_max', /(?=.*\bCFM\b|.*COOLING|.*PRIMARY)(?=.*\bMAX)/],
     ['cooling_cfm_min', /(?=.*\bCFM\b|.*COOLING|.*PRIMARY)(?=.*\bMIN)/],
     ['htg_airflow_cfm', /(HTG|HEATING).*(AIRFLOW|CFM)|(AIRFLOW|CFM).*(HTG|HEATING)/],
@@ -82,6 +87,11 @@ const RULES = {
     ['model', /\bMODEL\b/],
   ],
   fan: [
+    // (tk1) casing / unit dimensions, one cell (L x W x H) or a column each
+    ['dims', /DIMENSION|OVERALL|CASING|UNIT SIZE|\bL\s*X\s*W|\bW\s*X\s*L\b|\bW\s*X\s*H\b/],
+    ['len_in', /^(?:UNIT |CASING |OVERALL )?LENGTH\b/],
+    ['wid_in', /^(?:UNIT |CASING |OVERALL )?WIDTH\b/],
+    ['ht_in', /^(?:UNIT |CASING |OVERALL )?(?:HEIGHT|DEPTH)\b/],
     ['cfm', /\bCFM\b/],
     ['esp_in_wg', /E\.?S\.?P|STATIC|\bS\.?P\.?\b|W\.?G\.?/],
     ['fan_type', /FAN TYPE|^TYPE$/],
@@ -94,6 +104,11 @@ const RULES = {
     ['model', /\bMODEL\b/],
   ],
   rtu: [
+    // (tk1) casing / unit dimensions, one cell (L x W x H) or a column each
+    ['dims', /DIMENSION|OVERALL|CASING|UNIT SIZE|\bL\s*X\s*W|\bW\s*X\s*L\b|\bW\s*X\s*H\b/],
+    ['len_in', /^(?:UNIT |CASING |OVERALL )?LENGTH\b/],
+    ['wid_in', /^(?:UNIT |CASING |OVERALL )?WIDTH\b/],
+    ['ht_in', /^(?:UNIT |CASING |OVERALL )?(?:HEIGHT|DEPTH)\b/],
     // (round 8: "FAN DATA / CFM", "PHYSICAL DATA / CFM" - a unit's air under its group's name)
     ['max_supply_cfm', /(?=.*SUPPLY|.*\bSA\b)(?=.*\bCFM\b)(?=.*\bMAX)|^SUPPLY (AIR )?CFM$|TOTAL.*CFM|(?:^|\/ )CFM$|^AIRFLOW(?:, CFM)?$/],
     ['min_supply_cfm', /(?=.*SUPPLY|.*\bSA\b)(?=.*\bCFM\b)(?=.*\bMIN)/],
@@ -107,6 +122,11 @@ const RULES = {
     ['model', /\bMODEL\b/],
   ],
   heater: [
+    // (tk1) casing / unit dimensions, one cell (L x W x H) or a column each
+    ['dims', /DIMENSION|OVERALL|CASING|UNIT SIZE|\bL\s*X\s*W|\bW\s*X\s*L\b|\bW\s*X\s*H\b/],
+    ['len_in', /^(?:UNIT |CASING |OVERALL )?LENGTH\b/],
+    ['wid_in', /^(?:UNIT |CASING |OVERALL )?WIDTH\b/],
+    ['ht_in', /^(?:UNIT |CASING |OVERALL )?(?:HEIGHT|DEPTH)\b/],
     ['cfm', /AIRFLOW|\bCFM\b/],
     ['gpm', /\bGPM\b/],
     ['mbh', /\bMBH\b/],
@@ -115,6 +135,11 @@ const RULES = {
     ['ewt_lwt_f', /EWT|LWT/],
   ],
   split: [
+    // (tk1) casing / unit dimensions, one cell (L x W x H) or a column each
+    ['dims', /DIMENSION|OVERALL|CASING|UNIT SIZE|\bL\s*X\s*W|\bW\s*X\s*L\b|\bW\s*X\s*H\b/],
+    ['len_in', /^(?:UNIT |CASING |OVERALL )?LENGTH\b/],
+    ['wid_in', /^(?:UNIT |CASING |OVERALL )?WIDTH\b/],
+    ['ht_in', /^(?:UNIT |CASING |OVERALL )?(?:HEIGHT|DEPTH)\b/],
     ['cfm', /\bCFM\b/],
     ['cooling_btuh', /(?=.*COOLING)(?=.*BTUH)(?!.*SENS)/],
     ['heating_btuh', /(?=.*HEATING)(?=.*BTUH)/],
@@ -122,6 +147,11 @@ const RULES = {
     ['tons', /\bTONS?\b/],
   ],
   fcu: [
+    // (tk1) casing / unit dimensions, one cell (L x W x H) or a column each
+    ['dims', /DIMENSION|OVERALL|CASING|UNIT SIZE|\bL\s*X\s*W|\bW\s*X\s*L\b|\bW\s*X\s*H\b/],
+    ['len_in', /^(?:UNIT |CASING |OVERALL )?LENGTH\b/],
+    ['wid_in', /^(?:UNIT |CASING |OVERALL )?WIDTH\b/],
+    ['ht_in', /^(?:UNIT |CASING |OVERALL )?(?:HEIGHT|DEPTH)\b/],
     // ("O/A CFM" before "CFM": the outside air is its own column; norm writes the slash "O / A")
     ['min_oa_cfm', /(OUTSIDE|OUTDOOR|\bO\s*\.?\s*\/?\s*A\b\.?).*\bCFM\b|\bCFM\b.*(OUTSIDE|OUTDOOR|\bOA\b)/],
     // (a unit ventilator's NOMINAL CFM is its size; its DESIGN CFM is what it is set to)
@@ -180,6 +210,10 @@ const TYPES = {
   tons: { type: 'num', min: 0.5, max: 500 },
   kw: { type: 'num', min: 0, max: 1000 },
   hp_or_amps: { type: 'text' },
+  dims: { type: 'dims' },
+  len_in: { type: 'num', min: 2, max: 600 },
+  wid_in: { type: 'num', min: 2, max: 600 },
+  ht_in: { type: 'num', min: 2, max: 600 },
   face_in: { type: 'size' },
   neck_in: { type: 'size' },
   face_size: { type: 'size' },
@@ -209,6 +243,29 @@ export function sizeOf(text) {
   return null;
 }
 
+/**
+ * Dimensions as a schedule writes them: '36 x 20 x 12', '36"L x 20"W x 12"H', '3\'-0" x 1\'-8"', '135 x 69.5' ->
+ * { l, w, h (or null) } in inches (the first two are plan length and width, as written), or null.
+ */
+export function parseDims(text) {
+  const t = String(text ?? '').toUpperCase().replace(/[“”″]/g, '"').replace(/[’′]/g, "'");
+  const one = "(?:(\\d+(?:\\.\\d+)?)\\s*'\\s*-?\\s*(\\d+(?:\\.\\d+)?)?\\s*\"?|(\\d+(?:\\.\\d+)?)\\s*(?:\"|IN\\.?)?)\\s*[LWHD]?";
+  const re = new RegExp(`${one}\\s*[X×]\\s*${one}(?:\\s*[X×]\\s*${one})?`);
+  const m = re.exec(t);
+  if (!m) return null;
+  const val = (f, i, n) => (m[i] != null ? +m[i] * 12 + (m[i + 1] != null ? +m[i + 1] : 0) : m[n] != null ? +m[n] : null);
+  const l = val(m, 1, 3), w = val(m, 4, 6), h = val(m, 7, 9);
+  return l > 0 && w > 0 ? { l: Math.round(l * 10) / 10, w: Math.round(w * 10) / 10, h: h > 0 ? Math.round(h * 10) / 10 : null } : null;
+}
+
+/** A row's equipment size in inches, from its dimensions cell or its length / width / height cells: { l, w, h } or null. */
+export function sizeInOf(values) {
+  const d = values.dims;
+  if (d && typeof d === 'object') return { l: d.l, w: d.w, h: d.h ?? values.ht_in ?? null };
+  if (values.len_in > 0 && values.wid_in > 0) return { l: values.len_in, w: values.wid_in, h: values.ht_in ?? null };
+  return null;
+}
+
 const norm = (s) => String(s || '').toUpperCase().replace(/\s+/g, ' ').replace(/\s*\/\s*/g, ' / ').trim();
 
 /**
@@ -235,6 +292,11 @@ export function readCells(columns, cells) {
       values[col.key] = v;
       if (ty.type === 'int' && !Number.isInteger(v)) flags.push({ key: col.key, text: `${col.header}: ${text} is not a whole number` });
       if (v < ty.min || v > ty.max) flags.push({ key: col.key, text: `${col.header}: ${text} is outside ${ty.min}-${ty.max}` });
+    } else if (ty.type === 'dims') {
+      const d = parseDims(text);
+      if (!d) { flags.push({ key: col.key, text: `${col.header || col.key}: "${text}" is not dimensions (36 x 20 x 12)` }); continue; }
+      values[col.key] = d;
+      if ([d.l, d.w, d.h].some((v) => v != null && (v < 2 || v > 600))) flags.push({ key: col.key, text: `${col.header}: ${text} is outside 2-600 inches` });
     } else if (ty.type === 'size') {
       // a neck written square over round ("12x12/8"Ø": a square neck with a round collar - the round is what the runout
       // fits; round 7: a school's diffusers all read 12x12 runouts) - the round, the square kept beside it
@@ -538,7 +600,7 @@ export function takeoffSchedules(list) {
   };
   for (const s of list) {
     for (const row of s.rows) {
-      const src = { source_sheet: s.sheet, page: s.page, confidence: row.flags.length ? 'review' : 'confirmed' };
+      const src = { source_sheet: s.sheet, page: s.page, confidence: row.flags.length ? 'review' : 'confirmed', ...(['vav', 'rtu', 'fan', 'heater', 'fcu', 'uv', 'split'].includes(s.kind) && sizeInOf(row.values) ? { size_in: sizeInOf(row.values) } : {}) };
       if (s.kind === 'vav') out.vav.push({ tag: row.tag, ...pick(row, ['space_served', 'cooling_cfm_max', 'cooling_cfm_min', 'inlet_dia_in', 'hot_inlet_dia_in', 'outlet_size', 'htg_airflow_cfm', 'mbh', 'gpm', 'ewt_f', 'lwt_f', 'eat_f', 'lat_f', 'notes']), ...src });
       else if (s.kind === 'air_device') {
         const o = pick(row, ['max_cfm', 'service', 'type', 'max_nc', 'mfr', 'model', 'notes']);

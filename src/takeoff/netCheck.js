@@ -8,6 +8,7 @@
 import RULES from './fittingModel.json' with { type: 'json' };
 import { NODE_KINDS, END_KINDS, SIDE_KINDS, dist2, ref, splitRef, linked, ductLen, around, nodeKind, chainOf, runAround } from './fittingNet.js';
 import { netFromJob } from './netConvert.js';
+import { sharpTaps } from './geometry.js';
 
 /** Every connection problem in a net. Errors first make the rest moot: broken links are reported alone. */
 export function netProblems(net, { rules = RULES } = {}) {
@@ -262,7 +263,14 @@ export function verifyNet(before, after, { rules = RULES } = {}) {
     if (left.get(k) > 0) left.set(k, left.get(k) - 1);
     else added.push(p);
   }
-  return added.length ? { ok: false, why: `That would break the takeoff: ${added[0].text}`, problems: added } : { ok: true };
+  if (added.length) return { ok: false, why: `That would break the takeoff: ${added[0].text}`, problems: added };
+  // (round 136) a tap that turns back over itself past the sharpest elbow TAKEOFF builds is refused with the reason
+  try {
+    const sharpWas = new Set(sharpTaps(before).map((x) => `${x.run}:${x.which}`));
+    const sharp = sharpTaps(after).filter((x) => !sharpWas.has(`${x.run}:${x.which}`));
+    if (sharp.length) return { ok: false, why: sharp[0].text, problems: sharp };
+  } catch { /* a job geometry cannot read is the net's to refuse */ }
+  return { ok: true };
 }
 const SHOWN = new Set(['system', 'loop', 'tap-overlap', 'tap-near', 'line', 'line-name']);
 

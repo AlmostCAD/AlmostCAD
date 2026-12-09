@@ -297,7 +297,7 @@ function pictureServer(aiCfg, prefs) {
 /**
  * IPC for the JD Takeoff tab. deps: { ipcMain, app, shell, dialog, dir (its settings folder), getWc() -> its
  * webContents or null, parent() -> BrowserWindow, version, onReady(), onTitle(text), onRecent?(),
- * sendTakeoff(file) -> Promise (JDcad loads it in TAKEOFF), sendJductcam({ name, doc }) -> Promise (JDuctCAM imports
+ * sendTakeoff(file, opts?) -> Promise (JDcad loads it in TAKEOFF; opts { wait, newDesign, shopDrawing }: the step bar's send), sendJductcam({ name, doc }) -> Promise (JDuctCAM imports
  * and saves it), takeoffStd?() -> JDcad's own takeoff standards, showOpen?, showSave? }.
  */
 function register(deps) {
@@ -521,7 +521,7 @@ function register(deps) {
       return {};
     }
   });
-  handle('send:takeoff', async ({ setPath, name, json, sheetPdf } = {}) => {
+  handle('send:takeoff', async ({ setPath, name, json, sheetPdf, wait, newDesign, shopDrawing } = {}) => {
     // the takeoff goes beside the drawing set (TAKEOFF then finds its sheet next to it), else in Documents
     const set = absPath(setPath, 'send');
     const text = typeof json === 'string' ? json : JSON.stringify(json, null, 1);
@@ -543,7 +543,10 @@ function register(deps) {
       sheet = path.join(path.dirname(file), base);
       try { await writeAtomic(sheet, Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)); } catch (err) { throw new Error(`the plotted sheet could not be written beside the takeoff (${plainFsError(err)})`); }
     }
-    const r = await deps.sendTakeoff(file);
+    // (the step bar's send: AlmostCAD answers after its own question; newDesign: the 2nd sheet of a send opens in a design of its
+    // own; shopDrawing: it makes the auto shop drawing from the takeoff, as one undo step)
+    const opts = wait || newDesign || shopDrawing ? { wait: !!wait, newDesign: !!newDesign, shopDrawing: !!shopDrawing } : null;
+    const r = await deps.sendTakeoff(file, opts);
     return { file, inDocuments, ...(sheet ? { sheet } : {}), ...r };
   });
   handle('send:jductcam', async ({ name, doc, setPath } = {}) => {

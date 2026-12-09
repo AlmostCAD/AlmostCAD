@@ -13,7 +13,7 @@ Pick a piece and its PROPERTIES panel opens on the right. It tells you what the 
 
 ## Change a value
 1. Pick the piece.
-2. Click in the box and type the new value. Sizes are 16x12, 10Ø or 36x28 FO. Lengths take inches.
+2. Click in the box and type the new value. Sizes are 16x12, 10Ø or 36x28 FO. Lengths take inches. In a round duct's Size row, a bare number is its diameter: type 10 for 10Ø. On a rectangular duct a bare number is not a size.
 3. Press {{key:Enter}}. It is one step in Undo.
 4. {{key:Esc}} puts the old value back. A box that turns red did not take what you typed.
 
@@ -22,13 +22,13 @@ Closed it? Click [Properties](cmd:takeoff.props).
 ## What each piece shows
 | You pick | The panel shows | You can change |
 | --- | --- | --- |
-| A duct line | Length, Heights | Line (its name), Size (one size for the whole line), System, Takeoff, Wall (and Liner when lined), Start, End, Bottom, Top |
+| A duct line | Length, Heights | Line (its name), Size (one size for the whole line), System, Takeoff, Wall (and Liner when lined), Offset rise and Offset direction (round duct with a vertical offset), Start, End, Bottom, Top |
 | A straight | Line, System, Heights | Size, Length, Wall (and Liner when lined), Bottom, Top |
 | An elbow | Line, System, Heights | Size, Angle, Type, Wall, Height change (a riser on a corner), Bottom, Top |
 | A transition or an offset | Length, Rise or Drop, Over (an offset in plan) | Size before and after (an offset has one Size), Slope, Type, Wall, Bottom, Top |
 | An accessory | Size, and Room if the straight is too short | Mark, Type, Length, Bottom, Top. A tee up or down: Branch, Riser size or Drop size, Goes up to or Goes down to |
 | A tee or a cross | Size, Ducts on it | Nothing. Use Make It a Tap. |
-| A cap, tap, riser or drop | Line, Size, and what it taps on or goes to | End, Branch size (a tap), Type, Bottom and Outlet (a drop) |
+| A cap, tap, riser or drop | Line, Size, and what it taps on or goes to | End, Branch size (a tap), Leaves and Angle Round (a tap), Type, Bottom and Outlet (a drop) |
 | A VAV box | Heights | Tag, CFM, Inlet, Dual duct (and Hot deck inlet), Inlet duct (until a duct is on its inlet), Bottom, Top |
 | A diffuser or grille | Fed from | Tag, Type, CFM, Face, Neck; Move, Rotate, Flex, Disconnect, Delete |
 | A flex or a runout | Same as its device | Delete |
@@ -193,6 +193,24 @@ A sidewall grille or register (its schedule line says "sidewall", "S/W" or "duct
 
 ## Rotate an air device
 Pick a diffuser or grille and click **Rotate**. It turns where it is: its face and neck turn, it does not move. A grille's rectangular neck on a drop is already turned so its long side lies across the duct's end, unless you turned it by hand. A grille standing on a duct's end does not turn.
+
+## Where a tap leaves its duct
+Pick a tap, or the collar where a branch meets its main. Its **Leaves** row says which face of the main it leaves: **Side of the duct**, **Top of the duct** or **Bottom of the duct**. Pick another and the tap moves to that face. The branch's heights follow: off the top it rides above the main, off the bottom it hangs below it. A tap off the top or bottom is drawn as a collar on that face, then a turn into the branch. The material list says which face it is on.
+
+A tap that leaves the top or bottom also shows an **Angle Round** row: the degrees round the main where the tap leaves it. On a round main 0 is the top, 90 the left looking along the run, 180 the bottom and 270 the right, and any angle between works. An angle within about 17° of a side is a side tap. Clear the box to put it back on the side. On a rectangular main a tap has only a top, a bottom and its sides, so only 0 and 180 are taken and any other angle is refused: "An angle round the duct is for round duct: a rectangular duct has a top, a bottom and its sides".
+
+A shoe tap on a top or bottom face leans 45° toward its branch. A round collar can go on the top of a rectangular main.
+
+When the drawing did not say whether a branch leaves the top or the bottom of its main (a branch that elbows up or down into the main with no UP or DN in its label), AlmostTakeoff guessed. PROPERTIES says "Guessed: the plan does not say whether SA-2 leaves the top or the bottom of SA-1. Pick Leaves to settle it." CHECK lists it as a warning: "SA-2 taps the bottom of SA-1 (guessed)". Set **Leaves** when you know, and the guess is cleared.
+
+## A vertical offset on round duct
+A round duct line that has a vertical offset (the )( the drawing shows) has two more rows in PROPERTIES, on the line and on the straight it is on:
+- **Offset rise**: the rise in feet and inches, such as 1'-6". Blank means the drawing gave none: the offset is built at one duct diameter and CHECK lists it ("has a vertical offset with no rise given").
+- **Offset direction**: **Up** or **Down**.
+
+Type a rise and the heights are worked out again with it, and the CHECK warning goes away. It is one Undo step and is kept when you save and open the takeoff. With more than one offset on a line the rows are numbered.
+
+Pick a straight of a round duct and click **Add Vertical Offset**, then click where it goes. **Remove Vertical Offset** takes one off. A line with its heights set by hand has to be handed back first (**AlmostCAD Sets Heights**).
 
 ## Make It a Tee, Make It a Tap
 - Pick a tap, or the branch's whole line, and click **Make It a Tee**. The main is cut at the tap and a tee put in.

@@ -28,7 +28,7 @@
  *   onRecoveryRequest(cb)   cb('now' | 'discard'): write the recovery copy now (another tab shows) / take it away (closed
  *                           with Don't Save)
  *   onAutomationCall(cb)    cb({method, params}) -> promise of {ok, result} | {ok: false, error}: a tool call from the MCP bridge
- *   onOpenTakeoff(cb)       cb(path) -> promise of what was opened: a takeoff JD Takeoff sent (TAKEOFF opens it)
+ *   onOpenTakeoff(cb)       cb(path, opts?) -> promise of what was opened: a takeoff JD Takeoff sent (TAKEOFF opens it); opts: { wait, newDesign, shopDrawing }
  *   onCadDownload(cb)       cb({path, name, size, mtime}): a STEP / zip finished downloading (while the folder is watched)
  * rendererReady()           tell main the page is up; it then delivers queued open-file events and may ask the above
  * bootProgress(text, f)     start-up progress (0..1) for the hub's loading screen
@@ -115,7 +115,8 @@ ipcRenderer.on('host:open-takeoff', (_e, id, p) => {
     return;
   }
   Promise.resolve()
-    .then(() => h(String(p || '')))
+    // (a plain path, or { file, opts } when the send carries the step bar's options: wait, newDesign, shopDrawing)
+    .then(() => (p && typeof p === 'object' ? h(String(p.file || ''), p.opts && typeof p.opts === 'object' ? p.opts : {}) : h(String(p || ''))))
     .then((v) => ipcRenderer.send('host:reply', { id, value: v && typeof v === 'object' ? v : {} }))
     .catch((err) => ipcRenderer.send('host:reply', { id, error: String((err && err.message) || err) }));
 });

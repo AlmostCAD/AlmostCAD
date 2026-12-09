@@ -8643,6 +8643,51 @@
     "tip": "",
     "words": [],
     "icon": ""
+   },
+   {
+    "id": "step-open",
+    "label": "Step 1: Open Set…",
+    "where": "STEPS",
+    "keys": "",
+    "tip": "",
+    "words": [],
+    "icon": ""
+   },
+   {
+    "id": "step-check",
+    "label": "Step 2: Check Rows",
+    "where": "STEPS",
+    "keys": "",
+    "tip": "",
+    "words": [],
+    "icon": ""
+   },
+   {
+    "id": "step-pick",
+    "label": "Step 3: Pick Sheets…",
+    "where": "STEPS",
+    "keys": "",
+    "tip": "",
+    "words": [],
+    "icon": ""
+   },
+   {
+    "id": "step-takeoff",
+    "label": "Step 4: Send to 3D Takeoff in AlmostCAD",
+    "where": "STEPS",
+    "keys": "",
+    "tip": "",
+    "words": [],
+    "icon": ""
+   },
+   {
+    "id": "step-shop",
+    "label": "Step 4: Send to Auto Shop Drawing",
+    "where": "STEPS",
+    "keys": "",
+    "tip": "",
+    "words": [],
+    "icon": ""
    }
   ],
   "jdpdf": [

@@ -17,9 +17,13 @@ import { pageTables } from './grid.js';
 import { readSchedule, headersOf, takeoffSchedules } from './schedules.js';
 import { readPlan } from './plan.js';
 import { ductSegs, penLabelSupport, symbolPenSegs, wallsOf, pairWalls, stretchesOf, labelStretches, sizeLabelsOf, sizeLabel, leaveOutUnits, leaderOfLabel, labelLeaders, onLeaders, anyLeaderEnd, scaleFromLabels } from './ducts.js';
+import { elevNotes } from './fittings.js';
+import { vertOffsetsOf } from './vertoffsets.js';
+import { crossingsOf } from './crossings.js';
 import { linkStretches, carrySizes, chainRuns, markVavs, dropOverCasings } from './ductgraph.js';
 import { SegIndex } from './geom.js';
-import { placeVavBoxes, cutCasings } from './vavbox.js';
+import { placeVavBoxes, cutCasings, reindexBoxes } from './vavbox.js';
+import { growShape, trimFlex, extendOverHatch, growOuterShape, boxAroundPoint } from './unitbox.js';
 import { readMarks, dampersInRunouts } from './marks.js';
 import { ductSpec } from './spec.js';
 import { endSymbol, roundRisers, existingAt, existingAcross } from './endsymbols.js';
@@ -63,7 +67,7 @@ export function airTypesOf(schedules) {
       const service = /EXHAUST/.test(svc) && !/RETURN/.test(svc) ? 'EA' : /RETURN|TRANSFER|EXHAUST/.test(svc) ? 'RA' : 'SA';
       const face = r.values.face_in, neck = r.values.neck_in;
       out[r.tag] = {
-        service, type: r.cells.type || '', faceIn: face ? { w: face.w, d: face.d } : null,
+        service, type: r.cells.type || '', faceIn: face ? { w: face.w, d: face.d, ...(face.shape === 'round' && /[ØøΦ]|\bDIA|\bROUND\b|\bRD\b/i.test(String(r.cells.face_in || '')) ? { round: true } : {}) } : null,
         neckIn: neck?.shape === 'round' ? neck.w : null, neck: neck || null, maxCfm: r.values.max_cfm ?? null,
         mfr: r.cells.mfr || '', model: r.cells.model || '', schedule: s.sheet,
       };
@@ -325,6 +329,43 @@ export function readDucts(page, plan, { ptPerFt, vavInlets = new Map(), vavHot =
   stretches = leaveOutUnits(stretches, unitTagLines, ptPerFt, units, unitShapes);
   // (round 8) a unit drawn as a closed box with its tag written beside it, no leader (a fan coil's tag past its end)
   stretches = unitsBeside(stretches, unitTagLines, ptPerFt, units, unitShapes);
+  // (tk1) an air handler's tag written inside its outline, the outline too wide to pair as a duct's walls: the smallest
+  // closed rectangle round the tag
+  if (plan.index) {
+    for (const l of unitTagLines) {
+      const t = String(l.t || '').trim();
+      if (!/^(AHU|MAU|DOAS|ERV|HRV|OAU)-/.test(t) || l.at || units.includes(t) || unitShapes.some((u) => u.tag === t)) continue;
+      const at = [(l.x0 + l.x1) / 2, (l.y0 + l.y1) / 2], R = 42 * ptPerFt;
+      const box = boxAroundPoint(plan.index.query(at[0] - R, at[1] - R, at[0] + R, at[1] + R).map((k) => plan.segs[k]), at, ptPerFt);
+      if (!box) continue;
+      const w = box.y1 - box.y0, len = box.x1 - box.x0, mid = (box.y0 + box.y1) / 2;
+      units.push(t);
+      unitShapes.push({ tag: t, a: [box.x0, mid], b: [box.x1, mid], dir: [1, 0], nrm: [0, 1], u0: box.x0, u1: box.x1, rho: mid, dPt: w, wIn: (w / ptPerFt) * 12, tagBox: true });
+      void len;
+    }
+  }
+  // (tk1) a unit drawn as nested rectangles was paired at its innermost (a fan drawn as three squares read as the
+  // smallest): its box is the outermost rectangle that closes round it, a few inches at a time. Its shape, and the
+  // unsized pieces a unit's outline may turn out to be (`st.grow`, used when the takeoff names one a unit)
+  if (plan.index) {
+    const nearOf = (u) => {
+      const r = u.dPt / 2 + 0.6 * ptPerFt, x = [Math.min(u.a[0], u.b[0]) - r, Math.max(u.a[0], u.b[0]) + r], y = [Math.min(u.a[1], u.b[1]) - r, Math.max(u.a[1], u.b[1]) + r];
+      return plan.index.query(x[0], y[0], x[1], y[1]).map((k) => plan.segs[k]);
+    };
+    // (kept apart from the shape's own ends: what ducts end on is found by those; the measured box is for the size)
+    unitShapes.forEach((u, i) => {
+      // (a packaged unit's sections: the outer outline is the unit, up to 4 ft out of the section the reading paired)
+      const packaged = /^(AHU|RTU|ACU|MAU|DOAS|ERV|HRV|OAU|HP|AC)-/i.test(u.tag);
+      const wide = packaged ? { ...u, ...(() => { const r = u.dPt / 2 + 4.2 * ptPerFt, x = [Math.min(u.a[0], u.b[0]) - r, Math.max(u.a[0], u.b[0]) + r], y = [Math.min(u.a[1], u.b[1]) - r, Math.max(u.a[1], u.b[1]) + r]; return { _near: plan.index.query(x[0], y[0], x[1], y[1]).map((k) => plan.segs[k]) }; })() } : null;
+      const near = nearOf(u), g = packaged ? growOuterShape(u, wide._near, ptPerFt) : growShape(trimFlex(u, near, ptPerFt), near, ptPerFt);
+      if (g.grown || g.trimmed) unitShapes[i] = { ...u, fit: { u0: g.u0, u1: g.u1, rho: g.rho, dPt: g.dPt, wIn: g.wIn, a: g.a, b: g.b } };
+    });
+    for (const st of stretches) {
+      if (st.size || st.vav || st.label || st.u1 - st.u0 > 25 * ptPerFt || st.dPt > 12 * ptPerFt) continue;
+      const near = nearOf(st), g = growShape(trimFlex(st, near, ptPerFt), near, ptPerFt);
+      if (g.grown || g.trimmed) st.grow = { u0: g.u0, u1: g.u1, rho: g.rho, dPt: g.dPt, wIn: g.wIn, a: g.a, b: g.b };
+    }
+  }
   // (round 8) a VAV box's tag with a leader: the box is where the leader ends, not by the tag (a dual duct box's tag
   // written feet off it, its leader to the casing's side)
   if (plan.index) {
@@ -370,10 +411,21 @@ export function readDucts(page, plan, { ptPerFt, vavInlets = new Map(), vavHot =
   const crop = cropEdges(plan.segs || [], region, segs);
   // the round risers drawn on the view (a branch elbows into one)
   const risers = plan.index ? roundRisers({ segs: plan.segs, index: plan.index, paths: page.pg.paths }, region, { ductPen: width ?? 1.2 }) : [];
+  reindexBoxes(stretches, plan.vavs);
+  // (tk1) a placed box's casing measured with its hatched reheat coil, at this view's scale: { l, w } inches
+  if (plan.index) {
+    for (const v of plan.vavs) {
+      const cs = v.box?.at === 'controls' && v.box.stretch != null ? stretches[v.box.stretch] : null;
+      if (!cs) continue;
+      const r = cs.dPt / 2 + 3.2 * ptPerFt, x = [Math.min(cs.a[0], cs.b[0]) - r, Math.max(cs.a[0], cs.b[0]) + r], y = [Math.min(cs.a[1], cs.b[1]) - r, Math.max(cs.a[1], cs.b[1]) + r];
+      const g = extendOverHatch(cs, plan.index.query(x[0], y[0], x[1], y[1]).map((k) => plan.segs[k]), ptPerFt);
+      v.casingFit = { l: Math.round(((g.u1 - g.u0) / ptPerFt) * 12), w: Math.round((cs.dPt / ptPerFt) * 12), hatch: !!g.extended };
+    }
+  }
   markVavs(stretches, rest, { ptPerFt, inlets: vavInlets, hot: vavHot });
   // (round 8) the other lines a box is drawn with lying over its casing, along it (its side boxes', its controls'): not
   // ducts - a dual duct terminal's casing came with a narrower pair over it, read as duct its two inlets ran through
-  stretches = dropOverCasings(stretches, rest, ptPerFt);
+  stretches = dropOverCasings(stretches, plan.vavs, ptPerFt);
   const { links, endLink } = linkStretches(stretches, { devices: plan.devices, vavs: [], boxless: rest, vavInlets, segs, index, ptPerFt, symbols, lines: plan.index ? { segs: plan.segs, index: plan.index, paths: page.pg.paths } : null, risers, crop });
   // a cabinet: a unit ventilator or a fan coil drawn in the duct's pen as a long closed box (notduct.js cabinetsOf).
   // (round 8) One with a unit's tag written beside it - a wall unit with its tag under it and no leader, a mini split's
@@ -390,6 +442,10 @@ export function readDucts(page, plan, { ptPerFt, vavInlets = new Map(), vavHot =
     nd.out.push({ kind: 'unit', why: tag ? 'tagged' : 'cabinet', text: tag || '', a: st.a.slice(), b: st.b.slice(), dPt: st.dPt, wIn: st.wIn });
   }
   carrySizes(stretches, links);
+  // where one duct crosses another and which is drawn on top (crossings.js)
+  const crossings = crossingsOf(stretches, { segs, index, lines: plan.index ? { segs: plan.segs, index: plan.index, paths: page.pg.paths } : null });
+  // the ')(' of a vertical offset on round duct (vertoffsets.js): where it is; the rise the drawing does not give
+  const vertOffsets = plan.index ? vertOffsetsOf(stretches, { segs: plan.segs, index: plan.index, paths: page.pg.paths, ductPen: width ?? 1.2 }) : [];
   const runs = chainRuns(stretches, links, endLink);
   stretches.forEach((s, i) => { s.id = `s${i + 1}`; });
   // (round 7, a renovation) a new duct's free end where existing duct carries on, drawn lighter: it meets existing duct
@@ -441,7 +497,7 @@ export function readDucts(page, plan, { ptPerFt, vavInlets = new Map(), vavHot =
   // (0.119.0) the louvers its notes name, and where each note's leader ends: a duct ending at one is outside air (an
   // intake: the plain louver, "OSA INTAKE LOUVER"), relief or exhaust ("RELIEF LOUVER", "EXHAUST LOUVER") - a plan whose
   // ducts carry no system read its louver plenums as supply
-  return { stretches, links, runs, labels, ductWidth: width, vavPlaces, equipment, unitBoxes: units, unitShapes, notDuct: nd.out, louvers, ...(picture ? { picture: true, freeTags } : {}) };
+  return { stretches, links, runs, labels, ductWidth: width, vavPlaces, equipment, elevNotes: elevNotes(viewLines), crossings, vertOffsets, unitBoxes: units, unitShapes, notDuct: nd.out, louvers, ...(picture ? { picture: true, freeTags } : {}) };
 }
 
 // (round 7: an enlarged plan - a mechanical room at 1/2" - is read too, so it can be sent to TAKEOFF and finished there;

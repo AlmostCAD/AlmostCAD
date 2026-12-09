@@ -115,7 +115,7 @@ export const ADD_TILES = [
   { value: 'hood', group: 'end', label: 'Hood / cowl', icon: 'duct-hood', rows: [], shapes: all3({ rect: ['pyramid_hood', 'canopy_hood', 'twin_roof_hood', 'cowl_rect', 'weather_skirt'] }) },
   { value: 'plate', group: 'end', label: 'Screen / wall plate', icon: 'duct-plate', rows: [], shapes: all3({ rect: ['screen_frame', 'branch_plate'], round: ['box_on_round', 'tap_plate'] }) },
   { value: 'curb', group: 'end', label: 'Curb / adapter', icon: 'duct-cap', rows: [], shapes: all3({ rect: ['curb', 'curb_adapter'] }) },
-  { value: 'tap', group: 'branch', label: 'Tap / spin-in', icon: 'duct-tap', rows: ['bsize'], shapes: all3(TAP_BY_MAIN) },
+  { value: 'tap', group: 'branch', label: 'Tap / spin-in', icon: 'duct-tap', rows: ['bsize', 'face', 'tapangle'], shapes: all3(TAP_BY_MAIN) },
   { value: 'tee', group: 'branch', label: 'Tee', icon: 'duct-tee', rows: ['bsize'], shapes: all3(TEE_TYPES.tee) },
   { value: 'y', group: 'branch', label: 'Y / lateral', icon: 'duct-wye', rows: ['bsize'], shapes: all3(TEE_TYPES.y) },
   { value: 'cross', group: 'branch', label: 'Cross', icon: 'duct-cross', rows: ['bsize'], shapes: all3(TEE_TYPES.cross) },
@@ -344,6 +344,13 @@ export const placeMethods = {
     const run = this.job.runs.find((r) => r.id === hit.ref.run);
     return run ? { ref: { run: run.id, kind: hit.ref.kind, seg: hit.ref.seg }, point: [hit.point[0], hit.point[1]], at: hit.point, run } : null;
   },
+  /** Which face of a straight a 3D click is on: 'top' / 'bottom' when it is on that face (the duct's solved height), else null (its side). */
+  faceClicked(run, seg, z) {
+    const s = run.segs?.[seg];
+    if (!s || !Number.isFinite(z) || !Number.isFinite(s.z)) return null;
+    const h = s.size.d / 2;
+    return z >= s.z + h - 1 ? 'top' : z <= s.z - h + 1 ? 'bottom' : null;
+  },
   /** Which side of a straight's run a plan point is: +1 left, -1 right. */
   sideOf(run, seg, p) {
     const a = run.pts[seg], b = run.pts[seg + 1];
@@ -380,6 +387,9 @@ export const placeMethods = {
     const fEnd = dlg.dropdown('etype', 'End', Object.entries(END_WORDS).map(([v, l]) => ({ value: v, label: l })), 'cap');
     const fLegs = dlg.seg('legs', 'Legs', [{ value: '2', label: '2' }, { value: '3', label: '3' }], '2');
     const fAngle = dlg.seg('angle', 'Angle', [{ value: '45', label: '45°' }, { value: '90', label: '90°' }], '45');
+    // (round 136: a tap leaves the side of its duct, or its top or bottom; Click: the face the click is on in 3D)
+    const fFace = dlg.seg('face', 'Leaves', [{ value: 'side', label: 'Side' }, { value: 'top', label: 'Top' }, { value: 'bottom', label: 'Bottom' }, { value: 'click', label: 'By click' }], 'side');
+    const fTapAngle = dlg.text('tapangle', rowWord('Angle round', 'Angle Round'), '', { placeholder: 'round duct only: 0 top, 90 left, 180 bottom, 270 right (blank: Leaves)' });
     const fBSize = dlg.text('bsize', rowWord('Branch size', 'Branch Size'), '', { placeholder: 'a round half the main' });
     const fTSize = dlg.text('tsize', rowWord('Size after', 'Size After'), '', { placeholder: 'by the Type: 2" narrower, a round as big' });
     const fRise = dlg.value('rise', rowWord('Up / down', 'Up / Down'), { kind: 'length', expr: preset?.rise || '6 in' });
@@ -452,7 +462,7 @@ export const placeMethods = {
     };
     const syncRows = () => {
       const rows = preset?.rows || cur.rows;
-      for (const id of ['turn', 'etype', 'legs', 'angle', 'bsize', 'tsize', 'rise', 'rsize', 'upto']) dlg.show(id, rows.includes(id));
+      for (const id of ['turn', 'etype', 'legs', 'angle', 'face', 'tapangle', 'bsize', 'tsize', 'rise', 'rsize', 'upto']) dlg.show(id, rows.includes(id));
       const dn = cur.value === 'down';
       relabel(fRSize, dn ? 'Drop size' : 'Riser size', dn ? 'Drop Size' : 'Riser Size', dn ? 'across x along: 14x14, or 6Ø' : 'across x along: 12x24, or 6Ø');
       relabel(fUpTo, dn ? 'Goes down to' : 'Goes up to', dn ? 'Goes Down To' : 'Goes Up To', dn ? 'the unit: AHU-3 (blank: none)' : 'the unit: RTU-1 (blank: none)');
@@ -625,8 +635,12 @@ export const placeMethods = {
         const half = 24 + br.w / 2 + 6;
         const where = { label: `${nameOf(type)} on ${s.run.id}${made}`, mark: [s.at], picks: lines, conn };
         if (k === 'tap') {
+          let face = fFace.value === 'top' || fFace.value === 'bottom' ? fFace.value : fFace.value === 'click' ? this.faceClicked(s.run, s.ref.seg, s.at[2]) : null;
+          const ta = fTapAngle.value.trim();
+          if (ta) { if (!Number.isFinite(Number(ta))) return { why: `"${ta}" is not an angle: degrees round the duct, 0 top, 90 left, 180 bottom, 270 right` }; face = Number(ta); }
+          if (face != null) where.label += typeof face === 'number' ? ` (${face}° round the duct)` : ` (${face} of the duct)`;
           return { ...where, fn: around(half, (j, ref, pt) => {
-            const res = addTee(j, ref, pt, { side, size: bs, angle: 90 });
+            const res = addTee(j, ref, pt, { side, size: bs, angle: 90, face });
             if (res.ok && !['round_collar', 'rect_tap'].includes(type)) { const ft = setFittingType(j, { run: res.made[0], kind: 'collar', which: 'start' }, type); if (!ft.ok) return ft; }
             return res;
           }), fabRef: (res) => (res.made?.[0] ? { run: res.made[0], kind: 'collar', which: 'start' } : null) };

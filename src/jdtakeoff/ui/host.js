@@ -117,10 +117,10 @@ function browserHost() {
     aiSetEval: DESKTOP_ONLY('Scoring the AI'),
     async aiCancel() { return false; },
     pathForFile() { return null; },
-    async sendTakeoff({ name, json, set } = {}) {
+    async sendTakeoff({ name, json, set, wait, newDesign, shopDrawing } = {}) {
       const h = hub();
       if (!h) throw new Error('Sending to AlmostCAD needs the AlmostCAD desktop app or the web suite');
-      return h.sendTakeoff({ name, json, set });
+      return h.sendTakeoff({ name, json, set, wait, newDesign, shopDrawing });
     },
     sendJductcam: DESKTOP_ONLY('Sending to AlmostCAM'),
     async appInfo() { return { version: web ? String(globalThis.__ALMOST_WEB_VERSION__ || '') : '', platform: 'browser', host: 'browser' }; },

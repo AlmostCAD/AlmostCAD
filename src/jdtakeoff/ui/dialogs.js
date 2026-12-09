@@ -1,6 +1,6 @@
 // The JD Takeoff page's dialogs, through JD PDF's kit (dialog, row, check): Edit a Row (what was read, changed by
 // hand), Ask AI (the AI on this PC reads the row from a picture of the sheet; its answer is only a suggestion) and
-// Which Plan View (what a send takes).
+// Which Plan View (what a send takes) and Pick Sheets (the step bar's step 3: the sheets a send takes).
 import { h, dialog, row as field, check, fmtDate } from '@jdpdf/ui/dom.js';
 import { effective, SYSTEMS, countWords, isGlyphRow, fieldError } from './model.js';
 import { askMessages, endWords } from './askstream.js';
@@ -76,6 +76,27 @@ export async function planViewDialog(choices, { title = 'Which Sheet', verb = 'S
   });
   if (!v) return null;
   return sel.value === 'all' ? 'all' : Number(sel.value);
+}
+
+/**
+ * Pick Sheets (the step bar's step 3): a box for each sheet the reader found plan views on (sheetChoices with `picked`),
+ * with its plan views, devices and runs; Select All / Select None. -> the first plan view of each sheet picked, as the
+ * review keeps them ([] when none: the window will not close on none) | null (cancelled)
+ */
+export async function pickSheetsDialog(choices) {
+  const boxes = choices.map((c) => ({ c, ...check(h('span', c.label, h('small', ` - ${countWords(c.devices, 'device')}, ${countWords(c.runs, 'run')}`)), c.picked !== false) }));
+  const all = (on) => { for (const b of boxes) b.input.checked = on; };
+  const v = await dialog({
+    title: 'Pick Sheets', width: 560,
+    body: h('div.jp-form',
+      h('div.jp-dlg-text', 'The sheets to send. Each sheet is one takeoff: its plan views together, where they are drawn. A view drawn at another scale is a takeoff of its own.'),
+      h('div.jp-inline', h('button.jp-btn.small', { type: 'button', onclick: () => all(true) }, 'Select All'), h('button.jp-btn.small', { type: 'button', onclick: () => all(false) }, 'Select None')),
+      ...boxes.map((b) => b.el)),
+    buttons: [{ label: 'Pick', value: true, primary: true }, { label: 'Cancel', value: null }],
+    validate: () => (boxes.some((b) => b.input.checked) ? null : 'Pick at least one sheet'),
+  });
+  if (!v) return null;
+  return boxes.filter((b) => b.input.checked).map((b) => b.c.plans[0]);
 }
 
 /** (0.68.0) The scales a plan marked by hand is read at: an architect's scale of a foot, 1/16" to 1/2" (points per foot). */

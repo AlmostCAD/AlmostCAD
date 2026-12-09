@@ -24,7 +24,8 @@
  *   aiModels() aiAsk({id, model, messages, schema, maxTokens, onChunk?}) aiCancel(id)   the local AI helper (LM Studio on this PC);
  *                    with onChunk({text, thinking}) the words come as written, and the result says how it ended (ended: done | idle | stopped | cut)
  *   pathForFile(file) -> the path of a file dropped on the page (or null)
- *   sendTakeoff({setPath, name, json, sheetPdf?}) -> {file, sheet?, ok, ...}   JDcad opens it in TAKEOFF (sheetPdf: a
+ *   sendTakeoff({setPath, name, json, sheetPdf?, wait?, newDesign?, shopDrawing?}) -> {file, sheet?, ok, ...}   JDcad opens it in TAKEOFF (the step bar's
+ *                                                        options: wait for AlmostCAD's question, a design of its own, then the auto shop drawing; sheetPdf: a
  *                                                        DXF's plotted sheet {name, bytes}, written beside the takeoff)
  *   sendJductcam({name, doc, setPath}) -> {ok, name, ...} | {ok: false, error, file}
  *   appInfo() showItemInFolder(path) setTitle(text)

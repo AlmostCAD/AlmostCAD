@@ -12,6 +12,7 @@
 //           fmt { long, short } (lengths in the words; default ft-in to the half inch), linked (0.94.0: the other trades'
 //           models shown, clash.js clashesOf's models), clash ({ clearance, accepted: [clash keys] }), cache (a Map
 //           kept between runs: a box checked before against a model is not checked again) }
+import { acrossBend } from './offsets.js';
 import { itemKey, sizeArea, sizeText, boxAtEnd, boxAtStart, boxInlets, roomOf, roomAt, scheduleRow, ROOF_TOPS } from './job.js';
 import { RISING, VOLUME_DAMPERS } from './accessories.js';
 import { fittingLabelOf } from '../duct/jdfittings.js';
@@ -246,6 +247,19 @@ export function runChecks(job, model, { built = null, complete = true, standards
   if (want('connection')) {
     connections(job, model, { has, complete, runs, add, standards, L, S });
     for (const p of connectionProblems(job)) if (p.items.every(has)) add(p);   // the fitting net's: systems joined, taps on fittings, the guesses made when it opened
+  }
+  // (round 136) a tap off a main's top or bottom that the plan did not say (the reader guessed): to check, not silent
+  if (want('connection')) for (const r of job.runs) for (const w of ['start', 'end']) {
+    const e = r[w];
+    if (e?.k === 'tap' && e.guess && (e.face === 'top' || e.face === 'bottom') && has(itemKey('run', r.id))) add({ key: `tapface:${r.id}:${w}`, kind: 'connection', sev: 'warn', text: `${r.id} taps the ${e.face} of ${e.on} (guessed)`, sub: 'The plan does not say whether it leaves the top or the bottom: pick Top or Bottom in its PROPERTIES (Leaves) when you know', items: [itemKey('run', r.id)] });
+  }
+  // (round 137) a vertical offset whose rise the drawing does not give: built at one duct diameter until someone sets it
+  if (want('connection')) for (const r of job.runs) {
+    if (r.leftOut || !has(itemKey('run', r.id))) continue;
+    (r.vert || []).forEach((v, i) => {
+      if (v.rise != null) return;
+      add({ key: `vertrise:${r.id}:${i}`, kind: 'connection', sev: 'warn', text: `${r.id} has a vertical offset with no rise given (built at ${S(Math.round(acrossBend(r.segs[0].size)))})`, sub: 'The drawing does not give the rise - to check: type it in PROPERTIES (Offset rise) and pick Up or Down (Offset direction)', items: [itemKey('run', r.id)] });
+    });
   }
   const roomCeilings = !job.heights?.exposed && job.rooms.some((r) => r.ceiling > 0);
   if (want('ceiling') && (ceiling != null || structure != null || roomCeilings)) ceilingCheck(job, model, { ceiling, structure, add, standards, L, S, job });   // as kindsRun says

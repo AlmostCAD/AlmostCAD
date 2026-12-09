@@ -4,7 +4,7 @@ area: READ
 kind: start
 commands: []
 keywords: [jd takeoff, start, begin, first time, drawing set, pdf set, mechanical drawings, estimate, quantities, what is takeoff]
-related: [tk-guide-several-sets, tk-guide-reading, tk-guide-review, tk-guide-send, tk-troubleshoot-reading, tk-open, suite-getting-started, suite-hub, cad-getting-started]
+related: [tk-guide-steps, tk-guide-several-sets, tk-guide-reading, tk-guide-review, tk-guide-send, tk-troubleshoot-reading, tk-open, suite-getting-started, suite-hub, cad-getting-started]
 order: 1
 ---
 # AlmostTakeoff: first steps
@@ -18,7 +18,7 @@ It is a tab in the hub, beside AlmostCAD, AlmostCAM and AlmostPDF. See [The hub]
 2. **REVIEW**: go through the rows it marked "to check". Accept the right ones. Fix the wrong ones.
 3. **SEND**: send the takeoff to AlmostCAD TAKEOFF, to AlmostCAM, or out as a CSV.
 
-These are the three groups on the ribbon.
+These are the three groups on the ribbon. Under the ribbon, a bar of four steps shows the way from opening a set to sending it: Open Set, Check Rows, Pick Sheets, Send to. See [The step bar](help:tk-guide-steps).
 
 ## Read your first set
 1. Click the AlmostTakeoff tab.

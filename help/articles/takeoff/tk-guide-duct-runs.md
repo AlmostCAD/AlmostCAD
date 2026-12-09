@@ -45,6 +45,8 @@ A runout to a diffuser goes to AlmostCAD the way the shop drawings build it:
 ## Offsets
 A duct that jogs over between two lengths of the same size, in line, is one run through the jog, with an offset in it. A jog up to one and a half widths over can be drawn as a few angled pieces. A jog up to three widths over is read when it is drawn as two radius elbows back to back, in many short straight pieces.
 
+An offset can have a transition in it: the duct on the far side of the jog is another width. It is still one run through the jog, and the angled piece takes the size it ends at.
+
 ## Shoe taps and ducts passing under
 Where a branch meets a main, the engine looks at how the drawing joins them.
 - A short angled line from the branch's wall out to the main's wall is a shoe. The branch taps the main there. A rectangular branch's tap goes out as **Rect shoe tap (45° entry)**, a round one as **Shoe tap**. The shoe's line starts where the branch's wall stops: a slanted stroke of a damper's or riser's box that only touches a wall running on is no shoe.
@@ -55,6 +57,40 @@ Where a branch meets a main, the engine looks at how the drawing joins them.
 - A branch that runs into the corner of its main's elbow, straight on from one of the elbow's legs, meets it in a tee, not a tap. The main is cut at the corner: the leg in line with the branch keeps the main's name and the other leg becomes a run of its own, named with a b (RA-2 and RA-2b). Taps and dampers on the main stay with the leg they are on.
 - A branch that leaves its main's side hidden under a duct running along over it, then turns off that duct to its box, taps the main round its elbow. Its outer wall is drawn on beside the duct over it, to the main's wall. It does not tap the duct it runs under.
 - A grille whose schedule line says it is a sidewall one (for example "sidewall", "S/W" or a model ending in FL), drawn at the end of a duct, sits on the duct's end with no drop.
+
+## Pants, bullhead tees, laterals and 45° taps
+Some branches have no tap collar. The engine reads what the drawing shows and sends the fitting the shop makes.
+- **Pants or Y.** A duct that splits into two legs, one leaning off each way (12° to 75° from the duct's line), is one pants or Y fitting, of the duct's shape: pants for rectangular, a Y branch for round or oval. Each leg is no wider than the duct. The second leg is a run of its own, named with a b after the first's name (SA-2 and SA-2b).
+- **Bullhead tee.** A duct that ends square in the middle of the side of a duct of the same shape that is no wider than it, with that duct running on both ways, is a tee: the duct that ends feeds the other both ways. The duct it meets is cut there into two runs. A tap collar on the side of a narrower duct is not a tap.
+- **Round lateral.** A round branch that enters a round main at an angle (15° to 60° off the main's line, leaning one way) with no shoe drawn is a round lateral. The main is cut at the branch.
+- **45° shoe tap.** The same angled entry into a rectangular main, a rectangular or round branch, is a 45° shoe tap, opening the way the branch leans.
+
+## Reducing elbows
+A turn of 20° to 100° where the two legs are different sizes, in the same shape, is one reducing elbow, not an elbow and a separate transition. A round duct gets a reducing gored elbow, an oval duct a reducing oval elbow. The two turns of an offset are not read this way. A change of shape at a corner is a transition.
+
+## Which duct is on top
+Where two ducts cross on the plan and each runs on well past the other, the engine looks at how the drawing shows which is on top.
+- The duct drawn solid right across is on top. The one under has its walls broken there.
+- A duct drawn hidden, with its walls fine or dashed inside the other's, is under it.
+- A bottom of duct note (BOD) or a top of duct note (TOD) close beside each duct gives its height. When the two ducts' bottoms are at least 1" apart, the higher one is on top.
+- Both ducts drawn solid right through each other says nothing.
+
+The order goes to AlmostCAD with the takeoff. When AlmostCAD works out the heights, the duct on top stays up and the other drops under it, as the drawing shows. See [Heights](help:cad-guide-takeoff-heights).
+
+Where the drawing does not say, the smaller duct goes under the bigger one, as before. The message after reading says how many places there are, and the smaller duct's run is marked to check. Its card says "crosses another duct: the drawing does not say which is on top (it goes under the bigger one unless set)".
+
+## Vertical offsets on round duct
+A vertical offset is drawn on round duct as two short arcs across the duct, bulging toward each other like )(. It is read on round duct only. An UP or DN (DOWN) note beside it says which way. The drawing never gives the rise, so:
+- The run is marked to check, with a note such as "a vertical offset up: the drawing does not give the rise - to check".
+- AlmostCAD builds the offset with a rise of one duct diameter, going down when the drawing does not say, and lists it for you to check against the drawing.
+
+To set the rise yourself, open the takeoff in AlmostCAD TAKEOFF and pick the duct line (or the straight the offset is on). Its PROPERTIES panel has two rows:
+- **Offset rise**: type the rise in feet and inches, such as 1'-6". Blank means the drawing did not give it, and the offset stays at one duct diameter and stays marked to check.
+- **Offset direction**: **Up** or **Down**.
+
+A rise you set is used as typed, and the check warning for that offset goes away. Each change is one Undo step and is saved with the takeoff. If a line has more than one offset, the rows are numbered (Offset rise 1, Offset rise 2).
+
+To add an offset to a round duct, pick a straight and click **Add Vertical Offset** in PROPERTIES, then click where it goes. To take one off, pick the line or the straight and click **Remove Vertical Offset**. The heights are worked out again each time. A line whose heights you set by hand has to be handed back first (**AlmostCAD Sets Heights**). AI control can do the same.
 
 ## Ends that turn up or down
 A box at a duct's end with a slash (return or exhaust) or an X (supply) is the duct turning there. Drawn solid, it turns up: a riser. Drawn dashed, or in short strokes with gaps, it turns down: a drop. A round duct's end with an X across its round reads the same way. The box can be as deep along the duct as the duct is: a 24"x10" duct turning down is often drawn 24" across and 10" along. It can also be a smaller closed box on the duct's end, such as a 14"x16" riser off a 28"x8" duct: the riser goes to AlmostCAD with that size of its own. When the size label at the turn says UP or DN (for example 24"x10" EA DN), that says which way it turns, whatever the box looks like. So does the riser's own label beside the box, its leader ending on the box (for example 12"x14" EA DN on a roof plan whose duct is labelled 14"x12" EA).
@@ -81,7 +117,9 @@ If you type the wrong number of sizes, the message tells you how many the run ha
 ## Units drawn as boxes
 An air handler, a rooftop unit or a condensing unit is often drawn as a box in the same pen as the duct. Its two sides can look like a wide duct. Some boxes are left out of the runs: a box with no duct size that has the unit's tag inside it, such as RTU-1, AHU-1 or ACCU-1. So are the lines of a pad or curb drawn around it. Condensing units (ACCU, ACU, CU, CCU or ODU) set side by side on one pad can read as one long box across them all, 8 to 30 ft long and 12" or wider: it is left out when there is one such unit's tag within 3 ft of it, or a leader ending within 1 ft of it, for each 8 ft of it.
 
-Such a box goes to AlmostCAD as a unit, as big as it is drawn and lying the way it is drawn. A duct that ends on the box ends on the unit. A fan coil (FCU) takes its ducts on its long sides.
+Such a box goes to AlmostCAD as a unit, as big as its schedule says when the schedule gives a size, else as big as it is drawn, and lying the way it is drawn.
+
+A unit's size comes from the schedule first: a column for its casing, its dimensions or its unit size, written as 36 x 20 x 12, or separate length, width and height columns. Each must be between 2" and 600", and the card says when a cell is not dimensions. Only a unit with no size on its schedule is measured off the plan. A unit drawn as boxes inside boxes, such as a roof fan drawn as two or three squares, is measured whole: the box is grown out through the rectangles that close round it, each within a few inches of the last, and the outermost is its casing. A fan drawn between flexible connectors is measured without them: the flex is not part of its length. A unit drawn a few degrees (up to 4°) off a line of the sheet is set square to the sheet. A unit drawn at 45° stays at 45°. A duct that ends on the box ends on the unit. A fan coil (FCU) takes its ducts on its long sides.
 
 A unit's tag can also be written beside its box, with no leader, such as a mini split's wall unit with its tag under it. The box is that unit when:
 - the tag is within 3 ft of the box;
@@ -97,6 +135,8 @@ A duct whose end points straight at a unit's box no more than 2 ft away runs to 
 ## VAV and dual duct boxes
 - A box's tag with a leader puts the box where the leader ends, also when the leader bends off the tag's bar.
 - Some drawings show a box's controls as small closed boxes, in the same pen as the duct, hung on the side of the casing and sharing its wall: 1 ft to about 2 ft 8 in long along the casing and about 3 1/2" to 9 1/2" deep. When the tag's leader ends on one, or the tag is written within 7 ft of one, that box sets where the VAV box is, in its casing.
+- A box faces along its casing. In AlmostCAD TAKEOFF it is set square to its ducts, not at an angle, when it is drawn within 20° of their way.
+- A box's casing size comes from the VAV schedule first (its casing or dimensions column). A box with none is measured off the plan, with its hatched reheat coil, when that gives a believable box (12" to 8 ft long, 6" to 5 ft wide, and no narrower than its inlet), else the catalog's casing for its inlet is used.
 - A box's casing is no smaller than its inlet. A dual duct box's casing is about as big as its two inlets side by side, or bigger.
 - The boxes drawn on a casing are not ducts. Ducts that face a casing's long side join the box there.
 - A dual duct box with one duct at it: the duct is its discharge, unless it is round or labelled with its deck (CD or HD). Then it is an inlet.

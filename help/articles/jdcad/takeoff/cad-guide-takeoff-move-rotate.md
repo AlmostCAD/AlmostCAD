@@ -19,6 +19,8 @@ Use these when you want an exact distance or angle. For a quick nudge, drag the 
 
 The ducts on each side stretch to stay connected. If you move a piece up or down, offsets are made where it meets what stays. If it cannot be done, the window says why and the piece stays.
 
+A tee, a unit, a VAV box or the grille under a drop that a moved duct is joined to stays joined. A box stays in line with the ducts on it, and a branch hung on the moved line comes along with its boxes. A unit, a box or a drop's grille moved off its duct keeps the ducts on it square: a jog of two elbows goes in, not a slanted piece.
+
 ## Turn
 1. Pick what to turn.
 2. Press {{key:R}} or click **Rotate**. The **MOVE** window opens with **Z Angle** ready.
@@ -30,6 +32,8 @@ What turns:
 - **A tap alone**: its branch swings round where it taps on the main.
 - **An air device alone**: it turns where it is. Its face and neck turn. It does not move. A grille standing on a duct's end does not turn.
 - **A whole line, or several things**: they turn about a pivot.
+
+Turn a main or one of its elbows and the boxes on its branches, and what is past them, turn with it.
 
 **Set Pivot** is the button over the fields. Click it, drag the handle or click a connector or a duct to put the pivot there, then click the tick. It is not shown for an elbow, a tap or an air device alone.
 

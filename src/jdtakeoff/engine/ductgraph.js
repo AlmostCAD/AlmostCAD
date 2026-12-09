@@ -117,7 +117,7 @@ export function linkStretches(stretches, { devices = [], vavs = [], boxless = []
   for (const o of offs) {
     const E = ends.find((e) => e.s === o.a.s && e.w === o.a.w), F = ends.find((e) => e.s === o.b.s && e.w === o.b.w);
     if (!E || !F || forced.links.some((l) => [l.from, l.to].some((e) => e && ((e.s === E.s && e.w === E.w) || (e.s === F.s && e.w === F.w))))) continue;
-    forced.links.push({ kind: 'offset', from: E, to: F, at: [(E.p[0] + F.p[0]) / 2, (E.p[1] + F.p[1]) / 2], pts: [E.p, F.p] });
+    forced.links.push({ kind: 'offset', from: E, to: F, at: [(E.p[0] + F.p[0]) / 2, (E.p[1] + F.p[1]) / 2], pts: [E.p, F.p], ...(o.diff ? { diff: true } : {}) });
   }
   // a duct passing over or under another: the stretch of the way ahead of an end (0..t1) that crosses other ducts
   // square to it (a runout drawn through a main to the grille beyond it, its walls stopping at the main's)
@@ -168,13 +168,15 @@ export function linkStretches(stretches, { devices = [], vavs = [], boxless = []
   };
   // (round 7) the end's two walls drawn on, solid, right across a duct ahead of it: one duct crossing over (or both
   // drawn through each other) - two branches tapping it from both sides stop at its walls
-  const solidOver = (E, t0, t1) => {
+  const heavyPen = new Set(segs);
+  const solidOver = (E, t0, t1, fineOnly = false) => {
     if (!lines) return 0;
     const sides = new Set();
     const q = [E.p[0] + E.out[0] * (t0 + t1) / 2, E.p[1] + E.out[1] * (t0 + t1) / 2], r = (t1 - t0) / 2 + E.d;
     for (const i of lines.index.query(q[0] - r, q[1] - r, q[0] + r, q[1] + r)) {
       const g = lines.segs[i];
       if (lines.paths?.[g.p]?.dash) continue;
+      if (fineOnly && heavyPen.has(g)) continue;
       const gx = g.x2 - g.x1, gy = g.y2 - g.y1, L = Math.hypot(gx, gy);
       if (L < 0.8 * (t1 - t0) || Math.abs((gx * E.out[0] + gy * E.out[1]) / L) < 0.995) continue;
       const P = [[g.x1, g.y1], [g.x2, g.y2]].map(([x, y]) => [(x - E.p[0]) * E.out[0] + (y - E.p[1]) * E.out[1], (x - E.p[0]) * -E.out[1] + (y - E.p[1]) * E.out[0]]);
@@ -187,7 +189,7 @@ export function linkStretches(stretches, { devices = [], vavs = [], boxless = []
   };
   const crossings = (E, t1, F = null) => {
     let covered = 0, last = 0;
-    const by = [];
+    const by = [], rels = [];
     for (const [k, X] of stretches.entries()) {
       if (k === E.s || X.dropped) continue;
       const c = X.nrm[0] * E.out[0] + X.nrm[1] * E.out[1];
@@ -200,12 +202,19 @@ export function linkStretches(stretches, { devices = [], vavs = [], boxless = []
       if (u < X.u0 - 1 || u > X.u1 + 1) continue;
       // (the walls drawn on across it: either end's own, each as wide as its own duct - a transition between them)
       const walled = solidOver(E, tc - half, tc + half) >= 2 || (F && solidOver(F, t1 - tc - half, t1 - tc + half) >= 2);
-      if (!inside(X, E.p) && !(F && inside(X, F.p)) && ticks(E, tc - half, tc + half) < 2 && dashes(E, tc - half, tc + half) < 2 && !walled) continue;
+      const over = inside(X, E.p) || !!(F && inside(X, F.p));
+      // (its walls drawn on across it in a finer pen than the duct's: hidden, under it)
+      const hid = ticks(E, tc - half, tc + half) >= 2 || dashes(E, tc - half, tc + half) >= 2 || solidOver(E, tc - half, tc + half, true) >= 2 || !!(F && solidOver(F, t1 - tc - half, t1 - tc + half, true) >= 2);
+      if (!over && !hid && !walled) continue;
       covered += hi - lo;
       last = Math.max(last, hi);
       by.push(k);
+      // which of the two is on top, from what is drawn: its end inside the other's walls (the other's walls broken
+      // under it) = drawn on top; short fine lines or dashed walls inside the other = drawn hidden, under it; both
+      // (or only solid walls drawn across) = the drawing does not say. Where it crosses: the point.
+      rels.push({ s: k, rel: over && !hid ? 'over' : hid && !over ? 'under' : 'unclear', at: [E.p[0] + E.out[0] * tc, E.p[1] + E.out[1] * tc] });
     }
-    return { covered, by, last };
+    return { covered, by, last, rels };
   };
   // a shoe at an end onto a duct's side: an angled line from one of the branch's walls flaring out to that duct's
   // wall (a 45-degree entry), within about the branch's width of it. -> { flare: [x, y] (the way along the main the
@@ -285,6 +294,7 @@ export function linkStretches(stretches, { devices = [], vavs = [], boxless = []
     }
     return -1;
   };
+  const kindOf = (S, T, big = Math.max(S.dPt, T.dPt)) => (Math.abs(S.dPt - T.dPt) > Math.max(0.6, 0.06 * big) || (S.size && T.size && (S.size.w !== T.size.w || S.size.d !== T.size.d)) ? 'transition' : 'joint');
   for (let i = 0; i < ends.length; i++) {
     const E = ends[i];
     const S = stretches[E.s];
@@ -304,7 +314,7 @@ export function linkStretches(stretches, { devices = [], vavs = [], boxless = []
         const ahead = gapV[0] * E.out[0] + gapV[1] * E.out[1];
         const lateral = Math.abs(gapV[0] * -E.out[1] + gapV[1] * E.out[0]);
         if (lateral > Math.abs(E.d - F.d) / 2 + Math.max(2, 0.12 * big)) continue;
-        let through = null;
+        let through = null, crossRels = null;
         // (another duct between the two ends, straight across: they pass under or over it only when drawn so - hidden
         // lines across, or one end inside its walls; else they are two branches tapping it from both sides)
         const xk = ahead <= Math.max(2.6 * big, 14) && ahead > 1 ? between(E, ahead) : -1;
@@ -316,16 +326,20 @@ export function linkStretches(stretches, { devices = [], vavs = [], boxless = []
           if (shoeAt(E, X, offE) || shoeAt(F, X, offF)) continue;
           // (drawn hidden through it, or one end inside it: one duct passing it, never tapping it)
           const x = crossings(E, ahead, F);
-          if (x.by.length) through = x.by;
+          if (x.by.length) { through = x.by; crossRels = x.rels; }
         } else if (ahead > Math.max(2.6 * big, 14)) {
           // (or one duct on both sides of another it passes over or under)
           const x = crossings(E, ahead, F);
-          if (!x.by.length || ahead - x.covered > Math.max(1.2 * big, 8)) continue;
+          // (a transition drawn on the way - 10" into 16" past the duct it passes under - takes its own length of the way:
+          // about four times the change of width)
+          const slack = Math.max(1.2 * big, 8) + (kindOf(S, T) === 'transition' ? 4 * Math.abs(E.d - F.d) : 0);
+          if (!x.by.length || ahead - x.covered > slack) continue;
           through = x.by;
+          crossRels = x.rels;
         }
         if (ahead < -2) continue;
-        const kind = Math.abs(S.dPt - T.dPt) > Math.max(0.6, 0.06 * big) || (S.size && T.size && (S.size.w !== T.size.w || S.size.d !== T.size.d)) ? 'transition' : 'joint';
-        cands.push({ kind, from: E, to: F, at: [(E.p[0] + F.p[0]) / 2, (E.p[1] + F.p[1]) / 2], cost: ahead + lateral * 2, through });
+        const kind = kindOf(S, T, big);
+        cands.push({ kind, from: E, to: F, at: [(E.p[0] + F.p[0]) / 2, (E.p[1] + F.p[1]) / 2], cost: ahead + lateral * 2, through, ...(crossRels ? { crossRels } : {}) });
       } else if (Math.abs(dot) < Math.cos(20 * DEG)) {
         // at an angle: an elbow where the centrelines cross, ahead of both ends
         const X = cross(E.p, E.out, F.p, F.out);
@@ -554,7 +568,7 @@ export function linkStretches(stretches, { devices = [], vavs = [], boxless = []
       const t = Math.max(E.d / 2, Math.min(stretches[h.under].dPt, (d.cx - E.p[0]) * E.out[0] + (d.cy - E.p[1]) * E.out[1]));
       via = [[E.p[0] + E.out[0] * t, E.p[1] + E.out[1] * t]];
     }
-    cands.push({ kind: 'device', from: E, to: null, device: h.device, at: [d.cx, d.cy], cost: 10 + h.hit / 8, through: [h.under], hidden: true, ...(via ? { via, elbow: true } : {}) });
+    cands.push({ kind: 'device', from: E, to: null, device: h.device, at: [d.cx, d.cy], cost: 10 + h.hit / 8, through: [h.under], hidden: true, crossRels: [{ s: h.under, rel: 'under', at: [d.cx, d.cy] }], ...(via ? { via, elbow: true } : {}) });
   }
   // (round 8) a branch leaving a main's side hidden under a duct that runs along over it, then turning off it to its box:
   // the branch's end stops short of that duct (its elbow round to it), its outer wall runs on in the duct's pen along
@@ -660,7 +674,7 @@ export function linkStretches(stretches, { devices = [], vavs = [], boxless = []
       if (!x.by.length && tIn <= 2.5 * ft && ticks(E, 0, tIn) >= 2) { cands.push({ kind: 'device', from: E, to: null, device: k, at: [d.cx, d.cy], cost: 12 + tIn / 2 }); continue; }
       // (the device beyond it, not under it; its hidden stubs either side of it and the neck's collar left over)
       if (!x.by.length || tIn - x.covered > Math.max(6, 0.8 * E.d) || tIn < x.last - 1) continue;
-      cands.push({ kind: 'device', from: E, to: null, device: k, at: [d.cx, d.cy], cost: 12 + tIn - x.covered, through: x.by });
+      cands.push({ kind: 'device', from: E, to: null, device: k, at: [d.cx, d.cy], cost: 12 + tIn - x.covered, through: x.by, crossRels: x.rels });
     }
   }
   // one duct passing under a narrower one stacked on top of it in plan: two ends of the same width facing each other
@@ -690,7 +704,7 @@ export function linkStretches(stretches, { devices = [], vavs = [], boxless = []
       if (!by.length || covered < 0.8 * ahead) continue;
       const S = stretches[E.s], T = stretches[F.s];
       const kind = S.size && T.size && (S.size.w !== T.size.w || S.size.d !== T.size.d) ? 'transition' : 'joint';
-      cands.push({ kind, from: E, to: F, at: [(E.p[0] + F.p[0]) / 2, (E.p[1] + F.p[1]) / 2], cost: 9, through: by, stacked: true });
+      cands.push({ kind, from: E, to: F, at: [(E.p[0] + F.p[0]) / 2, (E.p[1] + F.p[1]) / 2], cost: 9, through: by, stacked: true, crossRels: by.map((k) => ({ s: k, rel: 'under', at: [(E.p[0] + F.p[0]) / 2, (E.p[1] + F.p[1]) / 2] })) });
     }
   }
   // a narrow end in line with a much wider one, and round an elbow from a duct its own width: the elbow (the narrow
@@ -1159,7 +1173,9 @@ export function offsetsOf(stretches, index, segs) {
       const S = stretches[E.s], T = stretches[F.s];
       if (S.sysFrom === 'label' && T.sysFrom === 'label' && S.sys && T.sys && S.sys !== T.sys) continue;
       const big = Math.max(E.d, F.d);
-      if (Math.abs(E.d - F.d) > Math.max(1.5, 0.15 * big)) continue;
+      // (an offset with a transition in it: the far duct another width, the angled pieces between them still two lines)
+      const diff = Math.abs(E.d - F.d) > Math.max(1.5, 0.15 * big);
+      if (diff && big > 2.2 * Math.min(E.d, F.d)) continue;
       const g = [F.p[0] - E.p[0], F.p[1] - E.p[1]];
       const ahead = g[0] * E.out[0] + g[1] * E.out[1];
       const side = g[0] * -E.out[1] + g[1] * E.out[0];
@@ -1185,10 +1201,23 @@ export function offsetsOf(stretches, index, segs) {
         }
       }
       if (angled < (wide ? 6 : 2)) continue;
+      // (two ducts of different widths: it takes the angled lines of both sides to be one fitting, not two ducts side by side)
+      if (diff && angled < 2) continue;
+      // (and each angled line has to run corner to corner: the near end's wall to the far end's wall on its own side, not
+      // some other duct's slanted lines that happen to lie between)
+      if (diff) {
+        const tol = Math.max(1.5, 0.15 * big) + 1;
+        const near = (q, c) => Math.hypot(q[0] - c[0], q[1] - c[1]) <= tol;
+        const hit = (c1, c2) => index.query(Math.min(c1[0], c2[0]) - tol, Math.min(c1[1], c2[1]) - tol, Math.max(c1[0], c2[0]) + tol, Math.max(c1[1], c2[1]) + tol).some((i) => {
+          const sg = segs[i], p = [sg.x1, sg.y1], q = [sg.x2, sg.y2];
+          return (near(p, c1) && near(q, c2)) || (near(p, c2) && near(q, c1));
+        });
+        if (!hit(P[0], P[1]) || !hit(P[3], P[2])) continue;
+      }
       const inner = [];
       stretches.forEach((st, k) => { if (k !== E.s && k !== F.s && inQuad(st.a, P, 2) && inQuad(st.b, P, 2)) inner.push(k); });
       used.add(`${E.s}${E.w}`); used.add(`${F.s}${F.w}`);
-      out.push({ a: { s: E.s, w: E.w }, b: { s: F.s, w: F.w }, inner });
+      out.push({ a: { s: E.s, w: E.w }, b: { s: F.s, w: F.w }, inner, ...(diff ? { diff: true } : {}) });
     }
   }
   return out;
@@ -1253,6 +1282,7 @@ export function chainRuns(stretches, links, endLink) {
     const sizes = [];
     const parts = []; // the stretches of each piece (pieces of one size in line are one)
     const fittings = [];
+    const crossed = []; // the ducts it passes over or under, as drawn: [{ s (that duct's stretch), rel, at, stretch (the run's own) }]
     const st0 = stretches[items[0].s];
     const p0 = startLink && (startLink.kind === 'tap' || startLink.kind === 'device' || startLink.kind === 'riser') ? startLink.at : st0[items[0].inW];
     pts.push(p0);
@@ -1268,18 +1298,22 @@ export function chainRuns(stretches, links, endLink) {
         if (l.kind === 'elbow') { pts.push(l.at); sizes.push(stretches[items[k - 1].s].size); fittings.push({ kind: 'elbow', at: l.at, angle: Math.round(l.angle) }); } else if (l.kind === 'offset') {
           // the jog: from the end of one straight to the start of the next (the offset piece between)
           const [p, q] = l.from.s === items[k - 1].s ? l.pts : l.pts.slice().reverse();
-          pts.push(p, q); sizes.push(stretches[items[k - 1].s].size, stretches[items[k - 1].s].size);
+          // (an offset with a transition in it: the angled piece takes the size it ends at)
+          pts.push(p, q); sizes.push(stretches[items[k - 1].s].size, l.diff ? st.size : stretches[items[k - 1].s].size);
           parts.push([items[k - 1].s]); // (the offset piece: the duct before it, its size)
           fittings.push({ kind: 'offset', at: l.at });
         } else {
           // a joint: the run goes straight on; a transition: its middle is where the size changes
           pts.push(l.at); sizes.push(stretches[items[k - 1].s].size);
+          // (it passes over or under another duct here: which, as drawn)
+          if (l.crossRels?.length) for (const x of l.crossRels) crossed.push({ ...x, stretch: items[k - 1].s });
           if (l.kind === 'transition') fittings.push({ kind: 'transition', at: l.at, from: stretches[items[k - 1].s].size, to: st.size });
         }
       }
     });
     const last = items[items.length - 1];
     const stL = stretches[last.s];
+    for (const [l, own] of [[startLink, items[0].s], [endL, last.s]]) if (l?.crossRels?.length) for (const x of l.crossRels) crossed.push({ ...x, stretch: own });
     const pEnd = endL && (endL.kind === 'device' || endL.kind === 'riser' || (endL.kind === 'tap' && (endL.over || endL.elbow))) ? endL.at : stL[last.outW];
     if ((endL?.kind === 'device' || endL?.kind === 'riser' || endL?.kind === 'tap') && endL.elbow) { pts.push(stL[last.outW]); sizes.push(stL.size); parts.push([last.s]); }
     for (const v of endL?.via || []) { pts.push(v); sizes.push(stL.size); parts.push([last.s]); }
@@ -1310,7 +1344,7 @@ export function chainRuns(stretches, links, endLink) {
     const trimmed = [];
     if (scrapAt(true)) { pts.pop(); sizes.pop(); trimmed.push(...parts.pop()); }
     if (scrapAt(false)) { pts.shift(); sizes.shift(); trimmed.push(...parts.shift()); }
-    out.push({ stretches: items.map((it) => it.s).filter((s) => !trimmed.includes(s)), parts, pts, sizes, start: startLink, end: endL, fittings, trimmed });
+    out.push({ stretches: items.map((it) => it.s).filter((s) => !trimmed.includes(s)), parts, pts, sizes, start: startLink, end: endL, fittings, trimmed, crossed });
   }
   return out;
 }

@@ -7,9 +7,9 @@
 //      question to the person (0.106.1).
 const path = require('node:path');
 
-const ACTIONS = ['state', 'open', 'read', 'stop', 'close', 'switch', 'sheets', 'lists', 'plans', 'rows', 'row', 'to_check', 'flags', 'snapshot', 'accept', 'reject', 'fix', 'reset', 'send', 'export', 'save'];
+const ACTIONS = ['state', 'open', 'read', 'stop', 'close', 'switch', 'sheets', 'lists', 'plans', 'rows', 'row', 'to_check', 'flags', 'snapshot', 'accept', 'reject', 'fix', 'reset', 'send', 'export', 'save', 'steps', 'pick'];
 /** Actions that bring AlmostTakeoff's tab to the front: the person sees what the AI does (and a hidden tab is throttled). */
-const FRONT = new Set(['open', 'read', 'snapshot', 'accept', 'reject', 'fix', 'reset', 'send', 'export', 'close', 'switch']);
+const FRONT = new Set(['open', 'read', 'snapshot', 'accept', 'reject', 'fix', 'reset', 'send', 'export', 'close', 'switch', 'pick']);
 /** Lookups answer for an open set only: with the tab closed they say so and do not open it. */
 const NEEDS_TAB = new Set(ACTIONS.filter((a) => a !== 'state' && a !== 'open'));
 const START_MS = 60000; // AlmostTakeoff's tab starting

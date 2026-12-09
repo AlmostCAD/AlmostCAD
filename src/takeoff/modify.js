@@ -19,11 +19,13 @@ import { shopPanel, section, infoRows, hint, button, fill, editRow, selectRow } 
 import { fabChoices, fabTargets, lineFab, pieceFab, ownsFab, setFab } from './fab.js';
 import { parseSize, sizeText, SYSTEMS, runSystemLabel, nameBySystem, WALLS, pieceWall, ROOF_TOPS, fanFlexAt, boxInlets, jobLiner, linerText, LINER_SIZES, segMetal } from './job.js';
 import { orderKeys } from './engine.js';
+import { acrossBend } from './offsets.js';
+import { clearShift } from './clear.js';
 import { solveHeights, heightRules } from './elevate.js';
 import { openNet, verifyNet } from './fittingModel.js';
 import {
   EXTENDS, refOf, sameRef, refItem, resize, move, setAngle, setLength, setElbowType, setOffsetAngle, setElevation, releaseHeights,
-  splitAt, deletePieces, flexBack, setCollarMount, setDeviceWall, setTypeKind, setRiserSize, setRunout, disconnectPicked, pasteLines, addBranch, copyLines, tidyAuto, setFittingType, setFittingValue, addAccessory,
+  splitAt, deletePieces, flexBack, setCollarMount, setDeviceWall, setTypeKind, setRiserSize, setTapFace, setVertOffset, addVertOffset, removeVertOffset, setRunout, disconnectPicked, pasteLines, addBranch, copyLines, tidyAuto, setFittingType, setFittingValue, addAccessory,
   rotate, disconnect, setEnd, setRiserTo, endKind, branchSize, tapToTee, teeToTap, setDropMount, addDeviceOnEnd, setUnit, unitKind, UNIT_KINDS,
   dropUnitsWithoutRisers, setRisingTo, setRisingSize, setRisingWay, setWall, renameLine, setAccessoryMark, setDevice, endOnUnit, setFitWall,
   setDropEnd, setRiserFoot, riserAloneOf, setAccessoryZ, setRiserTop, setRiserFloors, connect, setEndFlex, setBox, setLiner, setSpec, setLeftOut, setCornerRiser,
@@ -85,6 +87,14 @@ function nearSeg(r, p) {
     if (d < bd) { bd = d; best = i; }
   }
   return best;
+}
+
+/** A size typed into a Size row; a bare number on a round duct is its diameter (the row shows 12Ø). Throws the words for a bad one. */
+export function typedSize(text, like = null) {
+  let s = parseSize(text);
+  if (!s && like?.shape === 'round' && /^\s*\d+(\.\d+)?\s*("|in)?\s*$/.test(String(text))) s = parseSize(`${parseFloat(text)}Ø`);
+  if (!s) throw new Error(`"${text}" is not a size: write it as 16x12, 10Ø or 36x28 FO`);
+  return s;
 }
 
 export class TakeoffModify {
@@ -234,7 +244,32 @@ export class TakeoffModify {
     this.ws.sel = this.picks[0]?.key || null;
     this.ws.afterPick({ fly });
     this.renderProps();
+    this.keepClear();
     this.onSheet?.renderOverlay?.();
+  }
+
+  /**
+   * (round 136) What was just picked is never left under PROPERTIES or the TAKEOFF panel (they float over the drawing, as
+   * BUILDING's do): the view slides the least that brings the piece's middle clear of them (clear.js).
+   */
+  keepClear() {
+    if (!this.ws.active || this.onSheet || !this.picks.length) return;
+    const vp = this.vp, c = vp?.dom?.getBoundingClientRect?.();
+    if (!c || !c.width) return;
+    const box = new THREE.Box3();
+    for (const p of this.picks) { const b = this.ws.scene.itemBox(p.key); if (b && !b.isEmpty()) box.union(b); }
+    if (box.isEmpty()) return;
+    const pts = [];
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) pts.push(vp.toScreen([x, y, z]));
+    const piece = { x0: Math.min(...pts.map((q) => q.x)), x1: Math.max(...pts.map((q) => q.x)), y0: Math.min(...pts.map((q) => q.y)), y1: Math.max(...pts.map((q) => q.y)) };
+    const rects = [this.props?.el, this.ws.panel?.el, this.app.browser?.el].filter((el) => el && el.isConnected && el.style.display !== 'none' && el.getClientRects().length).map((el) => {
+      const r = el.getBoundingClientRect();
+      return { x0: r.left - c.left, y0: r.top - c.top, x1: r.right - c.left, y1: r.bottom - c.top };
+    });
+    const [dx, dy] = clearShift(piece, rects, { w: c.width, h: c.height });
+    if (!dx && !dy) return;
+    vp.nav.pan(dx, dy, vp.nav.target);
+    vp.requestRender();
   }
 
   pointerMove(info) {
@@ -524,6 +559,43 @@ export class TakeoffModify {
   row(label, text, on, { tip = '', placeholder = '' } = {}) {
     return editRow(label, text, on, { tip, placeholder });
   }
+  /**
+   * (round 137) A round run's vertical offsets (the ")(" the reader found): Offset rise (feet-inches, blank = the drawing gives
+   * none: built at a placeholder of one duct diameter, to check) and Offset direction (Up / Down), one pair for each offset
+   * (`near`: only those on that straight's piece).
+   */
+  vertRows(run, near = null) {
+    const out = [];
+    const list = (run.vert || []).map((v, i) => ({ v, i })).filter(({ v }) => !near || this.vertNear(v, near));
+    const many = (run.vert || []).length > 1;
+    for (const { v, i } of list) {
+      const at = many ? ` ${i + 1}` : '';
+      const size = run.segs[Math.min(run.segs.length - 1, Math.max(0, run.pts.findIndex((q) => Math.hypot(q[0] - v.at[0], q[1] - v.at[1]) < 1.5)))]?.size || run.segs[0].size;
+      const was = Math.round(acrossBend(size));
+      out.push(
+        this.row(`Offset rise${at}`, v.rise != null ? this.fmtLen(v.rise) : '', (t) => {
+          const blank = /^(none|-|—)?$/i.test(t.trim());
+          const rise = blank ? null : this.len(t);
+          return !!this.apply(blank ? `${run.id}'s offset rise: to check` : `${run.id}'s offset rise ${this.fmtLen(rise)}`, (j) => setVertOffset(j, run.id, { index: i, rise }), { picks: () => this.picks });
+        }, { tip: `How far the duct steps at the ")(" the drawing shows, such as 1'-6" (blank: the drawing does not give it - built at ${this.fmtLen(was)}, one duct diameter, and listed to check)`, placeholder: `to check (${this.fmtLen(was)})` }),
+        this.selectRow(`Offset direction${at}`, [['up', 'Up'], ['down', 'Down']], v.dir || 'down', (d) => !!this.apply(`${run.id}'s offset goes ${d}`, (j) => setVertOffset(j, run.id, { index: i, dir: d }), { picks: () => this.picks })),
+        v.rise == null ? hint(`${run.id}'s offset: the drawing does not give the rise - to check. Type it in Offset rise.`) : null);
+    }
+    return out;
+  }
+  fmtLen(v) { return this.ws.fmt.short(v); }
+  vertNear(v, piece) {
+    if (!piece?.a || !piece?.b) return true;
+    const dx = piece.b[0] - piece.a[0], dy = piece.b[1] - piece.a[1], L2 = dx * dx + dy * dy || 1;
+    const t = Math.max(0, Math.min(1, ((v.at[0] - piece.a[0]) * dx + (v.at[1] - piece.a[1]) * dy) / L2));
+    return Math.hypot(piece.a[0] + t * dx - v.at[0], piece.a[1] + t * dy - v.at[1]) < 1.5 + 0;
+  }
+  vertButtons(run, piece, btns) {
+    if (run.segs.some((s) => s.size?.shape === 'round')) btns.push(button('Add Vertical Offset', 'duct-offset', () => this.startPointTool('vert'), false, 'Put a vertical offset (the ")(") in this round duct where you click: its rise and direction are set in PROPERTIES'));
+    const here = (run.vert || []).map((v, i) => ({ v, i })).filter(({ v }) => !piece || this.vertNear(v, piece));
+    if (here.length) btns.push(button('Remove Vertical Offset', 'duct-straight', () => this.apply(`Remove ${run.id}'s vertical offset`, (j) => removeVertOffset(j, run.id, here[0].i), { picks: () => this.picks }), false, `Take ${here.length > 1 ? 'the first' : 'the'} vertical offset off ${run.id}: it runs level again`));
+  }
+
   /**
    * A duct's wall (round 7: "SA-AL-DW" on a drawing - double wall, or lined): single wall, lined (1" liner) or double
    * wall, for one straight (seg) or the whole line (seg null: "Mixed" when its pieces differ).
@@ -850,11 +922,7 @@ export class TakeoffModify {
     if (!Number.isFinite(v)) throw new Error(`"${text}" is not an angle`);
     return v;
   }
-  size(text) {
-    const s = parseSize(text);
-    if (!s) throw new Error(`"${text}" is not a size: write it as 16x12, 10Ø or 36x28 FO`);
-    return s;
-  }
+  size(text, like = null) { return typedSize(text, like); }
 
   /** The height rows (bottom and top above the floor) for these references at the duct's band. */
   heightRows(refs, band) {
@@ -996,7 +1064,7 @@ export class TakeoffModify {
       const heights = run.fixedZ ? 'set by hand' : 'AlmostCAD sets them';
       // (round 8: a lined duct's bottom and top are its sheet metal's when its clear size grows)
       const band = (seg) => { const s = run.segs[seg]; const d = s ? segMetal(this.job, run, seg, this.ws.std).size.d : 0; return s && s.z != null ? { bottom: s.z - d / 2, top: s.z + d / 2 } : null; };
-      const sizeRow = (label, size, refs, opts = {}) => this.row(label, sizeText(size), (t) => !!this.apply(`Size of ${this.nameOf(p)}`, (j) => { const s = this.size(t); for (const x of refs) { const res = resize(j, x, s, opts); if (!res.ok) return res; } return { ok: true }; }), { tip: 'Type a size: 16x12, 10Ø, 36x28 FO (the transitions beside it come on their own)' });
+      const sizeRow = (label, size, refs, opts = {}) => this.row(label, sizeText(size), (t) => !!this.apply(`Size of ${this.nameOf(p)}`, (j) => { const s = this.size(t, size); for (const x of refs) { const res = resize(j, x, s, opts); if (!res.ok) return res; } return { ok: true }; }), { tip: 'Type a size: 16x12, 10Ø, 36x28 FO (the transitions beside it come on their own)' });
       if (r.kind === 'line') {
         const sizes = [...new Set(run.segs.map((s) => sizeText(s.size)))];
         const zs = [...new Set(run.segs.map((s) => s.z))];
@@ -1016,13 +1084,15 @@ export class TakeoffModify {
             const v = /^(none|-|—|ceiling)$/i.test(t.trim()) || !t.trim() ? null : this.len(t);
             return !!this.apply(v == null ? `${run.id}'s foot in the ceiling` : `${run.id}'s foot at ${L(v)}`, (j) => setRiserFoot(j, run.id, v), { picks: () => this.picks });
           }, { placeholder: 'just in the ceiling', tip: 'Where the riser stands open, above the floor - such as 9" under the ceiling (blank: just in the ceiling)' })] : []),
-          sizes.length === 1 ? sizeRow('Size', run.segs[0].size, [r]) : this.row('Size', '', (t) => !!this.apply(`Size of ${run.id}`, (j) => resize(j, r, this.size(t))), { placeholder: sizes.join(' → '), tip: 'One size for the whole line' }),
+          sizes.length === 1 ? sizeRow('Size', run.segs[0].size, [r]) : this.row('Size', '', (t) => !!this.apply(`Size of ${run.id}`, (j) => resize(j, r, this.size(t, run.segs[0].size))), { placeholder: sizes.join(' → '), tip: 'One size for the whole line' }),
           this.systemRow([run]),
           this.takeoffRow([run]),
           ...this.wallRows(run, null),
+          ...this.vertRows(run),
           // (round 7) its two ends, set here: the end cap is a thin piece to click, and its connector's ring draws duct on
           ...this.lineEndRows(run, p),
           ...(alone ? [] : this.heightRows([r], zs.length === 1 && sizes.length === 1 ? band(0) : null))));
+        this.vertButtons(run, null, btns);
         btns.push(moveBtn, turnBtn, button('Copy', 'copy', () => this.copyPicked(), false, 'Copy the line to paste it (Ctrl+C): Paste puts it where you point'), button('Copy and Move', 'copy', () => this.startMove(true), false, 'Copy the line and move the copy: drag the arrows or type how far (C)'));
         const tied = ['start', 'end'].filter((w) => !EXTENDS.has(run[w].k) && run[w].k !== 'riser' && run[w].k !== 'tee' && !(run[w].k === 'drop' && !run[w].grille));
         if (tied.length) btns.push(button('Disconnect', 'unlink', () => this.disconnectPickedNow(), false, `Let ${run.id} go at ${tied.length === 2 ? 'both ends' : `its ${tied[0]}`}: left open where it is, nothing deleted (D)`));
@@ -1036,6 +1106,7 @@ export class TakeoffModify {
         out.push(section('STRAIGHT', infoRows([['Line', run.id], ['System', sys], ['Heights', heights]]),
           sizeRow('Size', run.segs[r.seg].size, [r]),
           ...this.wallRows(run, r.seg),
+          ...this.vertRows(run, piece),
           this.row('Length', L(cur), (t) => {
             const want = this.len(t);
             const res = this.apply(`Length of ${this.nameOf(p)}`, (j) => setLength(j, r, want, { current: cur }));
@@ -1050,6 +1121,7 @@ export class TakeoffModify {
           button('Split', 'break', () => this.startPointTool('split'), false, 'Split it where you click (a point to change size or height at)'),
           button('Add Branch', 'duct-tap', () => this.startPointTool('branch'), false, 'Tap a new branch on it where you click, then click where it runs'),
           button('Add Accessory', 'duct-damper', () => this.startPointTool('accessory'), false, 'Put a damper, an access door or a splitter in it where you click (its Type changes it)'));
+        this.vertButtons(run, piece, btns);
         // Extend from the end of the line this straight is at, when that end is capped or open (round 7: a line of one
         // straight, the end nearer where it was picked)
         const ends = [r.seg === 0 ? 'start' : null, r.seg === run.segs.length - 1 ? 'end' : null].filter((w) => w && EXTENDS.has(run[w].k));
@@ -1152,6 +1224,11 @@ export class TakeoffModify {
           }, { tip: 'Its own size up the riser, such as 30x12: a transition up into it (blank: the duct\'s size)', placeholder: sizeText(run.segs[seg].size) }) : null,
           ...(r.kind === 'riser' && r.which ? this.roofTopRows(run, r.which) : []),
           r.kind === 'collar' ? sizeRow('Branch size', run.segs[seg].size, [{ run: run.id, kind: 'straight', seg }]) : null,
+          // (round 136) which face of its main the tap leaves: the branch's heights follow it
+          r.kind === 'collar' && e?.k === 'tap' ? this.selectRow('Leaves', [['side', 'Side of the duct'], ['top', 'Top of the duct'], ['bottom', 'Bottom of the duct']], e.face || 'side', (v) => !!this.apply(`${run.id} taps the ${v === 'side' ? 'side' : v} of ${e.on || 'its main'}`, (j) => setTapFace(j, { run: run.id, kind: 'collar', which: r.which }, v), { picks: () => this.picks })) : null,
+          // (round duct: any angle round it; a reader's guess of top or bottom says so, to check)
+          r.kind === 'collar' && e?.k === 'tap' && (e.face || e.angle != null) ? this.row('Angle round', e.angle != null ? String(e.angle) : e.face === 'bottom' ? '180' : '0', (t) => !!this.apply(`${run.id} taps ${t}° round ${e.on || 'its main'}`, (j) => setTapFace(j, { run: run.id, kind: 'collar', which: r.which }, t.trim() === '' ? 'side' : t.trim())), { tip: `Round duct only: degrees round the main where the tap leaves it - 0 top, 90 left looking along its run, 180 bottom, 270 right${e.guess ? '. The plan did not say top or bottom: this is a guess, check it' : ''}`, placeholder: '0 to 360' }) : null,
+          r.kind === 'collar' && e?.guess ? hint(`Guessed: the plan does not say whether ${run.id} leaves the top or the bottom of ${e.on || 'its main'}. Pick Leaves to settle it.`) : null,
           // (round 7) a drop's own bottom - through the floor to the bottom of the slab, a minus - and what its open
           // bottom is made as ("16X16 SA-AL DOWN TO LOWER LEVEL. PROVIDE ... SS MESH SCREEN AT OUTLET")
           ...(r.kind === 'drop' && r.which && e?.k === 'drop' && e.mount !== 'end' ? this.dropRows(run, r, e) : []),
@@ -1625,7 +1702,7 @@ export class TakeoffModify {
   startPointTool(kind) {
     this.endTool();
     const tool = { kind };
-    tool.hintText = kind === 'split' ? 'Click on a straight where it splits (Esc stops)' : kind === 'accessory' ? 'Click on a straight where the damper goes (Esc stops; its Type changes it after)' : kind === 'hanger' ? 'Click on a duct where a hanger goes: one each click (Esc stops)' : 'Click on a straight where the branch taps on (Esc stops)';
+    tool.hintText = kind === 'split' ? 'Click on a straight where it splits (Esc stops)' : kind === 'accessory' ? 'Click on a straight where the damper goes (Esc stops; its Type changes it after)' : kind === 'hanger' ? 'Click on a duct where a hanger goes: one each click (Esc stops)' : kind === 'vert' ? 'Click on a round straight where the vertical offset goes (Esc stops)' : 'Click on a straight where the branch taps on (Esc stops)';
     // (0.91.0) a hanger goes on a straight or a transition
     const fits = (hit) => !!hit && (hit.ref.kind === 'straight' || (kind === 'hanger' && hit.ref.kind === 'transition'));
     // (round 7) only ducts are looked for: one under a unit on the roof is reached through it; and an accessory goes on
@@ -1653,6 +1730,11 @@ export class TakeoffModify {
         this.addHangerHere(hit.ref.run, [hit.point[0], hit.point[1]]);
         this.tool = tool;
         this.app.updateHint(tool.hintText);
+        return;
+      }
+      if (kind === 'vert') {
+        this.endTool();
+        this.apply(`Vertical offset on ${hit.ref.run}`, (job) => addVertOffset(job, hit.ref, [hit.point[0], hit.point[1]]), { picks: () => this.picks });
         return;
       }
       if (kind === 'split') {

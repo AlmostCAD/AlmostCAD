@@ -397,7 +397,8 @@ export function linkTags(tags, devices, types = {}, { ptPerFt = null, reach = 14
     if (!t) return 1;
     // (round 7) a register on a duct's side: drawn as long as its neck or face is wide, supply or not
     if (d.wall) return !t.wallPt?.length ? 1 : t.wallPt.some((l) => Math.abs(Math.max(d.w, d.h) - l) <= Math.max(1, 0.1 * l)) ? 0 : -1;
-    if (t.service && (t.service === 'SA') !== (d.diag === 'x')) return -1;
+    // (a ring with no X says nothing of its service: the schedule's face and neck decide)
+    if (t.service && !d.ring && (t.service === 'SA') !== (d.diag === 'x')) return -1;
     if (t.facePt && !sameFace(d, t.facePt)) return -1;
     if (t.neckIn && d.neckIn) return Math.abs(t.neckIn - d.neckIn) <= 1.01 ? 0 : -1;
     return t.neckIn ? 1 : 0;

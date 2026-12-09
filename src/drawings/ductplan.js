@@ -648,6 +648,23 @@ function partItem(pt) {
     const fw = pt.face?.w || 24, fd = pt.face?.d || 24;
     const c = P2(pt.at), rot = pt.rot || 0;
     const dir = [Math.cos(rot), Math.sin(rot)];
+    if (pt.face?.shape === 'round') {
+      // (tk1) a round face is drawn round: its ring, its neck's ring inside it, the X of a diffuser (one diagonal for a grille)
+      const R = fw / 2, ct = [Math.cos(rot + Math.PI / 4), Math.sin(rot + Math.PI / 4)], cs = [-ct[1], ct[0]];
+      addLine(it, 'device', circlePts(c, R, 36));
+      if (pt.kind === 'diffuser') {
+        const nd = pt.neck?.shape === 'round' ? pt.neck.w : Math.min(pt.neck?.w || 8, pt.neck?.d || 8);
+        addLine(it, 'device', [add2(c, mul2(ct, R)), add2(c, mul2(ct, -R))]);
+        addLine(it, 'device', [add2(c, mul2(cs, R)), add2(c, mul2(cs, -R))]);
+        addLine(it, 'device', circlePts(c, Math.min(nd, fw * 0.9) / 2, 24));
+      } else {
+        addLine(it, 'device', [add2(c, mul2(ct, R)), add2(c, mul2(ct, -R))]);
+      }
+      it.feet.push(circlePts(c, R, 36).slice(0, 36));
+      spanZ(it, pt.at[2], pt.at[2] + 1);
+      it.hides = false;
+      return it;
+    }
     const r = rectPts(c, dir, fw, fd);
     addLine(it, 'device', r);
     if (pt.kind === 'diffuser') {

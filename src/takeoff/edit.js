@@ -14,6 +14,7 @@
 //                         { vav: tag }  { terminal: tag, part: 'device' | 'runout' | 'flex' }
 //                         { run, kind: 'tee', which }  the fitting where ducts end on each other (0.27.0)
 import { closestOnRun } from './geometry.js';
+import RULES from './fittingModel.json' with { type: 'json' };
 import { itemKey, sizeArea, boxAtEnd, boxAtStart, sizeText, scheduleRow, equipmentFromRisers, unitTag, renameRun, WALLS, UNIT_KINDS, unitKind, ROOF_TOPS, ROOF_ABOVE, RISER_FLOORS_MAX, fanFlexAt, boxInlets, deckSpacing, hotHand, segMetal } from './job.js';
 import { RISING, VOLUME_DAMPERS } from './accessories.js';
 import { linked, chainOf } from './fittingNet.js';
@@ -50,6 +51,8 @@ export function refOf(piece, key, { base = '' } = {}) {
   if (kind === 'terminal') return { terminal: id, part: piece ? 'runout' : base === 'flex' ? 'flex' : 'device' };
   if (kind === 'equipment') return { equipment: id };
   if (kind !== 'run' || !piece) return { run: id, kind: 'line' };
+  // (round 136: a tap on its main's top or bottom - its collar, leg and turn are the tap's)
+  if (piece.tapFace) return { run: id, kind: 'collar', which: piece.which || 'start' };
   // (a rising branch's riser is its rising branch straight: picked, edited and deleted with it)
   if (piece.rising != null) return { run: id, kind: 'accessory', acc: piece.rising };
   // (a drop's turn down and its outlet are the drop's - round 7)
@@ -258,6 +261,98 @@ function shiftFit(r, fn) {
   if (!r.fit) delete r.fit;
 }
 
+
+// ───────────────────────────── ends that stay where they are (0.132) ─────────────────────────────
+
+/**
+ * What a duct's end is joined to that does not come along when the duct moves: a tee (the other ducts on it), a unit,
+ * a grille at the foot of a drop, a VAV box that has both its ducts. A snapshot before an edit moves points; `settle`
+ * puts those ends back after it: the end is put where it was (a short leg is made from the moved duct to it), so
+ * nothing is left standing apart from what it was joined to (round 136: a straight dragged off a tee left the tee
+ * open; a main turned left the units and the grilles where they were).
+ */
+function anchorSnap(job) {
+  const ends = [];
+  for (const r of job.runs) {
+    for (const which of ['start', 'end']) {
+      const e = r[which];
+      const p = endPt(r, which).slice(0, 2);
+      if (e.k === 'tee' && (e.with || []).length) ends.push({ run: r.id, which, kind: 'tee', p, with: e.with.slice() });
+      else if (e.k === 'unit' && e.tag) ends.push({ run: r.id, which, kind: 'unit', p, tag: e.tag });
+      else if (e.k === 'drop' && e.grille && e.mount !== 'end') ends.push({ run: r.id, which, kind: 'drop', p, grille: e.grille });
+      else if (e.k === 'vav_in' || e.k === 'vav_out') ends.push({ run: r.id, which, kind: 'box', p, tag: e.tag });
+    }
+  }
+  return { ends, units: new Map((job.equipment || []).map((u) => [u.tag, u.xy ? { xy: u.xy.slice(0, 2), dir: (u.dir || [1, 0]).slice(0, 2) } : null])), grilles: new Map((job.terminals || []).map((t) => [t.tag, t.xy ? t.xy.slice(0, 2) : null])), boxes: boxEnds(job), vavs: new Map((job.vavs || []).map((v) => [v.tag, { xy: v.xy ? v.xy.slice() : null, dir: v.dir ? v.dir.slice() : null }])) };
+}
+
+/** A duct's end put back on `p`: a vertex there, the duct's own size and height on the short leg to the moved end. */
+function pinEnd(job, r, which, p) {
+  const cur = endPt(r, which);
+  if (len(sub(cur, p)) < 0.01) return;
+  if (which === 'start') {
+    r.pts.unshift(p.slice(0, 2));
+    r.segs.unshift({ ...r.segs[0], size: { ...r.segs[0].size } });
+    shiftFit(r, (k) => k + 1);
+  } else {
+    r.pts.push(p.slice(0, 2));
+    r.segs.push({ ...r.segs[r.segs.length - 1], size: { ...r.segs[r.segs.length - 1].size } });
+  }
+}
+
+/**
+ * After an edit moved points: the ends in `snap` that moved off what they are joined to. { grilles: 'follow' } a grille
+ * at the foot of a drop goes with the end (a straight stretched keeps it: 'pin'); { boxes: true } a box with both
+ * its ducts is kept in line with them (the end stays at the box).
+ */
+function settle(job, snap, { grilles = 'follow', boxes = false } = {}) {
+  const ids = new Set(job.runs.map((r) => r.id));
+  for (const a of snap.ends) {
+    if (!ids.has(a.run)) continue;
+    const r = runOf(job, a.run);
+    const e = r[a.which];
+    const now = endPt(r, a.which);
+    const d = sub(now, a.p);
+    if (len(d) < 0.01) continue;
+    if (a.kind === 'tee') {
+      if (e.k !== 'tee') continue;
+      // the others stayed on the old spot: this one is put back there
+      const stayed = (e.with || []).some((id) => { const o = runOf(job, id); return o && [o.pts[0], o.pts[o.pts.length - 1]].some((q) => len(sub(q, a.p)) < 1); });
+      if (stayed) pinEnd(job, r, a.which, a.p);
+    } else if (a.kind === 'unit') {
+      const u = job.equipment.find((x) => x.tag === a.tag), was = snap.units.get(a.tag);
+      // (a unit turned about its own middle stays where it is: its ends go round with it)
+      if (u?.xy && was && len(sub(u.xy, was.xy)) < 0.01 && len(sub((u.dir || [1, 0]).slice(0, 2), was.dir)) < 1e-6) pinEnd(job, r, a.which, a.p);
+    } else if (a.kind === 'drop') {
+      const t = job.terminals.find((x) => x.tag === a.grille), was = snap.grilles.get(a.grille);
+      if (!t?.xy || !was) continue;
+      if (grilles === 'pin') { if (len(sub(t.xy, was)) < 0.01) pinEnd(job, r, a.which, a.p); }
+      else if (len(sub(t.xy, was)) < 0.01) t.xy = add(t.xy, d);
+    } else if (a.kind === 'box' && boxes) {
+      // the box has both its ducts: this end stays at it (the other duct's end did not come along)
+      const b = snap.boxes.get(a.tag);
+      if (!b?.inlet || !b?.outlet) continue;
+      const other = runOf(job, a.which === 'end' ? b.outlet : b.inlet);
+      const o = other && (a.which === 'end' ? other.pts[0] : other.pts[other.pts.length - 1]);
+      const was = a.which === 'end' ? b.pOut : b.pIn;
+      if (o && was && len(sub(o, was)) < 0.01) {
+        pinEnd(job, r, a.which, a.p);
+        // (a box that rode on the end that moved stays too)
+        const v = job.vavs.find((x) => x.tag === a.tag), sv = snap.vavs.get(a.tag);
+        if (v && sv?.xy) { v.xy = sv.xy.slice(); if (sv.dir) v.dir = sv.dir.slice(); }
+      }
+    }
+  }
+}
+
+/** An edit that moves points, its anchored ends settled after it. */
+const settled = (raw, opts = {}) => function (job, ...args) {
+  const snap = anchorSnap(job);
+  const res = raw(job, ...args);
+  if (res && res.ok !== false) settle(job, snap, opts);
+  return res;
+};
+
 // ───────────────────────────── the edits ─────────────────────────────
 
 /** Change the size of a piece (a transition: side 'a' before it or 'b' after it), a whole line, a branch's tap. */
@@ -310,16 +405,178 @@ function resizeRunout(job, ref, size) {
  * whole. Height: a straight, an elbow's two legs, an end's last stretch or a whole line go up or down (offsets are
  * made where they meet what stays); such a run keeps its heights from then on (`fixedZ`).
  */
-export function move(job, refs, d) {
+/**
+ * (round 136) A branch's tap dragged along its main: the tap goes to the point of the main nearest the pointer, round the
+ * main's corners too. Past an elbow the branch turns with the main (it keeps its angle to it and its side of it), what
+ * hangs on the branch comes along. The tap keeps clear of the fittings on the main (half its own width and the rules'
+ * edge distance): where the pointer is inside that it goes to the nearest clear place; refused only when no part of the
+ * main can hold it, and the message says what to do instead.
+ */
+function slideTap(job, r, which, plan) {
+  const on = runOf(job, r[which].on);
+  const n = r.pts.length, k = which === 'start' ? 0 : n - 1;
+  const p0 = r.pts[k];
+  if (!on || on.pts.length < 2) { r.pts = r.pts.map((p) => add(p, plan)); return done(); }
+  const P = on.pts, m = P.length;
+  const cum = [0];
+  for (let i = 0; i < m - 1; i++) cum.push(cum[i] + len(sub(P[i + 1], P[i])));
+  const total = cum[m - 1];
+  const pointAt = (S) => {
+    let i = 0;
+    while (i < m - 2 && S > cum[i + 1]) i++;
+    const L = cum[i + 1] - cum[i];
+    const t = L > EPS ? Math.max(0, Math.min(1, (S - cum[i]) / L)) : 0;
+    return { seg: i, at: lerp(P[i], P[i + 1], t) };
+  };
+  // the fittings on the main: a corner, a change of size (not a joint of one line and one size)
+  const fits = [];
+  for (let i = 1; i < m - 1; i++) {
+    const a = unit(sub(P[i], P[i - 1])), b = unit(sub(P[i + 1], P[i]));
+    const turns = Math.abs(a[0] * b[1] - a[1] * b[0]) > 1e-3 || a[0] * b[0] + a[1] * b[1] < 0;
+    const sa = on.segs[i - 1]?.size, sb = on.segs[i]?.size;
+    if (turns || JSON.stringify(sa) !== JSON.stringify(sb)) fits.push(cum[i]);
+  }
+  const bw = r.segs[Math.min(r.segs.length - 1, which === 'start' ? 0 : r.segs.length - 1)]?.size?.w || 0;
+  const need = bw / 2 + RULES.geometry.tapEdgeIn + 0.01;
+  const clear = (S) => fits.every((F) => Math.abs(S - F) >= need - 1e-6);
+  const target = add(p0, plan);
+  const c = closestOnRun(on, target);
+  if (len(sub(c.at, p0)) < 1e-6) return done();   // the pointer is square to the main from where the tap is: it stays
+  const S0 = cum[c.seg] + c.t * (cum[c.seg + 1] - cum[c.seg]);
+  let S = S0;
+  if (!clear(S)) {
+    const cands = [];
+    for (const F of fits) for (const S1 of [F - need, F + need]) if (S1 >= 0 && S1 <= total && clear(S1)) cands.push(S1);
+    if (!cands.length) {
+      return fail(`${r.id}'s tap cannot go there: no straight of ${on.id} is long enough to hold it clear of its corners (a ${Math.round(bw)}" branch needs ${Math.round(need * 2)}" of straight between fittings). Make a straight of ${on.id} longer first, or leave the tap where it is`);
+    }
+    let best = null;
+    for (const S1 of cands) { const d = len(sub(pointAt(S1).at, target)); if (!best || d < best.d) best = { S: S1, d }; }
+    S = best.S;
+  }
+  const q = pointAt(S);
+  const s0 = closestOnRun(on, p0).seg;
+  const d0 = unit(sub(P[s0 + 1], P[s0])), d1 = unit(sub(P[q.seg + 1], P[q.seg]));
+  const phi = Math.atan2(d0[0] * d1[1] - d0[1] * d1[0], d0[0] * d1[0] + d0[1] * d1[1]);
+  if (len(sub(q.at, p0)) < 1e-9 && Math.abs(phi) < 1e-9) return done();
+  const cs = Math.cos(phi), sn = Math.sin(phi);
+  const f = (p) => { const v = sub(p, p0); return [q.at[0] + v[0] * cs - v[1] * sn, q.at[1] + v[0] * sn + v[1] * cs]; };
+  const res = carryAfterRaw(job, r, -1, f, { from: 0 });
+  if (res.ok === false) return res;
+  r.pts[k] = q.at.slice();
+  return done({ carriedBoxes: res.carriedBoxes || [] });
+}
+
+/**
+ * (round 136) Where a box, a unit or a grille's drop sits is dragged by `plan`: the ducts on it stay square to it. Each
+ * duct's end slides along its own way (the last straight stretches or shortens); what is sideways of that goes
+ * the way a dragged straight does (shiftStraight): the ducts before it stretch where an elbow is, a jog of two elbows
+ * is put in where the duct runs on in line, or the whole duct slides when it is one straight - never a slanted piece.
+ * ends: [{ id, which }] the ducts on it. -> { ok } or a refusal that says what to do instead.
+ */
+function slideSocket(job, ends, plan, what) {
+  const MIN = 1;
+  const want = [];
+  for (const { id, which } of ends) {
+    const r = runOf(job, id);
+    if (!r || r.pts.length < 2) continue;
+    const n = r.pts.length;
+    const out = which === 'start' ? unit(sub(r.pts[0], r.pts[1])) : unit(sub(r.pts[n - 1], r.pts[n - 2]));
+    const along = plan[0] * out[0] + plan[1] * out[1];
+    const lastLen = len(which === 'start' ? sub(r.pts[1], r.pts[0]) : sub(r.pts[n - 1], r.pts[n - 2]));
+    if (lastLen + along < MIN) return fail(`${id} is only ${Math.round(lastLen)}" long at ${what}: that is too far along it. Move ${what} less (at most ${Math.max(0, Math.floor(lastLen - MIN))}" toward the duct), or move ${id} first`);
+    want.push({ id, which, out, along, to: add(which === 'start' ? r.pts[0] : r.pts[n - 1], plan) });
+  }
+  for (const w of want) {
+    const r = runOf(job, w.id);
+    const n = r.pts.length, k = w.which === 'start' ? 0 : n - 1;
+    r.pts[k] = add(r.pts[k], mul(w.out, w.along));
+    const across = [plan[0] - w.out[0] * w.along, plan[1] - w.out[1] * w.along];
+    if (len(across) > 1e-4) {
+      const res = shiftStraightRaw(job, { run: w.id, kind: 'straight', seg: w.which === 'start' ? 0 : n - 2 }, across);
+      if (res.ok === false) return res;
+    }
+  }
+  // it must have come out square: the end where the socket is now, the last straight in the way it ran
+  for (const w of want) {
+    const r = runOf(job, w.id), n = r.pts.length;
+    const p = w.which === 'start' ? r.pts[0] : r.pts[n - 1];
+    const q = w.which === 'start' ? r.pts[1] : r.pts[n - 2];
+    const u = unit(sub(p, q));
+    if (len(sub(p, w.to)) > 0.05 || Math.abs(u[0] * w.out[1] - u[1] * w.out[0]) > 0.01 || u[0] * w.out[0] + u[1] * w.out[1] < 0) {
+      return fail(`${w.id} cannot follow ${what} that way without a slanted piece (it is joined to something it cannot slide on). Slide ${what} along its duct, or move ${w.id} (Tab: the whole line) and then ${what}`);
+    }
+  }
+  return done();
+}
+
+function moveRaw(job, refs, d) {
   const [dx, dy, dz = 0] = d;
   if (refs.some((r) => r.kind === 'tee')) return fail('A tee stays where its ducts meet: move a duct on it (or Make It a Tap)');
   if (![dx, dy, dz].every((v) => Number.isFinite(v) && Math.abs(v) <= MAX_IN)) return fail('Too far: a move is at most 120,000 inches (10,000 ft)');
   const plan = [dx, dy];
+  // (round 136) a box, a unit or a grille with a drop on a duct is moved first, its ducts staying square to it
+  const socketed = new Set();
+  if (dx || dy) {
+    for (const ref of refs) {
+      if (ref.vav) {
+        const v = job.vavs.find((x) => x.tag === ref.vav);
+        if (!v?.xy) continue;
+        const on = [];
+        for (const x of job.runs) {
+          if (x.end.k === 'vav_in' && boxAtEnd(job, x) === v.tag) on.push({ id: x.id, which: 'end' });
+          if (x.start.k === 'vav_out' && boxAtStart(job, x) === v.tag) on.push({ id: x.id, which: 'start' });
+        }
+        // a box on one straight tapped on its main: the tap slides along the main (round its corners too, the box and what is
+        // past it with it) and the straight stretches for the rest, so the box goes where it was dragged and nothing slants
+        const lone = on.find((o) => o.which === 'end' && runOf(job, o.id).pts.length === 2 && runOf(job, o.id).start.k === 'tap' && runOf(job, o.id).start.on);
+        if (lone) {
+          const r = runOf(job, lone.id);
+          const want = add(v.xy, plan);
+          const slid = slideTap(job, r, 'start', plan);
+          if (slid.ok === false) return slid;
+          const u = unit(sub(r.pts[1], r.pts[0]));
+          // what is left of the drag, along the straight (round a corner the box has been carried some of the way)
+          const left = sub(want, v.xy);
+          const along = left[0] * u[0] + left[1] * u[1];
+          if (Math.abs(along) > EPS) {
+            const xy1 = v.xy;
+            const res = slideSocket(job, on, mul(u, along), ref.vav);
+            if (res.ok === false) return res;
+            v.xy = add(xy1, mul(u, along));
+          }
+        } else {
+          const xy0 = v.xy;
+          if (on.length) { const res = slideSocket(job, on, plan, ref.vav); if (res.ok === false) return res; }
+          v.xy = add(xy0, plan);   // (after: a duct slid sideways took the box with it once already)
+        }
+        socketed.add(`vav:${ref.vav}`);
+      } else if (ref.equipment) {
+        const e = job.equipment.find((x) => x.tag === ref.equipment);
+        if (!e?.xy) continue;
+        const on = [];
+        for (const x of job.runs) {
+          if (x.start.k === 'unit' && x.start.tag === e.tag) on.push({ id: x.id, which: 'start' });
+          if (x.end.k === 'unit' && x.end.tag === e.tag) on.push({ id: x.id, which: 'end' });
+        }
+        e.xy = add(e.xy, plan);
+        if (on.length) { const res = slideSocket(job, on, plan, ref.equipment); if (res.ok === false) return res; }
+        socketed.add(`unit:${ref.equipment}`);
+      } else if (ref.terminal && ref.part !== 'runout' && ref.part !== 'flex') {
+        const t = job.terminals.find((x) => x.tag === ref.terminal);
+        if (!t?.xy) continue;
+        const on = [];
+        for (const x of job.runs) for (const which of ['start', 'end']) { const e = x[which]; if (e.k === 'drop' && e.grille === t.tag && e.mount !== 'end') on.push({ id: x.id, which }); }
+        if (on.length) { const res = slideSocket(job, on, plan, ref.terminal); if (res.ok === false) return res; }
+      }
+    }
+  }
   const atts = attachments(job);
   const boxes = boxEnds(job);
   const moved = new Map();   // run id -> Set(vertex)
   const raised = new Map();  // run id -> Set(segment)
   const whole = new Set();
+  const carriedTags = new Set();   // boxes a slid tap carried already
   const mark = (m, id, k) => { if (!m.has(id)) m.set(id, new Set()); m.get(id).add(k); };
   let did = false;
   for (const ref of refs) {
@@ -328,10 +585,8 @@ export function move(job, refs, d) {
       if (!v) continue;
       const b = boxes.get(v.tag);
       const inlet = b?.inlet && runOf(job, b.inlet), outlet = b?.outlet && runOf(job, b.outlet);
-      // a box with ducts on it rides on their ends (boxesFollow); one on its own moves by itself
-      if (v.xy && !inlet && !outlet) v.xy = add(v.xy, plan);
-      if (inlet) mark(moved, inlet.id, inlet.pts.length - 1);
-      if (outlet) mark(moved, outlet.id, 0);
+      // (moved above, with its ducts kept square to it; here only its height)
+      if (!dx && !dy) { /* a height only */ }
       if (dz) {
         v.z = (v.z ?? inlet?.segs[inlet.segs.length - 1].z ?? outlet?.segs[0].z ?? 0) + dz;
         v.fixedZ = true;
@@ -345,11 +600,7 @@ export function move(job, refs, d) {
       // a unit moves, the ends of the ducts on it with it (round 7)
       const e = job.equipment.find((x) => x.tag === ref.equipment);
       if (!e?.xy) continue;
-      e.xy = add(e.xy, plan);
-      for (const x of job.runs) {
-        if (x.start.k === 'unit' && x.start.tag === e.tag) mark(moved, x.id, 0);
-        if (x.end.k === 'unit' && x.end.tag === e.tag) mark(moved, x.id, x.pts.length - 1);
-      }
+      // (moved above, with its ducts kept square to it)
       if (dz && e.z != null) e.z += dz;
       did = true;
       continue;
@@ -401,15 +652,10 @@ export function move(job, refs, d) {
       did = true;
       continue;
     } else if (ref.kind === 'collar') {
-      // a tap slides its whole branch along the main
-      const on = runOf(job, r[ref.which].on);
-      let step = plan;
-      if (on) {
-        const c = closestOnRun(on, ref.which === 'start' ? r.pts[0] : r.pts[n - 1]);
-        const u = unit(sub(on.pts[c.seg + 1], on.pts[c.seg]));
-        step = mul(u, dx * u[0] + dy * u[1]);
-      }
-      r.pts = r.pts.map((p) => add(p, step));
+      // a tap slides its whole branch along the main, round its corners too (round 136)
+      const res = slideTap(job, r, ref.which, plan);
+      if (res.ok === false) return res;
+      for (const tag of res.carriedBoxes || []) carriedTags.add(tag);
       if (dz) r.segs.forEach((_, i) => mark(raised, r.id, i));
       did = true;
       continue;
@@ -466,7 +712,7 @@ export function move(job, refs, d) {
     const k = a.which === 'start' ? 0 : c.pts.length - 1;
     c.pts[k] = closestOnRun(on, c.pts[k]).at.slice();
   }
-  boxesFollow(job, boxes);
+  boxesFollow(job, boxes, carriedTags);
   return done();
 }
 
@@ -477,7 +723,7 @@ export function move(job, refs, d) {
  * with it; what hangs elsewhere stays where it is along its duct. -> { ok, before: 1 when a jog was put in before it
  * (the straight's own index is one more after), after: 1 likewise }.
  */
-export function shiftStraight(job, ref, v) {
+function shiftStraightRaw(job, ref, v) {
   const r = runOf(job, ref.run);
   if (!r || (ref.kind !== 'straight' && ref.kind !== 'joint')) return fail('Pick a straight to move');
   const i = ref.seg, n = r.pts.length;
@@ -502,8 +748,14 @@ export function shiftStraight(job, ref, v) {
   r.segs = segs;
   // fittings by vertex: those after the straight are further along now
   shiftFit(r, (k) => (k < i ? k : k === i ? i : k === i + 1 ? i + 1 + before : k + before + after));
-  // what hangs on this run: on the straight it moves with it, elsewhere it stays put (its segment renumbered)
-  reattach(job, atts.filter((a) => !(a.type === 'tap' && a.run === r.id)), (on, seg, t) => {
+  // a branch tapped onto the straight that moved comes along whole (its own branches with it): it stays square to it
+  const carried = atts.filter((a) => a.type === 'tap' && a.on === r.id && a.seg === i && a.run !== r.id).map((a) => a.run);
+  // (round 136: and the branches tapped on those, all the way down - a branch on a branch was left behind, slanted)
+  for (let q = 0; q < carried.length && q < 500; q++) for (const a of atts) if (a.type === 'tap' && a.on === carried[q] && a.run !== r.id && !carried.includes(a.run)) carried.push(a.run);
+  const comes = new Set(carried);
+  // what hangs on this run: on the straight it moves with it, elsewhere it stays put (its segment renumbered); what is
+  // carried is not placed here (its main's ends were stretched for a moment: a branch on a branch landed past its end)
+  reattach(job, atts.filter((a) => !(a.type === 'tap' && (a.run === r.id || comes.has(a.run)))), (on, seg, t) => {
     if (on !== r.id) return { on, seg, t };
     return { on, seg: seg < i ? seg : seg === i ? i + before : seg + before + after, t };
   });
@@ -516,8 +768,6 @@ export function shiftStraight(job, ref, v) {
     if (on) r.pts[k] = closestOnRun(on, r.pts[k]).at.slice();
   }
   boxesFollow(job, boxes);
-  // a branch tapped onto the straight that moved comes along whole (its own branches with it): it stays square to it
-  const carried = atts.filter((a) => a.type === 'tap' && a.on === r.id && a.seg === i && a.run !== r.id).map((a) => a.run);
   if (carried.length) {
     const res = move(job, [...new Set(carried)].map((id) => ({ run: id, kind: 'line' })), [v[0], v[1], 0]);
     if (res.ok === false) return res;
@@ -562,7 +812,7 @@ export function setLength(job, ref, L, { current }) {
  * Move the vertices of r from `from` (default k + 1) on with f, and every run hanging on those stretches (all the way
  * down) with them; what hangs on the stretch before `from` stays where it is along it.
  */
-function carryAfter(job, r, k, f, { from = k + 1 } = {}) {
+function carryAfterRaw(job, r, k, f, { from = k + 1 } = {}) {
   const atts = attachments(job);
   const boxes = boxEnds(job);
   // the runs that hang on the moving stretches (their whole tree comes along)
@@ -575,16 +825,29 @@ function carryAfter(job, r, k, f, { from = k + 1 } = {}) {
     }
   };
   walk(r.id, from);
-  // the box at the moving end, and the run past it
-  const endBox = r.end.k === 'vav_in' ? job.vavs.find((v) => v.tag === r.end.tag) : null;
-  if (endBox) for (const o of job.runs) if (o.start.k === 'vav_out' && o.start.tag === endBox.tag && !carried.has(o.id)) { carried.add(o.id); walk(o.id, 0); }
+  // the box at the moving end - and at the end of every branch that comes along - and the run past it (round 136: a main
+  // turned left the boxes of its branches where they were, the ducts running off them)
+  const carriedBoxes = new Map();
+  const considerBox = (run) => {
+    if (!run || run.end.k !== 'vav_in' || !run.end.tag) return;
+    const v = job.vavs.find((x) => x.tag === run.end.tag);
+    if (!v || carriedBoxes.has(v.tag)) return;
+    carriedBoxes.set(v.tag, v);
+    for (const o of job.runs) if (o !== r && o.start.k === 'vav_out' && o.start.tag === v.tag && !carried.has(o.id)) { carried.add(o.id); walk(o.id, 0); }
+  };
+  for (let again = 0, n0 = -1; again < 50 && n0 !== carried.size + carriedBoxes.size; again++) {
+    n0 = carried.size + carriedBoxes.size;
+    considerBox(r);
+    for (const id of [...carried]) considerBox(runOf(job, id));
+  }
   for (let j = from; j < r.pts.length; j++) r.pts[j] = f(r.pts[j]);
   for (const id of carried) { const c = runOf(job, id); c.pts = c.pts.map(f); }
-  if (endBox?.xy) {
-    const d0 = endBox.dir || [1, 0];
-    const p = f(endBox.xy), q = f(add(endBox.xy, d0));
-    endBox.xy = p;
-    endBox.dir = unit(sub(q, p));
+  for (const bx of carriedBoxes.values()) {
+    if (!bx.xy) continue;
+    const d0 = bx.dir || [1, 0];
+    const p = f(bx.xy), q = f(add(bx.xy, d0));
+    bx.xy = p;
+    bx.dir = unit(sub(q, p));
   }
   // the diffusers fed and grilles collared from what moved go with it
   for (const t of job.terminals) {
@@ -603,8 +866,8 @@ function carryAfter(job, r, k, f, { from = k + 1 } = {}) {
   }
   // what hangs on the stretch before stays on it; what hangs on the moved part was moved with it
   reattach(job, atts.filter((a) => !(a.type === 'tap' && carried.has(a.run)) && !carried.has(a.on) && !(a.on === r.id && a.seg >= from && a.type !== 'tap')));
-  boxesFollow(job, boxes, new Set(endBox ? [endBox.tag] : []));
-  return done();
+  boxesFollow(job, boxes, new Set(carriedBoxes.keys()));
+  return done({ carriedBoxes: [...carriedBoxes.keys()] });
 }
 
 /** An elbow's type at its vertex: 'radius' or 'mitered' (square throat). */
@@ -1215,8 +1478,27 @@ export function extend(job, runId, which, pts) {
   return done();
 }
 
+/**
+ * Where on its main a tap leaves: 'top', 'bottom', 'side' (null) or, on round duct, degrees round it (0 top, 90 the
+ * left looking along the run, 180 bottom, 270 the right). -> { face, angle } for the end, or a failure.
+ */
+function faceSpec(where, round) {
+  if (where == null || where === '' || where === 'side') return { face: null };
+  if (where === 'top') return { face: 'top' };
+  if (where === 'bottom') return { face: 'bottom' };
+  const a = typeof where === 'string' && where.trim() !== '' ? Number(where) : where;
+  if (!Number.isFinite(a)) return fail('A tap leaves the top, the bottom or the side of its duct (on round duct: degrees round it)');
+  const deg = ((a % 360) + 360) % 360;
+  if (deg === 0) return { face: 'top' };
+  if (deg === 180) return { face: 'bottom' };
+  if (!round) return fail('An angle round the duct is for round duct: a rectangular duct has a top, a bottom and its sides');
+  const c = Math.cos((deg * Math.PI) / 180);
+  if (Math.abs(c) < 0.3) return { face: null };         // within 17 degrees of a side: a side tap
+  return { face: c > 0 ? 'top' : 'bottom', angle: deg };
+}
+
 /** A new branch tapped on a run at a plan point, drawn through pts; its size, its system from the main. */
-export function addBranch(job, onId, at, pts, size) {
+export function addBranch(job, onId, at, pts, size, { face = null } = {}) {
   const on = runOf(job, onId);
   if (!on) return fail('Pick a duct to tap the branch on');
   if (!pts.length) return fail('Click where the branch goes');
@@ -1226,8 +1508,10 @@ export function addBranch(job, onId, at, pts, size) {
   if (pts.some((p) => Math.abs(p[0]) > MAX_IN || Math.abs(p[1]) > MAX_IN)) return fail('Too far out: a point is at most 120,000 inches (10,000 ft) from the origin');
   const seg = on.segs[c.seg];
   const id = freeSeq(job, `${on.sys}-B`);
-  const z = seg.z != null ? seg.z + (seg.size.d - size.d) / 2 : null;
-  const r = { id, sys: on.sys, pts: [c.at.slice(), ...pts.map((p) => p.slice())], segs: pts.map(() => ({ size: { ...size }, z })), start: { k: 'tap', on: on.id }, end: { k: 'cap' }, style: on.style || null, note: '', zAuto: true };
+  const fs = faceSpec(face, seg.size.shape === 'round');
+  if (fs.ok === false) return fs;
+  const z = seg.z != null && !fs.face ? seg.z + (seg.size.d - size.d) / 2 : null;
+  const r = { id, sys: on.sys, pts: [c.at.slice(), ...pts.map((p) => p.slice())], segs: pts.map(() => ({ size: { ...size }, z })), start: { k: 'tap', on: on.id, ...(fs.face ? { face: fs.face } : {}), ...(fs.angle != null ? { angle: fs.angle } : {}) }, end: { k: 'cap' }, style: on.style || null, note: '', zAuto: true };
   job.runs.push(r);
   orderAfter(job, id, on.id);
   return done({ made: [id] });
@@ -1450,6 +1734,14 @@ const other = (w) => (w === 'start' ? 'end' : 'start');
 const SYS_WORD = { SA: 'supply', RA: 'return', EA: 'exhaust', OA: 'outside air', TA: 'transfer' };
 const sysWord = (s) => SYS_WORD[s] || s;
 /** The runs that hang on run `id` (tapped on it, on what is tapped on it ... and past its box), all the way down. */
+/**
+ * Whether tapping r's `which` end onto `o` would close a loop on the spot: its other end is already on `o` (a tap on it, or
+ * a tee with it). Longer rings through other ducts are the person's to draw.
+ */
+function wouldLoop(job, r, which, o) {
+  const e2 = r[which === 'start' ? 'end' : 'start'];
+  return (e2.k === 'tap' && e2.on === o.id) || (e2.k === 'tee' && (e2.with || []).includes(o.id));
+}
 function treeOf(job, id) {
   const out = new Set([id]);
   const todo = [id];
@@ -1570,6 +1862,9 @@ export function connect(job, end, to) {
   if (to.which !== 'start' && to.which !== 'end' && !(Array.isArray(to.point) && to.point.slice(0, 2).every(Number.isFinite))) return fail('Say where on the duct it taps: to.point [x, y] in inches (or to.which, a duct end)');
   // two systems: the one connecting is read wrong (the engine called a return line exhaust where it
   // branches off a return main) - it takes the system of the line it connects to, with what hangs on it
+  // (round 136) a duct whose other end is already on that duct's network, tapped on it by this end, is a loop: air has two
+  // ways to go and the takeoff counts the loop twice
+  if (to.which !== 'start' && to.which !== 'end' && wouldLoop(job, r, which, o)) return fail(`${r.id} is already joined to ${o.id} at its other end: tapping this end onto ${o.id} makes a loop. Cap it, or tap it on a different duct`);
   const why = o.sys !== r.sys ? adoptSystem(job, r, o) : null;
   const res = to.which === 'start' || to.which === 'end' ? join(job, r, which, o, to.which) : tapInto(job, r, which, o, to.point);
   if (res.ok && why) res.why = res.why ? `${why}. ${res.why}` : why;
@@ -2836,7 +3131,7 @@ export function addElbow(job, end, turn, { length = null } = {}) {
  * the main (90 a tee or a tap, 45 a Y or a shoe) leaning with the run; a short stub with an open end to draw on from.
  * type: the JDuctCAM fitting it is made as (a tee, a Y branch...), else the takeoff's tap / spin-in.
  */
-export function addTee(job, ref, point, { side = 1, size = null, angle = 90, length = null, type = null } = {}) {
+export function addTee(job, ref, point, { side = 1, size = null, angle = 90, length = null, type = null, face = null } = {}) {
   const on = runOf(job, ref?.run);
   if (!on || (ref.kind !== 'straight' && ref.kind !== 'joint')) return fail('A branch goes on a straight');
   if (!Array.isArray(point) || !point.slice(0, 2).every(Number.isFinite)) return fail('Say where on the straight: point [x, y] in inches');
@@ -2854,12 +3149,114 @@ export function addTee(job, ref, point, { side = 1, size = null, angle = 90, len
   const a = (angle * Math.PI) / 180;
   const dir = add(mul(u, Math.cos(a)), mul(n, Math.sin(a)));
   const L = length ?? Math.max(18, Math.round(sz.w + seg.size.w / 2 + 6));
-  const res = addBranch(job, on.id, c.at, [add(c.at, mul(dir, L))], sz);
+  const res = addBranch(job, on.id, c.at, [add(c.at, mul(dir, L))], sz, { face });
   if (!res.ok) return res;
   const b = runOf(job, res.made[0]);
   b.end = { k: 'open' };
   if (type) b.start = { ...b.start, jt: { type, params: {} } };
   return res;
+}
+
+/**
+ * Move a tap to the top, the bottom or the side of its main (face 'top' | 'bottom' | null). The branch's heights are
+ * solved again from the main (its bottom or top follows the main's top or bottom).
+ */
+export function setTapFace(job, ref, face) {
+  const r = runOf(job, ref?.run);
+  if (!r) return fail('Pick the tap collar or the branch');
+  const e = ref.which === 'end' && r.end?.k === 'tap' ? r.end : r.start?.k === 'tap' ? r.start : r.end?.k === 'tap' ? r.end : null;
+  if (!e) return fail(`${r.id} is not tapped on a duct`);
+  const main = runOf(job, e.on);
+  const at = main ? closestOnRun(main, e === r.end ? r.pts[r.pts.length - 1] : r.pts[0]) : null;
+  const fs = faceSpec(face, !!at && main.segs[at.seg].size.shape === 'round');
+  if (fs.ok === false) return fs;
+  delete e.face; delete e.angle; delete e.guess;
+  if (fs.face) e.face = fs.face;
+  if (fs.angle != null) e.angle = fs.angle;
+  if (e.note && /guessed/i.test(e.note)) delete e.note;
+  r.zAuto = true;
+  if (!r.fixedZ) r.segs.forEach((s) => { s.z = null; });
+  return done();
+}
+
+// ── (round 137) the vertical offset drawn on a round run (the ")("): its rise and direction set by the estimator ──
+// job.runs[].vert = [{ at (inches), dir: 'up' | 'down' | null, rise (inches) | null }]; the heights step there (vertoff.js).
+// No rise given = the placeholder (one duct diameter) and a warning to check; a rise someone sets is used as given.
+const vertFail = (r) => (r.fixedZ ? fail(`${r.id}'s heights are set by hand: hand them back first (AlmostCAD Sets Heights), then the offset steps them`) : null);
+const vertRelease = (r) => { r.zAuto = true; r.segs.forEach((s) => { s.z = null; }); };
+const vertNote = (r) => { if (r.note) { const n = r.note.split('; ').filter((x) => !/does not give the rise/i.test(x)).join('; '); if (n) r.note = n; else delete r.note; } };
+
+/** The inches in a rise: a number above 0 and at most 20 ft, or null (blank: to check). */
+function vertRiseOk(rise) {
+  if (rise == null) return { ok: true, rise: null };
+  if (!Number.isFinite(rise) || rise <= 0) return fail('A rise is more than 0: 1\'-6" (blank: to check)');
+  if (rise > 240) return fail('A rise of more than 20 ft is a riser');
+  return { ok: true, rise: Math.round(rise * 16) / 16 };
+}
+
+/** Set the rise (inches; null = not given, to check) and / or the direction ('up' | 'down') of a run's vertical offset (index, from 0). */
+export function setVertOffset(job, runId, { index = 0, rise, dir } = {}) {
+  const r = runOf(job, runId);
+  if (!r) return fail('Pick a duct line');
+  const v = r.vert?.[index];
+  if (!v) return fail(`${r.id} has no vertical offset${index ? ` number ${index + 1}` : ''}: add one first`);
+  const bad = vertFail(r);
+  if (bad) return bad;
+  if (rise !== undefined) { const k = vertRiseOk(rise); if (!k.ok) return k; v.rise = k.rise; }
+  if (dir !== undefined) {
+    if (dir !== 'up' && dir !== 'down') return fail('Offset direction: Up or Down');
+    v.dir = dir;
+  }
+  if (v.rise != null) vertNote(r);
+  vertRelease(r);
+  return done();
+}
+
+/** A vertical offset on a round straight where `point` is (rise inches or null, dir 'up' | 'down'; down when not said). */
+export function addVertOffset(job, ref, point, { rise = null, dir = 'down' } = {}) {
+  const r = runOf(job, ref?.run);
+  if (!r) return fail('Pick a round duct');
+  if (!r.segs.some((s) => s.size?.shape === 'round')) return fail('A vertical offset is drawn on round duct');
+  const bad = vertFail(r);
+  if (bad) return bad;
+  const k = vertRiseOk(rise);
+  if (!k.ok) return k;
+  if (dir !== 'up' && dir !== 'down') return fail('Offset direction: Up or Down');
+  const at = closestOnRun(r, point);
+  if (!at) return fail('Click on the duct');
+  if (at.dist > 18) return fail('Click on the duct');
+  const p = at.at;
+  const ends = [r.pts[0], r.pts[r.pts.length - 1]];
+  if (ends.some((e) => Math.hypot(e[0] - p[0], e[1] - p[1]) < 12)) return fail('Put the offset at least a foot in from the end of the line');
+  if ((r.vert || []).some((v) => Math.hypot(v.at[0] - p[0], v.at[1] - p[1]) < 24)) return fail(`${r.id} has a vertical offset there already`);
+  (r.vert ||= []).push({ at: [p[0], p[1]], dir, rise: k.rise });
+  vertRelease(r);
+  return done();
+}
+
+/** Take a vertical offset off a run (index, from 0): the heights are worked out again without it. */
+export function removeVertOffset(job, runId, index = 0) {
+  const r = runOf(job, runId);
+  const v = r?.vert?.[index];
+  if (!v) return fail(`${runId} has no vertical offset${index ? ` number ${index + 1}` : ''}`);
+  const bad = vertFail(r);
+  if (bad) return bad;
+  r.vert.splice(index, 1);
+  if (!r.vert.length) delete r.vert;
+  vertNote(r);
+  // the point the step was split at is one straight again when nothing else is there
+  const k = r.pts.findIndex((q, i) => i > 0 && i < r.pts.length - 1 && Math.hypot(q[0] - v.at[0], q[1] - v.at[1]) < 1.5);
+  if (k > 0 && !r.fit?.[k] && sameSize(r.segs[k - 1].size, r.segs[k].size)) {
+    const a = r.pts[k - 1], b = r.pts[k], c = r.pts[k + 1];
+    const cross = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
+    if (Math.abs(cross) < 1e-6 * Math.hypot(b[0] - a[0], b[1] - a[1]) * Math.hypot(c[0] - b[0], c[1] - b[1]) + 1e-9) {
+      r.pts.splice(k, 1);
+      r.segs.splice(k, 1);
+      if (r.fit) { const fit = {}; for (const [i, f] of Object.entries(r.fit)) fit[+i > k ? +i - 1 : i] = f; r.fit = fit; }
+    }
+  }
+  vertRelease(r);
+  return done();
 }
 
 /** A transition in a straight where `point` is: the duct after it (to the next change of size) takes `size`. */
@@ -2896,7 +3293,7 @@ export function addOffset(job, ref, point, dz) {
  * end turn about it too (the ducts on each side stretch, as Move); an elbow alone swings the duct after it round its
  * vertex; a tap swings its branch round where it taps. A transition, an offset or an accessory stays in line.
  */
-export function rotate(job, refs, deg, pivot) {
+function rotateRaw(job, refs, deg, pivot) {
   if (refs.some((r) => r.kind === 'tee')) return fail('A tee stays where its ducts meet: move a duct on it (or Make It a Tap)');
   if (!Number.isFinite(deg) || Math.abs(deg) > 3600) return fail('Type an angle');
   if (Math.abs(deg) < 1e-9) return fail('Say how far to turn it');
@@ -3471,3 +3868,24 @@ export function setRatedWalls(job, list) {
   }
   return done();
 }
+
+// the edits that move points, with their anchored ends settled (see anchorSnap)
+export const move = settled(moveRaw);
+export function shiftStraight(job, ref, v) {
+  const snap = anchorSnap(job);
+  const r = runOf(job, ref?.run);
+  const res = shiftStraightRaw(job, ref, v);
+  if (!r || res.ok === false) return res;
+  const n = r.pts.length, first = r.pts[0];
+  settle(job, snap, { grilles: 'pin', boxes: true });
+  // (the ends put back at what they are joined to are vertices before / after it: the straight's index is one more)
+  const pinned = r.pts.length - n;
+  if (pinned > 0) {
+    const atStart = r.pts[0] !== first;
+    const both = pinned === 2;
+    return { ...res, before: (res.before || 0) + (atStart || both ? 1 : 0), after: (res.after || 0) + (!atStart || both ? 1 : 0) };
+  }
+  return res;
+}
+export const rotate = settled(rotateRaw, { boxes: true });
+const carryAfter = settled(carryAfterRaw);

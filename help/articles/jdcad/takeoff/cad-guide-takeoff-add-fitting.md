@@ -23,7 +23,7 @@ order: 100
 | Group | Where a click goes | Tiles |
 | --- | --- | --- |
 | ON AN END | At the end of a duct | Elbow, Reducing elbow, Cap / End, Split (pants / Y), Boot, Plenum / grille box, Hood / cowl, Screen / wall plate, Curb / adapter |
-| OFF A STRAIGHT | On the side of a straight (a tee up: on its top; a tee down: on its bottom) | Tap / spin-in, Tee, Y / lateral, Cross, Tee up (riser), Tee down (drop) |
+| OFF A STRAIGHT | On a straight: the side of it, or for a tap its top or bottom too (a tee up: on its top; a tee down: on its bottom) | Tap / spin-in, Tee, Y / lateral, Cross, Tee up (riser), Tee down (drop) |
 | IN A STRAIGHT | In the middle of a straight | Duct, Transition, Offset, Offset & return, Damper, Fire / smoke / backdraft, Sound attenuator, Duct coil / heater, Access door, Splitter, Coupling / flex, Multi tap, Perforated tray |
 
 ## The rows
@@ -34,6 +34,8 @@ order: 100
 | Legs | 2 or 3. For a split. |
 | Angle | 45° or 90°. For a branch. |
 | Branch size | Blank gives a round duct about half the main's width, at least 6". A rectangular tee, Y or cross gets a rectangular branch half the main's width and as deep. A rectangular tap gets a square about as big as that round. |
+| Leaves | For a tap: Side, Top, Bottom or By click. Which face of the duct the tap leaves. |
+| Angle round | For a tap on round duct: the degrees round the duct, 0 top, 90 left, 180 bottom, 270 right. Blank uses Leaves. |
 | Size after | Blank gives a duct 2" narrower, or about as big. |
 | Up / down | How far a rise or drop goes. Starts at 6 in. |
 | Type | The fitting as AlmostCAM makes it. |
@@ -41,6 +43,16 @@ order: 100
 Only the rows that fit the tile are shown.
 
 Under them, **Connectors & Seam** and **Material & Gauge** set what AlmostCAM makes the fitting with, as in the DUCT tab's tools. See [The DUCT tab](help:cad-guide-takeoff-duct-tab).
+
+## Taps off the top or bottom
+A tap normally leaves the side of the duct the pointer is on. Set **Leaves** before you click:
+- **Side** is the side the pointer is on.
+- **Top** or **Bottom** puts the tap on that face. The branch then rides above the main or hangs below it, and turns away from the duct.
+- **By click** takes the face from where you click in the 3D view: the top of the duct, or its bottom. A click on its side makes a side tap.
+
+On a round duct, type an angle in **Angle round** instead: 0 is the top, 90 the left looking along the duct, 180 the bottom and 270 the right. Anything that is not a number is refused, with the angles listed. The hint names the face, such as (bottom of the duct) or (90° round the duct). Pick a tap later to change it. See [The PROPERTIES panel](help:cad-guide-takeoff-properties).
+
+A round main's tap that would turn back over itself by more than the sharpest elbow can make is refused, and the message says which side to put it on or to run the branch away from it.
 
 ## Every fitting on every duct
 You can add every fitting to every kind of duct. If you pick one made for another shape, it is placed with the duct changed for it. For example, a transition goes in for you. The Types list shows the fittings for the duct's own shape first.

@@ -12,6 +12,8 @@
 //   the stand-in engine replays the reading order on the SHOP workspace's Player and bar (an item a beat); the
 //   real engine adds what it reads through the automation tool (addPart: on the end of the order, built at once)
 import { keepShopNumbers, camNumbers } from '../drawings/shoppieces.js';
+import { createShopDrawing } from '../drawings/shopdrawing.js';
+import { beginGroup, endGroup } from '../scripting/undo.js';
 import * as THREE from 'three';
 import { h, iconEl, toast, showMenu, ask, modal, tooltip } from '../ui/dom.js';
 import { host } from '../io/host.js';
@@ -472,7 +474,10 @@ export class TakeoffWorkspace {
     const readKey = doc.putAsset(JSON.stringify(engineRead));
     // a design with nothing in it, never saved, takes the takeoff's name (Save As offers it; "Untitled" said nothing of
     // which takeoff it holds)
-    if (!doc.path && doc.name === 'Untitled' && !doc.features.length && !this.job && takeoffName(name)) doc.data.name = takeoffName(name);
+    // (round 136: and one that took the name of the takeoff that was here takes the new one's: after a second load the tab
+    // still read the first file)
+    const was = this.job ? takeoffName(this.data?.file) : '';
+    if (!doc.path && !doc.features.length && takeoffName(name) && ((doc.name === 'Untitled' && !this.job) || (was && doc.name === was))) doc.data.name = takeoffName(name);
     // (AI control, freshSheet: a takeoff opened over another takeoff drops that one's sheet unless it names the same sheet -
     // by hand a sheet opened first stays under the takeoff opened next)
     let dropped = false;
@@ -553,25 +558,56 @@ export class TakeoffWorkspace {
    * its sheet found next to it. Refused, with what to do, while the user is in the middle of something here (a window
    * waiting for an answer, a sketch, a command dialog). -> { name, items, sheet }
    */
-  async openTakeoffPath(p) {
+  async openTakeoffPath(p, opts = {}) {
     // AlmostCAD's own Recover Unsaved Work, offered at its start, is up: the takeoff opens once it is answered (round 7:
     // a takeoff sent as AlmostCAD started was refused - "close it, then send again" - for a window it had opened itself)
-    const later = this.afterRecoveryOffer(() => this.openTakeoffPath(p), String(p).split(/[\\/]/).pop());
+    const later = this.afterRecoveryOffer(() => this.openTakeoffPath(p, opts), String(p).split(/[\\/]/).pop());
     if (later) return later;
     await this.readyForSent();
     const f = await host.openPath(p);
     let obj;
     try { obj = JSON.parse(f.text); } catch { throw new Error(`${f.name} is not a takeoff file (it is not JSON)`); }
     const open = async () => {
+      const group = opts.shopDrawing ? beginGroup(this.app.doc.history) : null; // (the design's history as it is: the send and the drawing fold into one step)
       const job = await this.openTakeoff(obj, { name: f.name || '', path: f.path || p });
       // (a plan view nothing was read from - drawn as a picture - comes with its sheet alone: drawn over by hand)
       if (this.total) toast(`${job.name}: ${this.total} items to read (from AlmostTakeoff)`, 'ok', 3000);
       else toast(`${job.name}: nothing read from its plan to build - take it off over the sheet (DUCT tab)`, 'info', 6000);
       const named = job.sheet?.name || job.sheet?.file;
       if (!this.data?.sheet && named) toast(`Open its sheet (${named}${job.sheet.page ? `, page ${job.sheet.page}` : ''}) to see the takeoff over it: SHEETS > Open Sheet`, 'info', 6000);
-      return { name: job.name, items: this.total, sheet: this.sheetNote || null };
+      const shop = opts.shopDrawing ? await this.autoShopDrawing(group) : null;
+      return { name: job.name, items: this.total, sheet: this.sheetNote || null, ...(shop ? { shopDrawing: shop } : {}) };
     };
-    return this.job ? this.askThenOpen(takeoffName(f.name) || 'The takeoff', open) : open();
+    return this.openSent(takeoffName(f.name) || 'The takeoff', open, opts);
+  }
+
+  /**
+   * (round 136, the step bar's send) A takeoff arriving: opened here when no takeoff is, else (opts.newDesign) in a design
+   * of its own with no question - the second sheet of one send - else the question (askThenOpen).
+   */
+  async openSent(name, open, opts = {}) {
+    if (!this.job) return open();
+    if (opts.newDesign) { await this.app.newDocument(); return open(); }
+    return this.askThenOpen(name, open, { wait: !!opts.wait });
+  }
+
+  /**
+   * (round 136) The auto shop drawing of the takeoff just opened: every item built, then the shop drawing the way
+   * DRAWING > New Shop Drawing makes it with its first answers (the bottom title strip, 1/4" scale, the takeoff's sheet
+   * under it, as many sheets as the job takes). The open, the build and the drawing are ONE undo step (group: scripting/undo.js beginGroup, taken before the open): Undo takes the
+   * whole send back. -> { name, sheets } | null (nothing to build: a plan drawn as a picture)
+   */
+  async autoShopDrawing(group = null) {
+    const app = this.app;
+    if (!this.job || !this.total) return null;
+    this.buildAll();
+    const last = app.prefs.shopDrawing || {};
+    const dw = await createShopDrawing(app, { sheet: 'bottom', scale: 1 / 48, split: true, title: last.title || '', dwgNo: last.dwgNo || 'SD-101', drawn: last.drawn || '', label: last.label || 'DUCTWORK PLAN' });
+    // the steps since the group began (the open, the build, the drawing) fold into one, as a script's commands do (scripting/undo.js):
+    // the history before the send stays as it was, and one Undo takes the open, the build and the drawing back
+    if (group) endGroup(group, 'Send to shop drawing');
+    toast(`${dw.name}: ${dw.sheets.length} sheet${dw.sheets.length === 1 ? '' : 's'} made from the takeoff (one Undo takes it back)`, 'ok', 5000);
+    return { name: dw.name, sheets: dw.sheets.length };
   }
 
   /**
@@ -595,11 +631,15 @@ export class TakeoffWorkspace {
    * (the hub waits two minutes, and a Save As can take longer); open() runs on the answer, its failure a toast.
    * -> { name, items: null, queued: 'asked' }
    */
-  askThenOpen(name, open) {
-    (async () => {
-      if (await this.makeRoomFor(name)) await open();
-      else toast(`${name} was not opened: the takeoff here stays`, 'info', 5000);
-    })().catch((e) => toast(`${name} could not be opened: ${e.message}`, 'error', 6000));
+  askThenOpen(name, open, { wait = false } = {}) {
+    const going = (async () => {
+      if (await this.makeRoomFor(name)) return open();
+      toast(`${name} was not opened: the takeoff here stays`, 'info', 5000);
+      return { name, cancelled: true };
+    })();
+    // (wait - the step bar's send: the sender hears after the answer, with what opened, the shop drawing too)
+    if (wait) return going;
+    going.catch((e) => toast(`${name} could not be opened: ${e.message}`, 'error', 6000));
     return { name, items: null, queued: 'asked' };
   }
 
@@ -629,12 +669,13 @@ export class TakeoffWorkspace {
    * with the drawing set it was read from: opened like Open Takeoff…, its sheet put under it at its page.
    * -> { name, items, sheet }
    */
-  async openTakeoffSent({ name = '', json, set = null } = {}) {
-    const later = this.afterRecoveryOffer(() => this.openTakeoffSent({ name, json, set }), name || 'The takeoff');
+  async openTakeoffSent({ name = '', json, set = null, opts = {} } = {}) {
+    const later = this.afterRecoveryOffer(() => this.openTakeoffSent({ name, json, set, opts }), name || 'The takeoff');
     if (later) return later;
     await this.readyForSent();
     const obj = typeof json === 'string' ? JSON.parse(json) : json;
     const open = async () => {
+      const group = opts?.shopDrawing ? beginGroup(this.app.doc.history) : null;
       const job = await this.openTakeoff(obj, { name: `${name || 'Takeoff'}.takeoff.json`, path: '' });
       // (a plan view nothing was read from - drawn as a picture - comes with its sheet alone: drawn over by hand)
       if (this.total) toast(`${job.name}: ${this.total} items to read (from AlmostTakeoff)`, 'ok', 3000);
@@ -648,9 +689,10 @@ export class TakeoffWorkspace {
           toast(`The drawing set could not be put under the takeoff: ${e.message}`, 'error', 6000);
         }
       }
-      return { name: job.name, items: this.total, sheet: this.sheetNote || null };
+      const shop = opts?.shopDrawing ? await this.autoShopDrawing(group) : null;
+      return { name: job.name, items: this.total, sheet: this.sheetNote || null, ...(shop ? { shopDrawing: shop } : {}) };
     };
-    return this.job ? this.askThenOpen(name || 'The takeoff', open) : open();
+    return this.openSent(name || 'The takeoff', open, opts || {});
   }
 
   /**

@@ -4,12 +4,14 @@ area: SEND
 kind: guide
 commands: [to-jdcad, to-jductcam, csv]
 keywords: [send takeoff, to cam, export csv, plan view, which plan view, which sheet, one takeoff per sheet, job, hand over, send to almostcad, send to almostcam, spreadsheet]
-related: [tk-to-jdcad, tk-to-jductcam, tk-csv, tk-guide-review, cad-guide-takeoff-open, cad-guide-takeoff-send, cam-getting-started]
+related: [tk-guide-steps, tk-to-jdcad, tk-to-jductcam, tk-csv, tk-guide-review, cad-guide-takeoff-open, cad-guide-takeoff-send, cam-getting-started]
 order: 100
 ---
 # Sending the takeoff
 
 When the review is done, send the takeoff on. All three sends use your review: rows you accepted or edited, and none that you left out.
+
+The step bar under the ribbon is the short way to AlmostCAD: it takes the sheets you picked to TAKEOFF, or all the way to the shop drawing in one go. See [The step bar](help:tk-guide-steps).
 
 ## Which one
 | You want | Click |

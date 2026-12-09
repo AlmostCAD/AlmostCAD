@@ -27,7 +27,8 @@ Moves what is picked. Drag the arrows or type how far. The ducts on each side st
 ## Tips
 - A drag lands on 1/16". Hold {{key:Shift}} to drag free.
 - Moved up or down, offsets are made where the piece meets what stays.
-- A transition, an offset or a damper only slides along its duct. A tap slides its whole branch along the main.
+- A transition, an offset or a damper only slides along its duct. A tap slides its whole branch along the main, round the main's elbows.
+- What a duct is joined to stays joined when you move it: a tee, a unit, the grille under a drop, a VAV box. A box on a branch comes along when the branch's main is moved or turned.
 - A tee does not move. The message says "A tee stays where its ducts meet: move a duct on it (or Make It a Tap)".
 - Faster: press and drag the piece itself. See [Pick and drag](help:cad-guide-takeoff-pick).
 

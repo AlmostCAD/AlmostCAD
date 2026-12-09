@@ -144,7 +144,8 @@ test('a unit moved takes the duct ends on it; deleted, the ducts on it are left 
   assert.ok(move(j, [{ equipment: 'FCU-1' }], [0, 24, 0]).ok);
   assert.deepEqual(j.equipment[0].xy, [-60, 24]);
   assert.deepEqual(j.runs[0].pts[0], [0, 24], 'the end on it went along');
-  assert.deepEqual(j.runs[0].pts[1], [240, 0], 'the far end stayed');
+  // (round 136: the duct stays square to the unit - it slid sideways as one straight, never a slanted one)
+  assert.deepEqual(j.runs[0].pts[1], [240, 24], 'the far end slid with it: a square straight, not a slant');
   // turned a quarter about its middle: it lies the other way, the end on it goes round with it (round 7: "Nothing
   // picked turns")
   const turned = clone(j);

@@ -143,7 +143,7 @@ export function buildModel(job0, { built = null, standards = {} } = {}) {
   const levelH = heights.levelHeight ?? 168;
   const runs = new Map(job.runs.map((r) => [r.id, r]));
   // first pass: every run's own 3D polyline (taps moved to their main's wall)
-  for (const r of job.runs) out.runGeo.set(r.id, runPolyline(r, runs, job));
+  for (const r of job.runs) out.runGeo.set(r.id, runPolyline(r, runs, job, st));
   for (const r of job.runs) {
     if (!has('run', r.id)) continue;
     buildRun(out, r, out.runGeo.get(r.id), runs, job, st, { ceiling, levelH });
@@ -214,7 +214,7 @@ function teePieces(out, job, runs, has) {
 }
 
 /** A run's 3D points: plan points at each segment's height; a tap's first point moved out to its main's side. */
-export function runPolyline(r, runs, job) {
+export function runPolyline(r, runs, job, st = { collar: 4, rectR: 1, roundR: 1.5 }) {
   const n = r.pts.length;
   const z = (i) => r.segs[Math.min(i, r.segs.length - 1)].z ?? (job.heights?.ceiling ?? 108) + 6 + r.segs[Math.min(i, r.segs.length - 1)].size.d / 2;
   // each segment carries its own z; a vertex between two heights belongs to the segment before it (the offset is
@@ -228,8 +228,13 @@ export function runPolyline(r, runs, job) {
     if (at) {
       const dir = planDir(r.pts[0], r.pts[1]);
       const half = parent.segs[at.seg].size.w / 2;
-      pts[0] = [r.pts[0][0] + dir[0] * half, r.pts[0][1] + dir[1] * half, z(0)];
-      out.tapOn = { run: parent.id, seg: at.seg, center: [r.pts[0][0], r.pts[0][1], parent.segs[at.seg].z ?? z(0)], half, size: parent.segs[at.seg].size };
+      const face = faceOf(r.start);
+      // (round 136: a tap on the main's top or bottom leaves from the main's centerline, up or down, and turns)
+      if (!face) pts[0] = [r.pts[0][0] + dir[0] * half, r.pts[0][1] + dir[1] * half, z(0)];
+      // (a tap leaning off the face - a shoe, or round duct at an angle round it - turns out beside the main's centerline)
+      const mseg = parent.segs[at.seg], lean = face ? leanOf(r.start, parent, at.seg, dir, st, r.segs[0].size, mseg.z ?? z(0), r.pts[0]) : null;
+      if (lean) pts[0] = [lean.T[0], lean.T[1], z(0)];
+      out.tapOn = { run: parent.id, seg: at.seg, center: [r.pts[0][0], r.pts[0][1], mseg.z ?? z(0)], half, size: mseg.size, ...(face ? { face, ...mainFaces(mseg, z(0)), ...(lean ? { lean } : {}) } : {}) };
     }
   }
   // a run tapped on a main at its end too (a duct drawn from one main onto another): its last point at that main's side
@@ -241,11 +246,87 @@ export function runPolyline(r, runs, job) {
       const dir = planDir(r.pts[k], r.pts[k - 1]);
       const half = parent.segs[at.seg].size.w / 2;
       const zk = z(r.segs.length - 1);
-      pts[k] = [r.pts[k][0] + dir[0] * half, r.pts[k][1] + dir[1] * half, zk];
-      out.tapOnEnd = { run: parent.id, seg: at.seg, center: [r.pts[k][0], r.pts[k][1], parent.segs[at.seg].z ?? zk], half, size: parent.segs[at.seg].size };
+      const face = faceOf(r.end);
+      if (!face) pts[k] = [r.pts[k][0] + dir[0] * half, r.pts[k][1] + dir[1] * half, zk];
+      const mseg = parent.segs[at.seg], lean = face ? leanOf(r.end, parent, at.seg, dir, st, r.segs[r.segs.length - 1].size, mseg.z ?? zk, r.pts[k]) : null;
+      if (lean) pts[k] = [lean.T[0], lean.T[1], zk];
+      out.tapOnEnd = { run: parent.id, seg: at.seg, center: [r.pts[k][0], r.pts[k][1], mseg.z ?? zk], half, size: mseg.size, ...(face ? { face, ...mainFaces(mseg, zk), ...(lean ? { lean } : {}) } : {}) };
     }
   }
   return out;
+}
+
+/** Whether a tap end is made as a shoe (the fitting that enters at 45 degrees). */
+export const isShoeEnd = (e) => /shoe/.test(e?.jt?.type || '');
+/**
+ * A tap on a main's face that leans (round 136): a shoe tap leaves 45 degrees toward its branch; on round duct a tap
+ * `angle` degrees round it (0 top, 90 left looking along the run, 180 bottom, 270 right) leaves along that radius.
+ * -> { n: the leg's unit direction away from the main, B: where the collar meets the main, T: where the turn is, rise }
+ * or null (a plain top / bottom tap, which leaves straight up or down from the centerline).
+ */
+export function leanOf(e, parent, segIx, t, st, bsize, mz, c) {
+  const face = faceOf(e);
+  if (!face) return null;
+  const pseg = parent.segs[segIx], round = pseg.size.shape === 'round';
+  const k = Math.min(segIx, parent.pts.length - 2);
+  const md = planDir(parent.pts[k], parent.pts[k + 1]);
+  const left = [-md[1], md[0]];
+  const ang = round && Number.isFinite(e.angle) ? (((e.angle % 360) + 360) % 360) : null;
+  let nz = face === 'top' ? 1 : -1, hdir = null, sx = 0, angled = false;
+  if (ang != null && ang % 180 !== 0 && Math.abs(Math.cos((ang * Math.PI) / 180)) >= 0.3) {
+    const cs = Math.cos((ang * Math.PI) / 180), sn = Math.sin((ang * Math.PI) / 180);
+    nz = cs; sx = Math.abs(sn); hdir = sn > 0 ? left : [-left[0], -left[1]]; angled = true;
+  } else if (isShoeEnd(e)) {
+    const h = Math.SQRT1_2; nz = nz * h; sx = h; hdir = [t[0], t[1]];
+  }
+  if (!hdir) return null;
+  const sgn = nz > 0 ? 1 : -1;
+  const n = [hdir[0] * sx, hdir[1] * sx, nz];
+  const Rm = angled ? pseg.size.w / 2 : 0;
+  const B = angled ? [c[0] + n[0] * Rm, c[1] + n[1] * Rm, mz + n[2] * Rm] : [c[0], c[1], mz + sgn * (round ? pseg.size.w : pseg.size.d) / 2];
+  const bd = bsize.shape === 'round' ? bsize.w : bsize.d;
+  const rise = st.collar + Math.max((bsize.shape === 'round' ? st.roundR : st.rectR) * bd, bd / 2 + 1);
+  const len = rise / Math.abs(nz);
+  return { n, B, T: [B[0] + n[0] * len, B[1] + n[1] * len, B[2] + n[2] * len], rise, angled };
+}
+
+/**
+ * (round 136) The taps whose first leg turns back over their lean by more than the sharpest elbow TAKEOFF builds (90
+ * degrees): a tap leaning off a round main's side (its Angle) whose branch runs off the other way. A shoe leans toward its
+ * own branch and a plain top or bottom tap turns a quarter, so only the angled taps can. -> [{ run, which, deg, text }]
+ */
+export function sharpTaps(job, maxDeg = 90) {
+  const out = [];
+  const runs = new Map(job.runs.map((r) => [r.id, r]));
+  for (const r of job.runs) {
+    for (const which of ['start', 'end']) {
+      const e = r[which];
+      if (!faceOf(e) || !Number.isFinite(e.angle) || !runs.get(e.on) || r.pts.length < 2) continue;
+      const parent = runs.get(e.on);
+      const k = which === 'start' ? 0 : r.pts.length - 1;
+      const at = closestOnRun(parent, r.pts[k]);
+      if (!at) continue;
+      const dir = which === 'start' ? planDir(r.pts[0], r.pts[1]) : planDir(r.pts[k], r.pts[k - 1]);
+      const lean = leanOf(e, parent, at.seg, dir, { collar: 4, rectR: 1, roundR: 1.5 }, r.segs[Math.min(r.segs.length - 1, which === 'start' ? 0 : r.segs.length - 1)].size, 0, r.pts[k]);
+      if (!lean) continue;
+      const cos = Math.max(-1, Math.min(1, lean.n[0] * dir[0] + lean.n[1] * dir[1]));
+      const deg = (Math.acos(cos) * 180) / Math.PI;
+      if (deg > maxDeg + 1e-6) {
+        const ang = Math.round(((e.angle % 360) + 360) % 360);
+        out.push({ run: r.id, which, deg, text: `${r.id}'s tap leans ${ang}° round ${parent.id} but its branch runs off the other way: it would turn ${Math.round(deg)}° back over the tap (${maxDeg}° at most, the sharpest elbow built). Put the tap on the other side (Angle ${(360 - ang) % 360}°) or run the branch away from it` });
+      }
+    }
+  }
+  return out;
+}
+
+/** A tap's face on its main: 'top' | 'bottom' | null (the side). */
+export const faceOf = (e) => (e?.k === 'tap' && (e.face === 'top' || e.face === 'bottom') ? e.face : null);
+/** A main's top and bottom (inches) where a tap sits on it: its centerline z (the segment's own, else `zDefault`) and its depth. */
+function mainFaces(seg, zDefault) {
+  const z = seg.z ?? zDefault;
+  const h = (seg.size.shape === 'round' ? seg.size.w : seg.size.d) / 2;
+  return { mainTop: z + h, mainBottom: z - h };
 }
 
 function planDir(a, b) {
@@ -403,21 +484,37 @@ function buildRun(out, r, geo, runs, job, st, { ceiling, levelH, key: keyOver = 
   const riserTurn = (which) => {
     const e = which === 'start' ? r.start : r.end;
     const drop = e.k === 'drop' && e.mount !== 'end';
-    if (runout || (e.k !== 'riser' && !drop)) return null;
+    // (round 136) a tap on its main's top or bottom: the branch leaves up or down and turns - a turn at the tap's spot
+    const onFace = !runout && faceOf(e) ? (which === 'start' ? geo.tapOn : geo.tapOnEnd) : null;
+    if (runout || (e.k !== 'riser' && !drop && !onFace)) return null;
     const i = which === 'start' ? 0 : n - 2;
     const s = sizeAt(i);
     const ratio = s.shape === 'round' ? st.roundR : st.rectR;
     let R = r.style === 'mitered' ? 0 : Math.max(ratio * s.d, s.d / 2 + 1);
     const room = L[i] - (which === 'start' ? trimEnd[i] : trimStart[i]) - 3;
     if (R > room) R = Math.max(0, room);
+    if (onFace) {
+      // the room between the branch's centerline and the collar on the main's face
+      const z0 = pts[which === 'start' ? 0 : n - 1][2];
+      const avail = e.face === 'top' ? z0 - (onFace.mainTop + st.collar) : onFace.mainBottom - st.collar - z0;
+      if (Number.isFinite(avail) && R > avail) R = Math.max(0, avail);
+    }
     if (drop) {
       const z = pts[which === 'start' ? 0 : n - 1][2];
       const down = z - dropBottom(e, ceiling, !!job?.heights?.exposed);
       if (Number.isFinite(down) && R > down) R = Math.max(0, down);
     }
     if (R < s.d / 2 + 0.5) R = 0;
-    if (which === 'start') trimStart[0] += R; else trimEnd[n - 2] += R;
-    return { R, mitered: R === 0 };
+    // a tap leaning off its face turns less (or more) than a quarter: the arc's tangent length
+    let tl = R;
+    if (onFace?.lean && R > 0) {
+      const a = which === 'start' ? 0 : n - 1, b = which === 'start' ? 1 : n - 2;
+      const tt = planDir(pts[a], pts[b]);
+      const cosφ = Math.max(-0.999, Math.min(0.999, onFace.lean.n[0] * tt[0] + onFace.lean.n[1] * tt[1]));
+      tl = R * Math.tan(Math.acos(cosφ) / 2);
+    }
+    if (which === 'start') trimStart[0] += tl; else trimEnd[n - 2] += tl;
+    return { R, tl, mitered: R === 0 };
   };
   const turns = { start: riserTurn('start'), end: riserTurn('end') };
   // which segment's straight each accessory goes in: the one it is in, else the nearest
@@ -1043,6 +1140,8 @@ function endPieces(out, r, pts, dirs, sizeAt, which, ctx) {
     }
     return f ? { flare: f, len: Math.max(ctx.st.collar, Math.min(8, size.w / 2 + 2)) } : null;
   };
+  const onFace = e.k === 'tap' && faceOf(e) ? (first ? ctx.geo.tapOn : ctx.geo.tapOnEnd) : null;
+  if (onFace) { faceTap(out, r, { at, d, size, wdir, which, e, on: onFace, ctx, key }); endRec('tap', { on: e.on, center: onFace.center, face: e.face }); return; }
   if (e.k === 'tap' && first && ctx.geo.tapOn) {
     const shoe = shoeOf(ctx.geo.tapOn);
     out.pieces.push({ key, run: r.id, sys: r.sys, label: ctx.label, kind: 'collar', at, axis: v3.mul(d, -1), size, wdir, len: shoe ? shoe.len : ctx.st.collar, which, mainSize: ctx.geo.tapOn.size, ...(shoe ? { shoe } : {}) });
@@ -1103,6 +1202,56 @@ function endPieces(out, r, pts, dirs, sizeAt, which, ctx) {
   endRec(e.k === 'open' ? (e.existing ? 'existing' : e.sheet ? 'continues' : 'open') : e.k, { tag: e.tag || null, with: e.with || null, on: e.on || null, ...(e.k === 'open' && e.sheet ? { sheet: true } : {}) });
 }
 
+/**
+ * A tap on a main's top or bottom (round 136): the collar on the main's face, a straight leg up (or down) from it, the
+ * elbow that turns it into the branch's own way. `at` is the branch's end on the main's centerline in plan, at the
+ * branch's own height; `d` the way out of the run past that end (a start: back toward the main's side).
+ */
+function faceTap(out, r, { at, d, size, wdir, which, e, on, ctx, key }) {
+  const top = e.face !== 'bottom';
+  const turn = ctx.turns?.[which] || { R: 0, mitered: true };
+  const t = v3.mul(d, -1);                              // the branch's way, level, away from the tap
+  const lean = on.lean || null;
+  const nOut = lean ? lean.n : (top ? [0, 0, 1] : [0, 0, -1]);   // the leg's way, out of the main
+  const to = v3.mul(nOut, -1);                          // from the turn back toward the main
+  const face = top ? on.mainTop : on.mainBottom;
+  const collarLen = ctx.st.collar;
+  const label = ctx.label;
+  const wall = ctx.runs?.get(on.run)?.segs?.[Math.min(on.seg, (ctx.runs.get(on.run)?.segs?.length || 1) - 1)]?.size || on.size;
+  // the collar sits on the face and stands out from it (a shoe's or a round main's angled one leans)
+  const base = lean ? lean.B : [at[0], at[1], face];
+  const shoe = isShoeEnd(e);
+  out.pieces.push({ key, run: r.id, sys: r.sys, label, kind: 'collar', at: base, axis: nOut, size, wdir: levelWidthDir(t), len: collarLen, which, mainSize: wall, face: e.face, tapFace: e.face, ...(lean?.angled ? { tapAngle: Math.round(((e.angle % 360) + 360) % 360) } : {}), ...(shoe ? { shoe: true } : {}) });
+  const levelSize = size;
+  const cosφ = Math.max(-0.999, Math.min(0.999, v3.dot(nOut, t)));
+  const phi = Math.acos(cosφ);                          // the bend between the leg and the branch
+  let legTop;   // where the leg meets the turn (the turn's end nearest the main)
+  if (turn.mitered) {
+    const half = (levelSize.d / 2) * Math.tan(phi / 2);
+    out.pieces.push({ key, run: r.id, sys: r.sys, label, kind: 'elbow', mitered: true, riserTurn: true, tapTurn: true, tapFace: e.face, at, dirA: d, dirB: to, half, size: levelSize, wdir, R: 0, angle: phi, which });
+    addBox(out, key, out.pieces.length - 1, v3.sub(at, v3.mul(d, half)), v3.add(at, v3.mul(d, half)), levelSize, wdir, 'elbow');
+    legTop = v3.add(at, v3.mul(to, half));
+  } else {
+    const R = turn.R, tl = turn.tl ?? R;
+    // the arc runs from the leg's end (back toward the main by the tangent length) to the branch's own level
+    const w = v3.norm(v3.sub(t, v3.mul(nOut, v3.dot(t, nOut))));
+    const start = v3.add(at, v3.mul(to, tl));
+    const center = v3.add(start, v3.mul(w, R));
+    const end = v3.add(at, v3.mul(t, tl));
+    const axis = v3.norm(v3.cross(nOut, t));
+    const piece = { key, run: r.id, sys: r.sys, label, kind: 'elbow', riserTurn: true, tapTurn: true, tapFace: e.face, center, axis, from: v3.mul(w, -1), angle: phi, R, size: levelSize, radialIsWidth: false, wAxis: wdir, start, end, at, which };
+    out.pieces.push(piece);
+    arcBoxes(out, key, out.pieces.length - 1, piece);
+    legTop = start;
+  }
+  // the straight between the collar and the turn (none when they meet)
+  const a = v3.add(base, v3.mul(nOut, collarLen)), b = legTop;
+  if (v3.dot(v3.sub(b, a), nOut) > 0.5) {
+    out.pieces.push({ key, run: r.id, sys: r.sys, label, kind: 'straight', a, b, size: { ...levelSize }, wdir, tapLeg: true, tapFace: e.face, ...(lean?.angled ? { tapAngle: Math.round(((e.angle % 360) + 360) % 360) } : {}), [top ? 'drop' : 'riser']: true, which });
+    addBox(out, key, out.pieces.length - 1, a, b, levelSize, wdir, top ? 'drop' : 'riser');
+  }
+}
+
 function addBox(out, key, piece, a, b, size, wdir, kind) {
   if (v3.dist(a, b) < 0.5) return;
   out.boxes.push({ key, piece, kind, ...obb(a, b, size, wdir) });
@@ -1118,6 +1267,23 @@ export function obb(a, b, size, wdir) {
 }
 
 // ───────────────────────────── boxes and terminals ─────────────────────────────
+
+/**
+ * A box's way (a unit vector in the plan), set square: the first of `refs` (its own direction, the ducts' ways) within
+ * 20 degrees of the measured one is taken exactly, the sign of the measured way; nothing near gives the measured way.
+ */
+export function squareAlong(way, refs, tol = 20) {
+  let best = null;
+  for (const r of refs) {
+    if (!r) continue;
+    const l = Math.hypot(r[0], r[1]);
+    if (!(l > 1e-9)) continue;
+    const c = (way[0] * r[0] + way[1] * r[1]) / l;
+    const ang = (Math.acos(Math.min(1, Math.abs(c))) * 180) / Math.PI;
+    if (ang <= tol && (!best || ang < best.ang)) best = { ang, u: c >= 0 ? [r[0] / l, r[1] / l, 0] : [-r[0] / l, -r[1] / l, 0] };
+  }
+  return best ? best.u : way;
+}
 
 /** The VAV box between its inlet run's end and its discharge run's start (else around its spot, along its air). */
 function buildVav(out, v, job, st) {
@@ -1138,12 +1304,15 @@ function buildVav(out, v, job, st) {
   const c = [v.xy[0], v.xy[1], z];
   if (!a) a = v3.sub(c, v3.mul(dir, 24));
   if (!b) b = v3.add(c, v3.mul(dir, 24));
-  const along = v3.norm(v3.sub(b, a));
+  // set square to its ducts: the line between the inlet's end and the outlet's start is turned a few degrees when the
+  // two sit a little off each other - the box takes the way of its own direction or of the ducts on it (never invented)
+  const lastDir = (r, end) => { const n = r.pts.length; const P = end ? r.pts[n - 1] : r.pts[0], Q = end ? r.pts[n - 2] : r.pts[1]; return Q ? [(end ? P[0] - Q[0] : Q[0] - P[0]), (end ? P[1] - Q[1] : Q[1] - P[1]), 0] : null; };
+  const along = squareAlong(v3.norm(v3.sub(b, a)), [v.dir ? [v.dir[0], v.dir[1], 0] : null, inlet ? lastDir(inlet, true) : null, outlet ? lastDir(outlet, false) : null]);
   const dia = v.inlet || 10;
   const hotDia = dual ? v.inletHot || dia : 0;
   // (two inlets side by side and the mixing section after them: wider, and longer than one duct's box - as heights take it)
   const cas = boxCasing(v, st.vavCasing);
-  const total = v3.dist(a, b);
+  const total = Math.max(v3.dot(v3.sub(b, a), along), v3.dist(a, b) * 0.5);
   const collar = Math.max(4, Math.min(10, total - cas[2] - 2));
   const casingStart = v3.add(a, v3.mul(along, collar));
   // the casing (with its attenuator) runs on to the outlet; never shorter than the catalog casing

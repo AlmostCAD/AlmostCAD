@@ -4,7 +4,7 @@
 //
 //   readPlan(page, view, { airTypes, vavTags, ptPerFt }) -> { rooms, devices, tags, vavs, flags }
 import { drawnSegs, SegIndex, distToSeg } from './geom.js';
-import { findAirDevices, findRoundDevices, findWallGrilles } from './symbols.js';
+import { findAirDevices, findRoundDevices, findRingDevices, findWallGrilles } from './symbols.js';
 import { dropOpenEndBySize, findTags, findTypeTags, findCfmLabels, linkTags } from './tags.js';
 import STANDARDS from '../standards.json' with { type: 'json' };
 
@@ -178,7 +178,7 @@ export function readPlan(page, view, { airTypes = {}, vavTags = [], ptPerFt = nu
     // (round 7) how long a register on a duct's side is drawn along the duct: its neck's or its face's width
     const rectNeck = t.neck && t.neck.shape !== 'round' ? [t.neck.w, t.neck.d] : [];
     const wallPt = ppf ? [...rectNeck, t.faceIn?.w, t.faceIn?.d].filter((v) => v > 0).map((v) => (v / 12) * ppf) : [];
-    types[letter] = { service: t.service, facePt, neckIn: t.neckIn ?? null, wallPt, ...(t.openEnd ? { openEnd: true } : {}) };
+    types[letter] = { service: t.service, facePt, neckIn: t.neckIn ?? null, wallPt, ...(t.faceIn?.round ? { roundFace: true } : {}), ...(t.openEnd ? { openEnd: true } : {}) };
     if (facePt && !faces.some(([a, b]) => Math.abs(a - facePt[0]) < 0.3 && Math.abs(b - facePt[1]) < 0.3)) faces.push(facePt);
   }
   // a schedule that gives no face size (it lists necks only): the lay-in modules are looked for (standards.json) -
@@ -223,6 +223,18 @@ export function readPlan(page, view, { airTypes = {}, vavTags = [], ptPerFt = nu
       return rows(up) || rows(down);
     };
     devices.push(...findRoundDevices(segs.filter(darkSeg), roundSizes).filter(inside).filter((r) => !inBox(r) && !callout(r) && !hatched(r)));
+  }
+  // (tk1) round devices drawn as circles with no X - a face ring with its neck ring inside it - where the schedule names
+  // a round face, or a round neck and no face
+  if (ppf) {
+    const necks = [...new Set(Object.values(types).filter((t) => t.neckIn > 0 && !t.openEnd).map((t) => (t.neckIn / 12) * ppf))];
+    const rfaces = Object.values(types).filter((t) => t.roundFace && t.facePt).map((t) => t.facePt[0]);
+    if (rfaces.length || necks.length) {
+      const inAny = (r) => devices.some((d) => Math.hypot(d.cx - r.cx, d.cy - r.cy) < 0.6 * Math.max(d.w, r.w) || (r.cx > d.x0 && r.cx < d.x1 && r.cy > d.y0 && r.cy < d.y1));
+      const words = page.words || [];
+      const callout = (r) => words.some((w) => { const cx = (w.x0 + w.x1) / 2, cy = (w.y0 + w.y1) / 2; return Math.hypot(cx - r.cx, cy - r.cy) < 0.75 * r.w / 2 && /[0-9A-Z]/i.test(w.t || ''); });
+      devices.push(...findRingDevices(segs.filter(darkSeg), { necks: rfaces.length ? [] : necks, faces: rfaces }, { curves: page.pg.curves }).filter(inside).filter((r) => !inAny(r) && !callout(r)));
+    }
   }
   // (round 7) registers on a duct's side (duct mounted): a box against a duct's wall as long as a type's neck or face
   // is wide - kept only where a tag reaches one

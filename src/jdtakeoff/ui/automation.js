@@ -16,7 +16,7 @@ import {
   findList, findSheet, sheetKey, sheetsAnswer, listsAnswer, plansAnswer, rowsAnswer, rowAnswer, toCheckAnswer, flagsAnswer,
 } from './automation-answers.js';
 
-export const ACTIONS = ['state', 'open', 'read', 'stop', 'close', 'switch', 'sheets', 'lists', 'plans', 'rows', 'row', 'to_check', 'flags', 'snapshot', 'accept', 'reject', 'fix', 'reset', 'send', 'export', 'save'];
+export const ACTIONS = ['state', 'open', 'read', 'stop', 'close', 'switch', 'sheets', 'lists', 'plans', 'rows', 'row', 'to_check', 'flags', 'snapshot', 'accept', 'reject', 'fix', 'reset', 'send', 'export', 'save', 'steps', 'pick'];
 /** What it says while a set is being opened or read for it. */
 export const READING_WORDS = 'AlmostTakeoff is reading the set. Call state with wait: 20 again.';
 const NO_SET_WORDS = 'No drawing set is open. Call open with the absolute path of a drawing set (PDF) on this PC.';
@@ -87,6 +87,8 @@ export class TakeoffAutomation {
       case 'reset': return this.#decide('reset', p);
       case 'fix': return this.#fix(p);
       case 'send': return this.#send(p);
+      case 'steps': return ok(this.#steps());
+      case 'pick': return this.#pick(p);
       case 'export': return this.#export(p);
       default: return fail(`Unknown action "${action}".`);
     }
@@ -427,22 +429,68 @@ export class TakeoffAutomation {
     return a.model.lists.reduce((n, l) => n + countOf(l.rows, a.review).check, 0);
   }
 
+  /** The step bar's state (steps.js), as the person's screen shows it. */
+  #steps() {
+    const st = this.app.stepsNow();
+    const picked = this.app.pickChoices();
+    return {
+      current_step: st.current, rows_to_check: st.toCheck, sheets_found: st.found, sheets_picked: st.picked,
+      steps: st.steps.map((x) => ({ step: x.n, name: x.label, state: x.state, can_press: x.enabled, ...(x.note ? { note: x.note } : {}), ...(x.why && !x.enabled ? { why_not: x.why } : {}) })),
+      sheets: picked.map((c) => ({ sheet: c.sheet, group: c.i, label: c.label, picked: c.picked })),
+      ...(st.sendAnyway ? { send_anyway: `${st.toCheck} rows are still to check: a send goes on, they go out as not yet checked` } : {}),
+    };
+  }
+
+  /** Step 3 by AI control: the sheets (numbers) a send takes. */
+  async #pick(p) {
+    const a = this.app;
+    const busy = this.#free();
+    if (busy) return busy;
+    const all = a.pickChoices();
+    if (!all.length) return fail('No plan view was read in this set, so there is no sheet to pick. plans lists the plan views.');
+    if (!Array.isArray(p.sheets)) return fail('pick needs sheets: an array of sheet numbers ("M-101"), "all" for every sheet, or [] for none. steps lists them.');
+    const want = p.sheets.map((x) => String(x));
+    const keys = new Set();
+    if (want.some((x) => x.toLowerCase() === 'all')) for (const c of all) keys.add(c.plans[0]);
+    else for (const w of want) {
+      const hit = all.filter((c) => sheetKey(c.sheet) === sheetKey(w));
+      if (!hit.length) return fail(`There is no sheet "${w}" with a plan view. steps lists them (${all.slice(0, 8).map((c) => c.sheet).join(', ')}).`);
+      for (const c of hit) keys.add(c.plans[0]);
+    }
+    await a.applyPicks([...keys]);
+    return ok(this.#steps());
+  }
+
   async #send(p) {
     const a = this.app;
     const busy = this.#free();
     if (busy) return busy;
-    if (p.to !== 'takeoff' && p.to !== 'almostcam') return fail('send needs to: "takeoff" (AlmostCAD TAKEOFF) or "almostcam".');
-    if (p.to === 'takeoff') {
-      const t = this.#group(p);
-      if (t.ok === false) return t;
-      const x = await a.sendTakeoffFor(t.g);
-      if (x.refused) return fail(x.refused);
-      if (x.error) return fail(`Not sent to AlmostCAD: ${x.error}`);
-      const r = x.r || {};
-      if (r.ok === false) return fail(`AlmostCAD could not open it: ${r.error || 'no answer'}${r.file ? ` (the takeoff is saved as ${baseName(r.file)} beside the set)` : ''}`);
-      this.toast(`AI control sent ${x.name} to AlmostCAD TAKEOFF.`);
+    if (p.to !== 'takeoff' && p.to !== 'shop_drawing' && p.to !== 'almostcam') return fail('send needs to: "takeoff" (AlmostCAD TAKEOFF), "shop_drawing" (TAKEOFF, then the auto shop drawing) or "almostcam".');
+    if (p.to === 'takeoff' || p.to === 'shop_drawing') {
+      const shop = p.to === 'shop_drawing';
+      // no sheet named: the sheets step 3 of the step bar picked (every sheet when none was picked: #group asks which when
+      // there are several)
+      const picked = !p.sheet && Array.isArray(a.review?.sendPicks) ? a.pickedGroups() : [];
+      let groups;
+      if (picked.length) groups = picked;
+      else { const t = this.#group(p); if (t.ok === false) return t; groups = [t.g]; }
+      const sent = [];
+      let waiting = '';
+      for (let i = 0; i < groups.length; i++) {
+        // (several sheets: each waits for the one before to be open, in a design of its own after the first)
+        const x = await a.sendTakeoffFor(groups[i], { wait: groups.length > 1, newDesign: i > 0, shopDrawing: shop });
+        if (x.refused) return fail(x.refused);
+        if (x.error) return fail(`Not sent to AlmostCAD: ${x.error}`);
+        const r = x.r || {};
+        if (r.ok === false) return fail(`AlmostCAD could not open it: ${r.error || 'no answer'}${r.file ? ` (the takeoff is saved as ${baseName(r.file)} beside the set)` : ''}`);
+        if (r.cancelled) { waiting = `the person kept the takeoff open in AlmostCAD: ${x.name} was not opened`; break; }
+        if (r.queued) waiting = r.queued === 'asked' ? `a takeoff is open in AlmostCAD: it asks the person first${shop ? ', then makes the shop drawing' : ''}` : 'AlmostCAD opens it once its recovery question is answered';
+        sent.push({ name: x.name, file: r.file ? baseName(r.file) : undefined, ...(r.shopDrawing ? { shop_drawing: r.shopDrawing } : {}) });
+      }
+      if (!sent.length) return fail(waiting || 'Nothing was sent.');
+      this.toast(`AI control sent ${sent.map((x) => x.name).join(', ')} to AlmostCAD TAKEOFF${shop ? ' and asked for the shop drawing' : ''}.`);
       return ok({
-        sent: 'takeoff', name: x.name, file: r.file ? baseName(r.file) : undefined, ...(r.queued ? { waiting: r.queued === 'asked' ? 'a takeoff is open in AlmostCAD: it asks the person first' : 'AlmostCAD opens it once its recovery question is answered' } : {}),
+        sent: p.to, ...(sent.length === 1 ? sent[0] : { sheets: sent }), ...(waiting ? { waiting } : {}),
         still_to_check: this.#unchecked(), note: 'Rows still to check, and values from AI, go out as not yet checked. AlmostCAD is in front: use the takeoff tool on it.',
       });
     }

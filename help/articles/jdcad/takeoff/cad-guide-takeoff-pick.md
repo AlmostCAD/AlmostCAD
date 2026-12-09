@@ -54,14 +54,18 @@ A drag lands on 1/16". Hold {{key:Shift}} to drag free.
 
 | You drag | What moves |
 | --- | --- |
-| A straight | It goes sideways, square to itself. The ducts on each side stretch. Its elbows stay as they are. |
+| A straight | It goes sideways, square to itself. The ducts on each side stretch. Its elbows stay as they are. What it is joined to stays joined: a tee, a unit, a VAV box (kept in line with its two ducts), or the grille under a drop. The duct gets a leg to reach it. |
 | An elbow | Both legs go sideways. The corner follows the pointer. |
-| A tap | The whole branch slides along the main. |
+| A tap | The whole branch slides along the main, round the main's elbows when it goes past one: the branch turns with the main and stays on the same side. It keeps clear of the main's fittings. A box, a tap or another branch on it comes along. |
 | A transition, an offset or a damper | It slides along its duct. |
 | An end (a cap, an open end, a riser, a drop) | Its straight gets longer or shorter. |
-| A whole line (Tab), a box or an air device | It goes anywhere in plan. What is on it comes along. |
+| A whole line (Tab), a box or an air device | It goes anywhere in plan. What is on it comes along. A VAV box or a grille's drop dragged off its duct keeps its ducts square: the duct gets a jog of two elbows, never a slanted piece. A box dragged along its main goes round the main's elbows. |
 
-A tee and a unit cannot be dragged. To move a tee, move a duct on it, or make it a tap. To move a unit, pick it and click **Move**: the ends of its ducts come along.
+A tee and a unit cannot be dragged. To move a tee, move a duct on it, or make it a tap. To move a unit, pick it and click **Move**: the ends of its ducts come along, and a duct on the unit stays square.
+
+If a drag cannot be done without a slanted piece, nothing moves and the message says why, such as "... cannot follow ... that way without a slanted piece". A tap that no straight of its main can hold clear of the main's corners is refused: "Make a straight of ... longer first, or leave the tap where it is".
+
+What you pick slides into view when it is under PROPERTIES, the TAKEOFF panel or the browser: the view moves the least it has to.
 
 ## Tips
 - Typing a distance is more exact. Use [Move](help:cad-guide-takeoff-move-rotate).

@@ -1781,15 +1781,18 @@ function stopJductcam() {
 // ── what JD Takeoff sends on: a takeoff to JDcad's TAKEOFF workspace, a job to JDuctCAM ──
 
 /** JDcad opens a takeoff file in its TAKEOFF workspace (its tab comes to the front). -> { ok, ... } | { ok: false, error } */
-async function sendTakeoffToCad(file) {
+async function sendTakeoffToCad(file, opts = null) {
   openProgram('jdcad');
   // refused or not done: back to JD Takeoff's tab, where it was sent from and where it says why
   const back = (r) => { openProgram('takeoff'); return r; };
   if (!state.ready && !(await ensureCad())) return back({ ok: false, error: 'AlmostCAD did not start' });
-  const r = await askPage(cadWc(), 'host:open-takeoff', file, 120000);
+  // (the step bar's send: wait = the answer comes after AlmostCAD's own question is answered and the takeoff is open - a
+  // person's answer takes longer than two minutes; shopDrawing = AlmostCAD goes on to make the auto shop drawing)
+  const wait = !!(opts && opts.wait);
+  const r = await askPage(cadWc(), 'host:open-takeoff', opts ? { file, opts } : file, wait ? 600000 : 120000);
   if (r.ok) return { ok: true, ...(r.value && typeof r.value === 'object' ? r.value : {}) };
   if (r.reason === 'error') return back({ ok: false, error: r.error || 'AlmostCAD could not open it' });
-  if (r.reason === 'timeout') return back({ ok: false, error: 'AlmostCAD did not open it in 2 minutes' });
+  if (r.reason === 'timeout') return back({ ok: false, error: wait ? 'AlmostCAD did not open it in 10 minutes' : 'AlmostCAD did not open it in 2 minutes' });
   return back({ ok: false, error: 'AlmostCAD is not ready (its tab is closed or reloading)' });
 }
 
@@ -2895,7 +2898,7 @@ function registerIpc() {
       setProgram('takeoff', 'running');
       flushTakeoffQueue();
     },
-    sendTakeoff: (file) => sendTakeoffToCad(file),
+    sendTakeoff: (file, opts) => sendTakeoffToCad(file, opts),
     sendJductcam: (o) => sendToJductcam(o),
     takeoffStd: async () => (await prefs.get())?.takeoff?.std || {},
     aiConfig: () => aiApi.read(),

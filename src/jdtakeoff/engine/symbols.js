@@ -252,6 +252,108 @@ export function findRoundDevices(segs, sizesPt, opts = {}) {
   return kept;
 }
 
+/**
+ * A circle drawn as one closed path of short chords (a curve flattened): its middle and radius by least squares, or null
+ * when the points are not on one circle all the way round (an arc, a polygon of few sides, a wiggle).
+ */
+export function circleOfPath(segs) {
+  if (segs.length < 8 || segs.length > 120) return null;
+  const pts = [];
+  // (the chords' middles too: a polygon of few sides has its corners on a circle, its sides' middles inside it)
+  for (const g of segs) pts.push([g.x1, g.y1], [(g.x1 + g.x2) / 2, (g.y1 + g.y2) / 2], [g.x2, g.y2]);
+  return circleOfPoints(pts);
+}
+
+/** A circle drawn as curves (a PDF circle: four or eight Beziers), sampled: the same fit. curves: [{ q: [8 numbers] }] */
+export function circleOfCurves(curves) {
+  if (curves.length < 4 || curves.length > 16) return null;
+  const pts = [];
+  for (const { q } of curves) {
+    for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+      const m = 1 - t, a = m * m * m, b = 3 * m * m * t, c = 3 * m * t * t, d = t * t * t;
+      pts.push([a * q[0] + b * q[2] + c * q[4] + d * q[6], a * q[1] + b * q[3] + c * q[5] + d * q[7]]);
+    }
+  }
+  return circleOfPoints(pts);
+}
+
+function circleOfPoints(pts) {
+  let n = 0, sx = 0, sy = 0;
+  for (const [x, y] of pts) { n++; sx += x; sy += y; }
+  const mx = sx / n, my = sy / n;
+  // Kasa fit: x2 + y2 + Dx + Ey + F = 0
+  let suu = 0, suv = 0, svv = 0, suuu = 0, svvv = 0, suvv = 0, svuu = 0;
+  for (const [x, y] of pts) {
+    const u = x - mx, v = y - my;
+    suu += u * u; suv += u * v; svv += v * v; suuu += u * u * u; svvv += v * v * v; suvv += u * v * v; svuu += v * u * u;
+  }
+  const det = suu * svv - suv * suv;
+  if (Math.abs(det) < 1e-9) return null;
+  const uc = ((suuu + suvv) * svv - (svvv + svuu) * suv) / (2 * det);
+  const vc = ((svvv + svuu) * suu - (suuu + suvv) * suv) / (2 * det);
+  const cx = mx + uc, cy = my + vc;
+  let rs = 0;
+  for (const [x, y] of pts) rs += Math.hypot(x - cx, y - cy);
+  const R = rs / n;
+  if (!(R > 1)) return null;
+  let worst = 0;
+  const ways = new Set();
+  for (const [x, y] of pts) { worst = Math.max(worst, Math.abs(Math.hypot(x - cx, y - cy) - R)); ways.add(Math.floor(((Math.atan2(y - cy, x - cx) + Math.PI) / (2 * Math.PI)) * 8) % 8); }
+  if (worst > 0.025 * R + 0.15 || ways.size < 8) return null;
+  return { cx, cy, R };
+}
+
+/**
+ * (tk1) Round air devices drawn as circles only - a face ring with its neck ring inside it, no X (a round diffuser of
+ * a school's or an office's plan; the older finder wants an X). `types`: { necks: [dia in points of the schedule's
+ * round necks], faces: [dia in points of its round faces] }. A face is a ring whose diameter is a round face's (within
+ * 12%) or, with the schedule giving no round face, 1.35 to 3.2 times a neck's with a ring of that neck's diameter
+ * inside it, both circles about one middle. A ring with a ring inside it and nothing more is a round diffuser only
+ * where the schedule says it is one; a lone ring (a round duct's end, a riser) never is. -> devices as findAirDevices'
+ * boxes (round: true, diag 'none', neckPt the inner ring's diameter).
+ */
+export function findRingDevices(segs, types, opts = {}) {
+  const necks = (types?.necks || []).filter((d) => d > 2), faces = (types?.faces || []).filter((d) => d > 2);
+  if (!necks.length && !faces.length) return [];
+  const byPath = new Map();
+  for (const g of segs) {
+    if (g.p == null) continue;
+    if (Math.hypot(g.x2 - g.x1, g.y2 - g.y1) > 40) continue;
+    (byPath.get(g.p) || byPath.set(g.p, []).get(g.p)).push(g);
+  }
+  const circles = [];
+  for (const list of byPath.values()) { const c = circleOfPath(list); if (c) circles.push(c); }
+  // (a PDF's circles are Beziers, kept apart from its lines: one path's curves)
+  const maxDia = 1.1 * Math.max(...faces, ...necks.map((d) => 3.2 * d));
+  const cByPath = new Map();
+  for (const k of opts.curves || []) {
+    const q = k.q;
+    const x0 = Math.min(q[0], q[6]), x1 = Math.max(q[0], q[6]), y0 = Math.min(q[1], q[7]), y1 = Math.max(q[1], q[7]);
+    if (x1 - x0 > maxDia || y1 - y0 > maxDia) continue;
+    (cByPath.get(k.p) || cByPath.set(k.p, []).get(k.p)).push(k);
+  }
+  for (const list of cByPath.values()) { const c = circleOfCurves(list); if (c) circles.push(c); }
+  if (circles.length < 2) return [];
+  const near = (a, b, tol) => Math.abs(a - b) <= tol * b;
+  const out = [];
+  const used = new Set();
+  circles.sort((p, q) => q.R - p.R);
+  for (let i = 0; i < circles.length; i++) {
+    if (used.has(i)) continue;
+    const o = circles[i];
+    const inner = circles.map((c, k) => ({ c, k })).filter(({ c, k }) => k !== i && !used.has(k) && c.R < 0.85 * o.R && Math.hypot(c.cx - o.cx, c.cy - o.cy) <= Math.max(0.8, 0.06 * o.R));
+    if (!inner.length) continue;
+    const dia = 2 * o.R;
+    let ok = null;
+    if (faces.some((f) => near(dia, f, 0.12))) ok = inner.sort((p, q) => q.c.R - p.c.R)[0];
+    else if (!faces.length) ok = inner.find(({ c }) => necks.some((nk) => near(2 * c.R, nk, 0.12)) && dia >= 1.35 * 2 * c.R && dia <= 3.2 * 2 * c.R);
+    if (!ok) continue;
+    used.add(i); inner.forEach(({ k }) => used.add(k));
+    out.push({ x0: o.cx - o.R, y0: o.cy - o.R, x1: o.cx + o.R, y1: o.cy + o.R, cx: o.cx, cy: o.cy, w: dia, h: dia, diag: 'none', c1: 0, c2: 0, neckPt: 2 * ok.c.R, score: 0.55 + 0.05 * inner.length, round: true, ring: true });
+  }
+  return out;
+}
+
 /** Air device symbols in a set of lines: boxes of the face sizes (points) that carry a diagonal. */
 /**
  * (round 7) Registers and grilles on a duct's side (duct mounted: an open ceiling's exhaust and supply registers): a
